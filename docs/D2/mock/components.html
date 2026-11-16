@@ -1,0 +1,172 @@
+<!doctype html>
+<!-- 部品カタログ。CMP-N ごとに <section id="CMP-N"> を置き、components/CMP-N.md の「状態と変種」の
+     すべてを data-example="<名前>" 付きの例として並べる。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>部品カタログ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/mock.css">
+  <script src="assets/annotations.js" defer></script>
+  <script src="assets/mock-kit.js" defer></script>
+  <script src="assets/components.js" defer></script>
+</head>
+<body data-states="default" class="bg-surface font-sans text-ink">
+  <main class="mx-auto max-w-feed space-y-12 px-4 py-10">
+    <h1 class="text-xl font-bold">部品カタログ</h1>
+    <p class="text-sm text-ink-muted">ホバー、押下、フォーカスは、例を操作して確かめる。</p>
+
+    <section id="CMP-1" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-1 ボタン</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-button data-example="primary hover pressed focus">投稿する</ui-button>
+        <ui-button variant="secondary" data-example="secondary">再読み込み</ui-button>
+        <ui-button variant="text" data-example="text">破棄</ui-button>
+        <ui-button size="sm" data-example="small">投稿</ui-button>
+        <ui-button disabled data-example="disabled">投稿する</ui-button>
+        <ui-button busy data-example="busy">送信</ui-button>
+      </div>
+    </section>
+
+    <section id="CMP-2" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-2 投票</h2>
+      <div class="flex flex-wrap items-center gap-6">
+        <ui-vote count="128" data-example="none hover focus"></ui-vote>
+        <ui-vote count="129" value="up" data-example="up"></ui-vote>
+        <ui-vote count="127" value="down" data-example="down"></ui-vote>
+        <ui-vote count="129" value="up" bounce data-example="bouncing"></ui-vote>
+        <ui-vote count="12" size="sm" data-example="small"></ui-vote>
+        <ui-vote count="1.2万" data-example="long-count"></ui-vote>
+      </div>
+    </section>
+
+    <section id="CMP-3" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-3 投稿カード</h2>
+      <div class="flex flex-col gap-4">
+        <ui-post-card data-example="read hover pressed focus" href="screens/SCR-3.html" community="ねこ部" community-href="screens/SCR-2.html" time="2時間前"
+          title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23"></ui-post-card>
+        <ui-post-card data-example="unread new-comments" unread href="screens/SCR-3.html" community="自炊のコツ" community-href="screens/SCR-2.html" time="3分前"
+          title="作り置きは何日まで大丈夫？" excerpt="日曜にまとめて作っていますが、木曜あたりが心配です。" votes="128" vote="up" comments="42" new-comments="5"></ui-post-card>
+        <ui-post-card data-example="no-community no-excerpt" href="screens/SCR-3.html" time="1日前" title="今週のおすすめを教えてください" votes="9" comments="4"></ui-post-card>
+        <ui-post-card data-example="long" href="screens/SCR-3.html" community="週末キャンプ" community-href="screens/SCR-2.html" time="5時間前"
+          title="初めてのソロキャンプで持っていってよかったもの、持っていかなくてよかったもの、次は絶対に持っていくものを全部まとめてみたので、これから始める人の参考になればうれしいです"
+          excerpt="寝袋、マット、ランタン、焚き火台、チェア、テーブル、クッカー、ガスバーナー、カトラリー、ウォータージャグ、クーラーボックス、着替え、雨具、救急セット、ヘッドライト、予備電池、ゴミ袋、軍手、ナイフ、まな板。" votes="1.2万" comments="3,456"></ui-post-card>
+      </div>
+    </section>
+
+    <section id="CMP-4" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-4 新着の印</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-new-badge data-example="label"></ui-new-badge>
+        <ui-new-badge count="5" data-example="count"></ui-new-badge>
+      </div>
+    </section>
+
+    <section id="CMP-5" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-5 参加の切り替え</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-join-toggle data-example="not-joined pressed focus" aria-label="ねこ部に参加"></ui-join-toggle>
+        <ui-join-toggle joined data-example="joined" aria-label="自炊のコツに参加"></ui-join-toggle>
+      </div>
+    </section>
+
+    <section id="CMP-6" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-6 並びの切り替え</h2>
+      <div class="flex flex-wrap items-center gap-6">
+        <ui-sort-tabs data-example="new hover focus"></ui-sort-tabs>
+        <ui-sort-tabs value="top" data-example="top"></ui-sort-tabs>
+      </div>
+    </section>
+
+    <section id="CMP-7" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-7 アプリヘッダー</h2>
+      <div class="flex flex-col gap-4">
+        <div class="rounded-md border border-line-soft"><ui-app-header heading="ホーム" post-href="screens/SCR-4.html" data-example="home with-post"></ui-app-header></div>
+        <div class="rounded-md border border-line-soft"><ui-app-header heading="c/ねこ部" back="screens/SCR-1.html" data-example="back"></ui-app-header></div>
+        <div class="rounded-md border border-line-soft"><ui-app-header heading="投稿の作成" close="screens/SCR-1.html" data-example="close with-action"><ui-button size="sm" disabled>投稿する</ui-button></ui-app-header></div>
+      </div>
+    </section>
+
+    <section id="CMP-8" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-8 下部タブ（モバイル幅のみ表示）</h2>
+      <div class="flex flex-col gap-4">
+        <div class="relative h-20 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-tabbar base="screens/" data-example="home focus"></ui-tabbar></div>
+        <div class="relative h-20 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-tabbar base="screens/" current="explore" data-example="explore"></ui-tabbar></div>
+        <div class="relative h-20 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-tabbar base="screens/" current="none" data-example="none"></ui-tabbar></div>
+      </div>
+    </section>
+
+    <section id="CMP-9" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-9 サイドバー（デスクトップ幅のみ表示）</h2>
+      <div class="flex flex-wrap gap-6">
+        <ui-sidebar base="screens/" data-example="default unread hover focus"></ui-sidebar>
+        <ui-sidebar base="screens/" current="explore" empty data-example="empty"></ui-sidebar>
+      </div>
+    </section>
+
+    <section id="CMP-10" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-10 トースト</h2>
+      <div class="flex flex-col gap-4">
+        <div class="relative h-24 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-toast data-example="error">投票できませんでした。もう一度お試しください。</ui-toast></div>
+        <div class="relative h-24 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-toast tone="info" data-example="info">下書きを保存しました</ui-toast></div>
+        <div class="relative h-28 overflow-hidden rounded-md border border-line-soft translate-x-0"><ui-toast data-example="long">参加できませんでした。通信状況を確かめて、しばらくしてからもう一度お試しください。</ui-toast></div>
+      </div>
+    </section>
+
+    <section id="CMP-11" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-11 状態の案内</h2>
+      <div class="flex flex-col gap-4">
+        <ui-state-message data-example="empty" action-label="コミュニティを探す" action-href="screens/SCR-5.html">参加中のコミュニティはまだありません。気になるコミュニティに参加すると、ここに新着が届きます。</ui-state-message>
+        <ui-state-message tone="done" data-example="done">新着はすべて読みました</ui-state-message>
+        <ui-state-message tone="error" data-example="error" action-label="再読み込み" action-href="screens/SCR-1.html">投稿を読み込めませんでした。通信状況を確かめて、再読み込みしてください。</ui-state-message>
+      </div>
+    </section>
+
+    <section id="CMP-12" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-12 仮表示</h2>
+      <div class="flex flex-col gap-6">
+        <ui-skeleton count="1" data-example="card"></ui-skeleton>
+        <ui-skeleton shape="row" count="2" data-example="row"></ui-skeleton>
+        <ui-skeleton shape="comment" count="2" data-example="comment"></ui-skeleton>
+      </div>
+    </section>
+
+    <section id="CMP-13" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-13 入力欄</h2>
+      <div class="flex flex-col gap-6">
+        <ui-text-field label="タイトル" placeholder="タイトル" max="300" count="0" data-example="text empty focus with-counter"></ui-text-field>
+        <ui-text-field label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="14" data-example="filled"></ui-text-field>
+        <ui-text-field label="本文（任意）" kind="textarea" placeholder="本文（任意）" data-example="textarea"></ui-text-field>
+        <ui-text-field label="コミュニティ" kind="select" placeholder="コミュニティを選ぶ" data-example="select"></ui-text-field>
+        <ui-text-field label="タイトル" value="とても長いタイトル……" max="300" count="312" error="タイトルは300字以内にしてください（あと12字減らす）" data-example="error"></ui-text-field>
+        <ui-text-field label="コミュニティ" value="c/ねこ部" readonly data-example="readonly"></ui-text-field>
+        <ui-text-field label="コメント" hide-label placeholder="コメントを書く"></ui-text-field>
+      </div>
+    </section>
+
+    <section id="CMP-14" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-14 コメント</h2>
+      <ol class="flex flex-col gap-2">
+        <ui-comment depth="1" author="mikan" time="2時間前" votes="34" data-example="depth-1 default">うちも同じです。箱は小さめの方が好きみたい。
+          <!--children-->
+          <ui-comment depth="2" author="taro" time="1時間前" votes="12" vote="up" data-example="depth-2">小さい箱に無理やり入るの、かわいいですよね。
+            <!--children-->
+            <ui-comment depth="3" author="hana" time="30分前" votes="5" new data-example="depth-3 new">段ボールの匂いが落ち着くらしいです。
+              <!--children-->
+              <ui-comment depth="4" author="ken" time="10分前" votes="2" glow new data-example="depth-4 glow">へえ、知らなかった。
+                <!--children-->
+                <ui-comment depth="5" author="mikan" time="5分前" votes="1" more="3" data-example="depth-5 collapsed">そうなんですね！</ui-comment>
+              </ui-comment>
+            </ui-comment>
+          </ui-comment>
+        </ui-comment>
+        <ui-comment depth="1" author="sora" time="1時間前" votes="8" replying data-example="replying">箱の大きさで好みが分かれるのは面白いですね。</ui-comment>
+        <ui-comment depth="1" author="あなた" time="今" votes="1" pending data-example="pending">送信中のコメントです。</ui-comment>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/mock.css">
+  <script src="../assets/annotations.js" defer></script>
+  <script src="../assets/mock-kit.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <title>SCR-4 投稿の作成</title>
+</head>
+<body data-ui="SCR-4" data-states="default prefilled draft-restored ready title-too-long sending send-failed" class="min-h-dvh bg-surface font-sans text-ink">
+  <div data-ui="SCR-4/header" data-rules="UI-20" class="sticky top-0 z-(--z-sticky)">
+    <ui-app-header heading="投稿の作成" close="SCR-1.html">
+      <ui-button data-state="default prefilled title-too-long" size="sm" disabled>投稿する</ui-button>
+      <ui-button data-state="draft-restored ready" size="sm" href="SCR-3.html">投稿する</ui-button>
+      <ui-button data-state="sending" size="sm" busy disabled>投稿する</ui-button>
+      <ui-button data-state="send-failed" size="sm">再試行</ui-button>
+    </ui-app-header>
+  </div>
+
+  <main class="mx-auto flex w-full max-w-feed flex-col gap-5 px-4 pt-4 pb-12">
+    <p data-state="send-failed" role="alert" class="rounded-md bg-surface-subtle px-4 py-3 text-base text-danger">投稿できませんでした。書いた内容は残っています。</p>
+
+    <div data-ui="SCR-4/draft" data-rules="UI-20" data-state="draft-restored" role="status"
+      class="flex items-center justify-between gap-3 rounded-md bg-surface-subtle px-4 py-1 text-sm">
+      <span>下書きを復元しました</span>
+      <ui-button variant="text" size="sm" href="SCR-4.html">破棄</ui-button>
+    </div>
+
+    <div data-ui="SCR-4/community">
+      <ui-text-field data-state="default" kind="select" label="コミュニティ" placeholder="コミュニティを選ぶ"></ui-text-field>
+      <ui-text-field data-state="prefilled draft-restored ready title-too-long sending send-failed" kind="select" label="コミュニティ" value="c/自炊のコツ"></ui-text-field>
+    </div>
+
+    <div data-ui="SCR-4/title">
+      <ui-text-field data-state="default prefilled" label="タイトル" placeholder="タイトル" max="300" count="0"></ui-text-field>
+      <ui-text-field data-state="draft-restored ready sending send-failed" label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="14"></ui-text-field>
+      <ui-text-field data-state="title-too-long" label="タイトル" value="一人暮らし10年目、作り置きと冷凍のルールを全部書き出してみたら思ったより長くなったので……" max="300" count="312" error="タイトルは300字以内にしてください（あと12字減らす）"></ui-text-field>
+    </div>
+
+    <div data-ui="SCR-4/body" data-rules="UI-2">
+      <ui-text-field data-state="default prefilled ready title-too-long" kind="textarea" label="本文（任意）" placeholder="本文（任意）"></ui-text-field>
+      <ui-text-field data-state="draft-restored sending send-failed" kind="textarea" label="本文（任意）" value="日曜にまとめて作っていますが、木曜あたりになると食べてよいのか心配になります。"></ui-text-field>
+    </div>
+  </main>
+</body>
+</html>

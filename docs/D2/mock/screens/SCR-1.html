@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/mock.css">
+  <script src="../assets/annotations.js" defer></script>
+  <script src="../assets/mock-kit.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <title>SCR-1 ホーム</title>
+</head>
+<body data-ui="SCR-1" data-states="default loading empty caught-up error vote-failed long" class="min-h-dvh bg-surface font-sans text-ink">
+  <div data-ui="SCR-1/header" data-rules="UI-12" class="sticky top-0 z-(--z-sticky)">
+    <ui-app-header heading="ホーム" post-href="SCR-4.html"></ui-app-header>
+  </div>
+
+  <div class="mx-auto flex max-w-page gap-8 px-4 lg:px-6">
+    <div data-ui="SCR-1/sidebar" data-rules="UI-11" class="sticky top-14 hidden self-start lg:block">
+      <ui-sidebar data-state="default loading caught-up error vote-failed long"></ui-sidebar>
+      <ui-sidebar empty data-state="empty"></ui-sidebar>
+    </div>
+
+    <main class="mx-auto w-full min-w-0 max-w-feed pt-3 pb-28 lg:pb-12">
+      <div data-ui="SCR-1/sort" class="mb-3" data-state="default loading caught-up error vote-failed long">
+        <ui-sort-tabs></ui-sort-tabs>
+      </div>
+
+      <section data-ui="SCR-1/feed" data-rules="UI-4 UI-13 UI-14 UI-15 UI-16" aria-label="投稿の一覧">
+        <div data-state="default vote-failed" class="flex flex-col gap-4">
+          <ui-post-card unread href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="3分前" title="作り置きは何日まで大丈夫？" excerpt="日曜にまとめて作っていますが、木曜あたりが心配です。皆さんはどう判断していますか。" votes="128" comments="42" new-comments="5"></ui-post-card>
+          <ui-post-card unread href="SCR-3.html" community="ねこ部" community-href="SCR-2.html" time="12分前" title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23"></ui-post-card>
+          <ui-post-card unread href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="40分前" title="11月の高原キャンプ、寝袋は何度対応が必要？" excerpt="最低気温が0度くらいの予報です。手持ちは5度対応しかありません。" votes="54" vote="up" comments="31" new-comments="2"></ui-post-card>
+          <ui-post-card unread href="SCR-3.html" community="ねこ部" community-href="SCR-2.html" time="1時間前" title="爪とぎを3種類並べたら、結局ソファ" votes="210" comments="58"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="2時間前" title="鶏むね肉をしっとりさせる一番簡単な方法" excerpt="塩と砂糖を揉み込んで、沸騰したお湯に入れて火を止めるだけ。" votes="512" comments="97" new-comments="8"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="3時間前" title="焚き火台の灰、どう片付けていますか" votes="33" comments="12"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="ねこ部" community-href="SCR-2.html" time="5時間前" title="保護猫を迎えて1か月。やっと膝に乗ってくれた" excerpt="最初の2週間はベッドの下から出てきませんでした。" votes="1,024" vote="up" comments="140"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="6時間前" title="味噌汁の具、今日は何にしましたか" votes="45" comments="66"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="8時間前" title="ソロ用のテーブル、低いのと高いのどっち派？" votes="27" comments="19"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="10時間前" title="冷凍ご飯を一番おいしく温める時間" votes="88" vote="down" comments="25"></ui-post-card>
+        </div>
+
+        <div data-state="caught-up" class="flex flex-col gap-4">
+          <ui-state-message tone="done">新着はすべて読みました</ui-state-message>
+          <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="2時間前" title="鶏むね肉をしっとりさせる一番簡単な方法" excerpt="塩と砂糖を揉み込んで、沸騰したお湯に入れて火を止めるだけ。" votes="512" comments="97"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="3時間前" title="焚き火台の灰、どう片付けていますか" votes="33" comments="12"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="ねこ部" community-href="SCR-2.html" time="5時間前" title="保護猫を迎えて1か月。やっと膝に乗ってくれた" votes="1,024" vote="up" comments="140"></ui-post-card>
+        </div>
+
+        <div data-state="long" class="flex flex-col gap-4">
+          <ui-post-card unread href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="5時間前"
+            title="初めてのソロキャンプで持っていってよかったもの、持っていかなくてよかったもの、次は絶対に持っていくものを全部まとめてみたので、これから始める人の参考になればうれしいです"
+            excerpt="寝袋、マット、ランタン、焚き火台、チェア、テーブル、クッカー、ガスバーナー、カトラリー、ウォータージャグ、クーラーボックス、着替え、雨具、救急セット、ヘッドライト、予備電池、ゴミ袋、軍手。" votes="1.2万" comments="3,456" new-comments="128"></ui-post-card>
+          <ui-post-card href="SCR-3.html" community="はじめてのプログラミングとちょっとした質問の広場" community-href="SCR-2.html" time="1日前" title="短いタイトル" votes="9.9万" comments="1.1万"></ui-post-card>
+        </div>
+
+        <div data-state="loading" aria-busy="true">
+          <ui-skeleton count="3"></ui-skeleton>
+        </div>
+
+        <div data-state="empty">
+          <ui-state-message action-label="コミュニティを探す" action-href="SCR-5.html">参加中のコミュニティはまだありません。気になるコミュニティに参加すると、ここに新着が届きます。</ui-state-message>
+        </div>
+
+        <div data-state="error">
+          <ui-state-message tone="error" action-label="再読み込み" action-href="SCR-1.html">投稿を読み込めませんでした。通信状況を確かめて、再読み込みしてください。</ui-state-message>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div data-ui="SCR-1/tabbar" data-rules="UI-10 UI-12" class="lg:hidden">
+    <ui-tabbar current="home"></ui-tabbar>
+  </div>
+
+  <div data-ui="SCR-1/toast" data-rules="UI-18" data-state="vote-failed">
+    <ui-toast>投票できませんでした。もう一度お試しください。</ui-toast>
+  </div>
+</body>
+</html>

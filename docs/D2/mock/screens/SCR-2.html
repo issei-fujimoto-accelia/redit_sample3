@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/mock.css">
+  <script src="../assets/annotations.js" defer></script>
+  <script src="../assets/mock-kit.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <title>SCR-2 コミュニティ</title>
+</head>
+<body data-ui="SCR-2" data-states="default not-joined loading empty error join-failed" class="min-h-dvh bg-surface font-sans text-ink">
+  <div data-ui="SCR-2/header" data-rules="UI-12" class="sticky top-0 z-(--z-sticky)">
+    <ui-app-header heading="c/ねこ部" back="SCR-1.html" post-href="SCR-4.html?state=prefilled"></ui-app-header>
+  </div>
+
+  <div class="mx-auto flex max-w-page gap-8 px-4 lg:px-6">
+    <div data-ui="SCR-2/sidebar" data-rules="UI-11" class="sticky top-14 hidden self-start lg:block">
+      <ui-sidebar current="ねこ部"></ui-sidebar>
+    </div>
+
+    <main class="mx-auto w-full min-w-0 max-w-feed pt-4 pb-28 lg:pb-12">
+      <section data-ui="SCR-2/about" data-rules="UI-18" class="mb-4 rounded-md border border-line-soft bg-surface-raised p-4">
+        <div data-state="default not-joined empty error join-failed">
+          <div class="flex items-start gap-4">
+            <div class="min-w-0 flex-1">
+              <p class="text-xl font-bold">c/ねこ部</p>
+              <p class="mt-1 text-base text-ink-muted">猫との暮らしの小さな発見を持ち寄る場所</p>
+              <p class="mt-2 text-sm text-ink-muted tabular-nums">参加者 12,480人</p>
+            </div>
+            <ui-join-toggle joined data-state="default empty error" aria-label="ねこ部に参加"></ui-join-toggle>
+            <ui-join-toggle data-state="not-joined join-failed" aria-label="ねこ部に参加"></ui-join-toggle>
+          </div>
+        </div>
+        <div data-state="loading" aria-busy="true">
+          <ui-skeleton shape="row" count="1"></ui-skeleton>
+        </div>
+      </section>
+
+      <div data-ui="SCR-2/sort" class="mb-3" data-state="default not-joined loading join-failed">
+        <ui-sort-tabs></ui-sort-tabs>
+      </div>
+
+      <section data-ui="SCR-2/feed" data-rules="UI-13 UI-14 UI-15 UI-16" aria-label="投稿の一覧">
+        <div data-state="default not-joined join-failed" class="flex flex-col gap-4">
+          <ui-post-card unread href="SCR-3.html" time="12分前" title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23" new-comments="3"></ui-post-card>
+          <ui-post-card unread href="SCR-3.html" time="1時間前" title="爪とぎを3種類並べたら、結局ソファ" votes="210" comments="58"></ui-post-card>
+          <ui-post-card href="SCR-3.html" time="5時間前" title="保護猫を迎えて1か月。やっと膝に乗ってくれた" excerpt="最初の2週間はベッドの下から出てきませんでした。" votes="1,024" vote="up" comments="140"></ui-post-card>
+          <ui-post-card href="SCR-3.html" time="9時間前" title="自動給餌器、使っている人いますか" votes="41" comments="35"></ui-post-card>
+          <ui-post-card href="SCR-3.html" time="12時間前" title="寝顔コンテスト（今週）" excerpt="今週もいちばんゆるい寝顔を募集します。" votes="356" comments="204"></ui-post-card>
+          <ui-post-card href="SCR-3.html" time="1日前" title="キャットタワーを窓際に置いたら鳥を見張るように" votes="77" comments="18"></ui-post-card>
+        </div>
+        <div data-state="loading" aria-busy="true"><ui-skeleton count="3"></ui-skeleton></div>
+        <div data-state="empty">
+          <ui-state-message action-label="最初の投稿をする" action-href="SCR-4.html?state=prefilled">まだ投稿がありません。最初の話題を立ててみましょう。</ui-state-message>
+        </div>
+        <div data-state="error">
+          <ui-state-message tone="error" action-label="再読み込み" action-href="SCR-2.html">コミュニティを読み込めませんでした。再読み込みしてください。</ui-state-message>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div data-ui="SCR-2/tabbar" data-rules="UI-10" class="lg:hidden">
+    <ui-tabbar current="home"></ui-tabbar>
+  </div>
+
+  <div data-ui="SCR-2/toast" data-rules="UI-18" data-state="join-failed">
+    <ui-toast>参加できませんでした。もう一度お試しください。</ui-toast>
+  </div>
+</body>
+</html>

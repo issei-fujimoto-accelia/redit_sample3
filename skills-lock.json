@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "skills": {
+    "design-foundation": {
+      "source": "issei-fujimoto-accelia/uiux_design_skill",
+      "sourceType": "github",
+      "skillPath": "design-foundation/SKILL.md",
+      "computedHash": "d2931c742d2d8579a615736c911e0e377f43ca3f3f897425461e9544c0e984f9"
+    },
+    "design-mock": {
+      "source": "issei-fujimoto-accelia/uiux_design_skill",
+      "sourceType": "github",
+      "skillPath": "design-mock/SKILL.md",
+      "computedHash": "37d8213d6260e6f34616ca768577d206067a3e16e58153dd9c9ee20f2eb51204"
+    },
+    "design-review": {
+      "source": "issei-fujimoto-accelia/uiux_design_skill",
+      "sourceType": "github",
+      "skillPath": "design-review/SKILL.md",
+      "computedHash": "383534aa66f492633e12f3866e069c6a20ba447c80359333e8782b6f175a2392"
+    },
+    "design-structure": {
+      "source": "issei-fujimoto-accelia/uiux_design_skill",
+      "sourceType": "github",
+      "skillPath": "design-structure/SKILL.md",
+      "computedHash": "74025eda08afaa4bc3f11f66e8e4b08aebba9aa2728bcf52ee47be1c9f461acb"
+    },
+    "design-visual": {
+      "source": "issei-fujimoto-accelia/uiux_design_skill",
+      "sourceType": "github",
+      "skillPath": "design-visual/SKILL.md",
+      "computedHash": "fc6e786a72d57aaf44666d0c0bf4f7867c92ab472b141112924ceba32054f599"
+    }
+  }
+}

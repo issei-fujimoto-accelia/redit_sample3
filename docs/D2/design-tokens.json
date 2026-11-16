@@ -1,0 +1,401 @@
+{
+  "$description": "redit_sample3 のデザイントークン。ライトモードのみ（UI-9）。理由は UI_GUIDELINES.md の6節と8節（UI-N）に書く。",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "#fffcfa",
+      "$description": "画面の背景。わずかに暖色寄りの白（UI-22）",
+      "subtle": {
+        "$type": "color",
+        "$value": "#f8f1ec",
+        "$description": "まとまりの背景、仮表示"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "カード、入力欄、下部固定の領域"
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#1d1714",
+      "$description": "本文",
+      "muted": {
+        "$type": "color",
+        "$value": "#655852",
+        "$description": "補足の文（経過時間、件数）"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "#fffcfa",
+        "$description": "トーストの文字"
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#8c7f78",
+      "$description": "入力欄と押せる部品の枠（1.4.11）",
+      "soft": {
+        "$type": "color",
+        "$value": "#eadfd8",
+        "$description": "カードの縁と区切り。装飾で、意味は持たせない"
+      }
+    },
+    "heat": {
+      "$type": "color",
+      "$value": "#f0542b",
+      "$description": "熱の色。上向き投票の選択中、新着の点、深さ1の線（文字には使わない）",
+      "subtle": {
+        "$type": "color",
+        "$value": "#ffe7dd",
+        "$description": "新着の印の背景、新着コメントの一度だけの光"
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#c13a17",
+      "$description": "主要ボタンの背景、熱の色を文字に使う場合（新着の文言、選択中の数）"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "主要ボタンの文字"
+    },
+    "cool": {
+      "$type": "color",
+      "$value": "#5452d0",
+      "$description": "下向き投票の選択中、深さ2の線"
+    },
+    "depth": {
+      "green": {
+        "$type": "color",
+        "$value": "#2a8a5e",
+        "$description": "深さ3の線"
+      },
+      "amber": {
+        "$type": "color",
+        "$value": "#a37400",
+        "$description": "深さ4の線"
+      },
+      "gray": {
+        "$type": "color",
+        "$value": "#8c7f78",
+        "$description": "深さ5以降の線"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#b8262b",
+      "$description": "エラー文"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "#2b231f",
+      "$description": "トーストの背景"
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Noto Sans JP",
+        "system-ui",
+        "sans-serif"
+      ]
+    }
+  },
+  "text": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "0.75rem",
+      "$extensions": {
+        "lineHeight": "1.5"
+      },
+      "$description": "印、件数の補足"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0.875rem",
+      "$extensions": {
+        "lineHeight": "1.6"
+      },
+      "$description": "メタ情報、ボタンの補助"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$extensions": {
+        "lineHeight": "1.7"
+      },
+      "$description": "本文、コメント（UI-2）"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "1.125rem",
+      "$extensions": {
+        "lineHeight": "1.5"
+      },
+      "$description": "一覧のタイトル"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1.375rem",
+      "$extensions": {
+        "lineHeight": "1.4"
+      },
+      "$description": "詳細のタイトル、画面の見出し"
+    }
+  },
+  "weight": {
+    "normal": {
+      "$type": "dimension",
+      "$value": "400"
+    },
+    "bold": {
+      "$type": "dimension",
+      "$value": "700"
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "$value": "0.25rem"
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgb(43 35 31 / 0.08), 0 6px 16px rgb(43 35 31 / 0.10)",
+      "$description": "トースト、下部固定の入力だけ（UI-24）"
+    }
+  },
+  "breakpoint": {
+    "md": {
+      "$type": "dimension",
+      "$value": "48rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "64rem",
+      "$description": "デスクトップ幅。サイドバーを出す（UI-11）"
+    }
+  },
+  "container": {
+    "measure": {
+      "$type": "dimension",
+      "$value": "40rem",
+      "$description": "本文の1行の上限（UI-3）"
+    },
+    "feed": {
+      "$type": "dimension",
+      "$value": "42rem",
+      "$description": "一覧と詳細の列の幅"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "24rem",
+      "$description": "トーストの幅"
+    },
+    "page": {
+      "$type": "dimension",
+      "$value": "80rem",
+      "$description": "デスクトップ幅のページ全体の上限"
+    }
+  },
+  "ease": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "in": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "spring": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "$description": "行き過ぎて戻る。弾む投票だけに使う（UI-26）"
+    }
+  },
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "120ms",
+      "$description": "押下、ホバー、切り替え"
+    },
+    "bounce": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "弾む投票"
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$description": "部品の開閉、トースト"
+    },
+    "page": {
+      "$type": "duration",
+      "$value": "320ms",
+      "$description": "画面の遷移"
+    },
+    "glow": {
+      "$type": "duration",
+      "$value": "1200ms",
+      "$description": "新着コメントを一度だけ示す"
+    }
+  },
+  "z": {
+    "sticky": {
+      "$type": "dimension",
+      "$value": "10"
+    },
+    "toast": {
+      "$type": "dimension",
+      "$value": "20"
+    }
+  },
+  "$contrast": [
+    {
+      "fg": "color.ink",
+      "bg": "color.surface",
+      "min": 4.5,
+      "note": "本文"
+    },
+    {
+      "fg": "color.ink",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "カード上の本文"
+    },
+    {
+      "fg": "color.ink",
+      "bg": "color.surface.subtle",
+      "min": 4.5,
+      "note": "まとまりの上の本文"
+    },
+    {
+      "fg": "color.ink",
+      "bg": "color.heat.subtle",
+      "min": 4.5,
+      "note": "新着の光の上の本文"
+    },
+    {
+      "fg": "color.ink.muted",
+      "bg": "color.surface",
+      "min": 4.5,
+      "note": "補足の文"
+    },
+    {
+      "fg": "color.ink.muted",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "カード上の補足"
+    },
+    {
+      "fg": "color.ink.muted",
+      "bg": "color.surface.subtle",
+      "min": 4.5,
+      "note": "まとまりの上の補足"
+    },
+    {
+      "fg": "color.on-primary",
+      "bg": "color.primary",
+      "min": 4.5,
+      "note": "主要ボタンの文字"
+    },
+    {
+      "fg": "color.primary",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "新着の文言、選択中の投票数"
+    },
+    {
+      "fg": "color.primary",
+      "bg": "color.heat.subtle",
+      "min": 4.5,
+      "note": "新着の印の文字"
+    },
+    {
+      "fg": "color.cool",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "下向き投票の選択中の数"
+    },
+    {
+      "fg": "color.danger",
+      "bg": "color.surface",
+      "min": 4.5,
+      "note": "エラー文"
+    },
+    {
+      "fg": "color.danger",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "入力欄のエラー文"
+    },
+    {
+      "fg": "color.ink.inverse",
+      "bg": "color.toast",
+      "min": 4.5,
+      "note": "トーストの文字"
+    },
+    {
+      "fg": "color.line",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "入力欄と押せる部品の枠（1.4.11）"
+    },
+    {
+      "fg": "color.heat",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "上向き投票の選択中のアイコン、新着の点（1.4.11）"
+    },
+    {
+      "fg": "color.cool",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "深さ2の線"
+    },
+    {
+      "fg": "color.depth.green",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "深さ3の線"
+    },
+    {
+      "fg": "color.depth.amber",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "深さ4の線"
+    },
+    {
+      "fg": "color.depth.gray",
+      "bg": "color.surface.raised",
+      "min": 3,
+      "note": "深さ5以降の線"
+    },
+    {
+      "fg": "color.primary",
+      "bg": "color.surface",
+      "min": 3,
+      "note": "フォーカスの枠（1.4.11）"
+    }
+  ]
+}

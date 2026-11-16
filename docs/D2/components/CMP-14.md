@@ -1,0 +1,84 @@
+# CMP-14 詳細設計：コメント
+
+## 基本
+
+| 項目 | 内容 |
+|---|---|
+| 用途 | コメント1件を示し、深さを色付きの線で示す |
+| 使わない場面 | 投稿の本文（SCR-3/post） |
+| 使う画面 | SCR-3 |
+| カスタム要素名（モック） | ui-comment |
+
+## 構成
+
+| 部位 | data-ui | 内容 | 必須 |
+|---|---|---|---|
+| rail | CMP-14/rail | 深さの線 | ○ |
+| meta | CMP-14/meta | 新着の印、投稿者、経過時間 | ○ |
+| body | CMP-14/body | 本文 | ○ |
+| actions | CMP-14/actions | 投票（CMP-2 の sm）、「返信」 | ○ |
+| children | ― | 返信（入れ子の ui-comment） | ― |
+
+## 受け取る値
+
+| 名前 | 必須 | 既定値 | 選べる値 | 内容 |
+|---|---|---|---|---|
+| depth | ― | 1 | 1, 2, 3, 4, 5 | 深さ。5は5以降をまとめる |
+| author | ○ | ― | 文字列 | 投稿者 |
+| time | ○ | ― | 文字列 | 経過時間 |
+| votes | ○ | ― | 文字列 | 投票の合計 |
+| vote | ― | none | none, up, down | 自分の投票 |
+| new | ― | なし | 真偽 | 新着 |
+| glow | ― | なし | 真偽 | 新着へ移動した直後の光 |
+| replying | ― | なし | 真偽 | 返信先になっている |
+| pending | ― | なし | 真偽 | 送信中（自分の追加したコメント） |
+| more | ― | なし | 文字列 | 畳んだ返信の件数。渡すと「続きの返信 N件」 |
+
+## 状態と変種
+
+| 種類 | 名前 | 見た目の違い（トークン名） | きっかけ |
+|---|---|---|---|
+| 変種 | depth-1 | rail は border-heat | depth="1" |
+| 変種 | depth-2 | rail は border-cool | depth="2" |
+| 変種 | depth-3 | rail は border-depth-green | depth="3" |
+| 変種 | depth-4 | rail は border-depth-amber | depth="4" |
+| 変種 | depth-5 | rail は border-depth-gray | depth="5" |
+| 状態 | default | 本文は text-base、max-w-measure | 既定 |
+| 状態 | new | meta の先頭に CMP-4 | new |
+| 状態 | glow | 背景 bg-heat-subtle から消えていく | glow |
+| 状態 | replying | 背景 bg-surface-subtle、「返信」が text-primary bold | replying |
+| 状態 | pending | 不透明度を下げ、経過時間の代わりに「送信中」 | pending |
+| 状態 | collapsed | 子の代わりに「続きの返信 N件」（CMP-1 の text） | more |
+
+## 大きさと伸び縮み
+
+| 項目 | 内容 |
+|---|---|
+| 最小の大きさ | 幅は親に合わせる |
+| 幅 | 深さごとに pl-3 ずつ字下げし、本文は max-w-measure |
+| 長い内容 | 本文は省略せず折り返す。5段目以降は「続きの返信 N件」に畳む |
+
+## 動き（任意）
+
+| きっかけ | 変化 | トークン | reduced-motion のとき |
+|---|---|---|---|
+| 新着へ移動 | 背景の光が消えていく | duration-glow、ease-out | 同じ（色の変化だけのため） |
+| 送信 | 追加されたコメントが一度光る | duration-glow、ease-out | 同じ |
+
+## アクセシビリティ
+
+| 項目 | 内容 |
+|---|---|
+| role | article。ツリーは入れ子の list で深さを伝える |
+| 名前 | 「{投稿者}のコメント」 |
+| キー操作 | Tab で投票、返信の順に移る |
+| 読み上げ | 新着は「新着」、深さは list の入れ子で伝える。線は aria-hidden |
+
+## 規則と理由
+
+| 規則 | 理由 |
+|---|---|
+| UI-2 | 本文は16px、行間1.7 |
+| UI-3 | 1行は40字以内 |
+| UI-15 | 新着コメントに印 |
+| UI-30 | 新着へ移動したら一度だけ光る |

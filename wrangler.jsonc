@@ -1,0 +1,13 @@
+{
+  // docs/D2/mock/ のモック（静的ファイル）だけを配信する Worker。スクリプト（main）は持たない。
+  "name": "redit-sample3-mock",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "directory": "./docs/D2/mock",
+    // /screens/SCR-1.html と /screens/SCR-1 の両方で開ける（既定の挙動を明示）
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

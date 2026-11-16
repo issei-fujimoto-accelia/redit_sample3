@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/mock.css">
+  <script src="../assets/annotations.js" defer></script>
+  <script src="../assets/mock-kit.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <title>SCR-3 投稿詳細</title>
+</head>
+<body data-ui="SCR-3" data-states="default loading no-comments no-new replying sending send-failed error long vote-failed" class="min-h-dvh bg-surface font-sans text-ink">
+  <div data-ui="SCR-3/header" class="sticky top-0 z-(--z-sticky)">
+    <ui-app-header heading="c/自炊のコツ" back="SCR-1.html"></ui-app-header>
+  </div>
+
+  <main class="mx-auto w-full max-w-feed px-4 pt-4 pb-44 lg:pb-12">
+    <section data-ui="SCR-3/post" data-rules="UI-2 UI-3 UI-13">
+      <article data-state="default no-comments no-new replying sending send-failed vote-failed">
+        <p class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+          <a href="SCR-2.html" class="inline-flex min-h-6 items-center font-bold text-ink hover:underline" data-rules="UI-38">c/自炊のコツ</a><span aria-hidden="true">・</span><span>yuki</span><span aria-hidden="true">・</span><span>3時間前</span>
+        </p>
+        <h2 class="mt-2 text-xl font-bold">作り置きは何日まで大丈夫？</h2>
+        <div class="mt-3 max-w-measure space-y-3 text-base">
+          <p>日曜にまとめて作っていますが、木曜あたりになると食べてよいのか心配になります。</p>
+          <p>冷蔵で何日、冷凍なら何日、と決めている人がいたら、目安と理由を教えてください。おかずの種類によって分けているかどうかも知りたいです。</p>
+        </div>
+        <div class="mt-2 -ml-3 flex items-center gap-3">
+          <ui-vote count="128" value="up"></ui-vote>
+          <span class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 42件</span>
+        </div>
+      </article>
+      <article data-state="long">
+        <p class="flex flex-wrap items-center gap-2 text-sm text-ink-muted"><a href="SCR-2.html" class="inline-flex min-h-6 items-center font-bold text-ink hover:underline" data-rules="UI-38">c/自炊のコツ</a><span aria-hidden="true">・</span><span>yuki</span><span aria-hidden="true">・</span><span>3時間前</span></p>
+        <h2 class="mt-2 text-xl font-bold">一人暮らし10年目、作り置きと冷凍のルールを全部書き出してみたら思ったより長くなったので共有します</h2>
+        <div class="mt-3 max-w-measure space-y-3 text-base">
+          <p>まず前提として、冷蔵の作り置きは3日で食べ切る、と決めています。4日目以降に残ったものは、火を通し直してから冷凍に回します。</p>
+          <p>汁気の多いおかずは傷みやすいので、最初から小分けにして冷凍します。和え物は当日と翌日だけ。揚げ物は冷凍して、食べるときにトースターで温め直すと食感が戻ります。</p>
+          <p>ご飯は炊きたてを一膳ずつラップで包み、粗熱が取れたらすぐ冷凍。肉は買ってきた日に下味をつけて冷凍すると、平日の調理が10分で終わります。</p>
+          <p>このルールにしてから、捨てる食材がほとんどなくなりました。皆さんのルールもぜひ教えてください。</p>
+        </div>
+        <div class="mt-2 -ml-3 flex items-center gap-3"><ui-vote count="1.2万"></ui-vote><span class="text-sm text-ink-muted tabular-nums">コメント 3,456件</span></div>
+      </article>
+      <div data-state="loading" aria-busy="true"><ui-skeleton count="1"></ui-skeleton></div>
+      <div data-state="error">
+        <ui-state-message tone="error" action-label="再読み込み" action-href="SCR-3.html">投稿を読み込めませんでした。再読み込みしてください。</ui-state-message>
+      </div>
+    </section>
+
+    <section data-ui="SCR-3/composer" data-rules="UI-17 UI-19" data-state="default no-comments no-new replying sending send-failed long vote-failed"
+      class="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t border-line-soft bg-surface-raised px-4 pt-2 pb-4 shadow-raised lg:static lg:mt-6 lg:rounded-md lg:border lg:shadow-none">
+      <div class="mx-auto flex max-w-feed flex-col gap-2">
+        <p data-state="send-failed" role="alert" class="flex items-center gap-2 text-sm text-danger">送信できませんでした。書いた内容は残っています。</p>
+        <div data-state="replying sending send-failed" class="flex items-center justify-between gap-2 text-sm text-ink-muted">
+          <span><span class="font-bold text-ink">taro</span> さんに返信</span>
+          <a href="SCR-3.html" aria-label="返信をやめる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">✕</a>
+        </div>
+        <div class="flex items-end gap-2">
+          <div class="min-w-0 flex-1">
+            <ui-text-field data-state="default no-comments no-new long vote-failed replying" label="コメント" hide-label placeholder="コメントを書く"></ui-text-field>
+            <ui-text-field data-state="sending send-failed" label="コメント" hide-label value="冷凍の日付はマスキングテープに書いています"></ui-text-field>
+          </div>
+          <div class="shrink-0">
+            <ui-button data-state="default no-comments no-new long vote-failed replying" disabled>送信</ui-button>
+            <ui-button data-state="sending" busy disabled>送信</ui-button>
+            <ui-button data-state="send-failed">再試行</ui-button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div data-ui="SCR-3/new-jump" data-rules="UI-15" data-state="default replying sending send-failed long vote-failed"
+      class="mt-6 flex items-center justify-between gap-3 rounded-md bg-heat-subtle px-4 py-2">
+      <ui-new-badge count="5"></ui-new-badge>
+      <ui-button href="#new-1" variant="text" size="sm">次の新着へ ↓</ui-button>
+    </div>
+
+    <section data-ui="SCR-3/comments" data-rules="UI-2 UI-3 UI-4 UI-15" aria-label="コメント" class="mt-4">
+      <ol data-state="default replying sending send-failed vote-failed" class="flex flex-col gap-3">
+        <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
+          <!--children-->
+          <ui-comment data-state="default vote-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。
+            <!--children-->
+            <ui-comment id="new-1" class="target:bg-heat-subtle rounded-md transition-colors duration-(--duration-glow)" depth="3" author="hana" time="20分前" votes="5" new>汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
+          </ui-comment>
+          <ui-comment data-state="replying sending send-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up" replying>同じく3日派です。汁気の多いものは最初から冷凍しています。
+            <!--children-->
+            <ui-comment depth="3" author="hana" time="20分前" votes="5" new>汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
+            <ui-comment data-state="sending" depth="3" author="あなた" time="今" votes="1" pending>冷凍の日付はマスキングテープに書いています</ui-comment>
+          </ui-comment>
+        </ui-comment>
+        <ui-comment depth="1" author="ken" time="1時間前" votes="21">保存容器を煮沸してから使うだけで、だいぶ持ちが変わりました。
+          <!--children-->
+          <ui-comment depth="2" author="sora" time="45分前" votes="3" new>煮沸は面倒なので、アルコールスプレーで済ませています。
+            <!--children-->
+            <ui-comment depth="3" author="ken" time="30分前" votes="2" new>それでも十分だと思います。
+              <!--children-->
+              <ui-comment depth="4" author="sora" time="15分前" votes="1" new>ありがとうございます、続けてみます。
+                <!--children-->
+                <ui-comment depth="5" author="yuki" time="5分前" votes="1" new more="2">参考になります！</ui-comment>
+              </ui-comment>
+            </ui-comment>
+          </ui-comment>
+        </ui-comment>
+        <ui-comment depth="1" author="mio" time="3時間前" votes="8">和え物は当日と翌日だけにしています。</ui-comment>
+      </ol>
+
+      <ol data-state="no-new" class="flex flex-col gap-3">
+        <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
+          <!--children-->
+          <ui-comment depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。</ui-comment>
+        </ui-comment>
+        <ui-comment depth="1" author="mio" time="3時間前" votes="8">和え物は当日と翌日だけにしています。</ui-comment>
+      </ol>
+
+      <ol data-state="long" class="flex flex-col gap-3">
+        <ui-comment depth="1" author="mikan" time="2時間前" votes="2,345">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。冷凍したものは1か月以内に食べ切るようにしていて、容器に日付を書いたマスキングテープを貼っています。冷凍庫の手前に古いものを置くだけで、食べ忘れがかなり減りました。
+          <!--children-->
+          <ui-comment depth="2" author="taro" time="1時間前" votes="512">日付を書くの、大事ですね。
+            <!--children-->
+            <ui-comment depth="3" author="hana" time="50分前" votes="88" new>テープの色を曜日で変えるとさらに分かりやすいです。
+              <!--children-->
+              <ui-comment depth="4" author="ken" time="40分前" votes="12">それいいですね。
+                <!--children-->
+                <ui-comment depth="5" author="sora" time="30分前" votes="3" more="4">真似します。</ui-comment>
+              </ui-comment>
+            </ui-comment>
+          </ui-comment>
+        </ui-comment>
+      </ol>
+
+      <div data-state="no-comments">
+        <ui-state-message>まだコメントはありません。最初のコメントを書きましょう。</ui-state-message>
+      </div>
+      <div data-state="loading" aria-busy="true"><ui-skeleton shape="comment" count="4"></ui-skeleton></div>
+    </section>
+  </main>
+
+  <div data-ui="SCR-3/toast" data-rules="UI-18" data-state="vote-failed">
+    <ui-toast class="bottom-36 lg:bottom-6">投票できませんでした。もう一度お試しください。</ui-toast>
+  </div>
+</body>
+</html>
