@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-M-6, FR-M-8, FR-A-3, FR-A-4, FR-A-9, NFR-4, NFR-9, NFR-15]
@@ -55,7 +55,7 @@ UI 文書（004、006 で扱う）。
 |---|---|---|
 | docs/D2/REQUIREMENTS.md 3節、4節、5節、7節 | 範囲外、FR、NFR、未決事項 | 更新する |
 | docs/D2/GLOSSARY.md | 未判定、スレッド | 更新する |
-| docs/D1/PROJECT_OVERVIEW.md | 範囲外 | 更新する（承認後） |
+| docs/D1/PROJECT_OVERVIEW.md | 範囲外 | 更新する（承認済み） |
 | docs/D2/ARCHITECTURE.md 4.1節、13節、14節 | 未判定の説明、対応表、上流への反映 | 更新する |
 | docs/D2/DATA_DESIGN.md 4.1節 | `pending` の説明 | 更新しない（既に要件の変更後と同じ） |
 | docs/D2/API_SPEC.md `aiRequested` | 作成中の表示 | 更新しない（FR-A-9 を参照に足すだけ） |
@@ -64,12 +64,20 @@ UI 文書（004、006 で扱う）。
 
 | 文書 | 反映内容 | 状態 |
 |---|---|---|
-| docs/D1/PROJECT_OVERVIEW.md | 範囲外の節（OV-52, OV-53, OV-54, OV-55, OV-56, OV-57, OV-58, OV-59）を書いた。内容の承認を待つ | 承認待ち |
+| docs/D1/PROJECT_OVERVIEW.md | 範囲外の節（OV-52, OV-53, OV-54, OV-55, OV-56, OV-57, OV-58, OV-59）を書いた。2026-11-19 ユーザーが承認 | 反映済み |
 | spec/CONCEPT.md C-16 | 検証でルートが使えないと分かったときに見直す。今は変えない | 不要 |
 | docs/D1/PROJECT_OVERVIEW.md OV-34 | 「UI 文書を見直す」のまま。見直しは Issue 004〜008 で行う | 不要 |
 
 ## Acceptance criteria
 
-- [ ] 差分が正の文書に反映されている
-- [ ] 上流への反映がすべて「反映済み」または「不要」になっている
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] 差分が正の文書に反映されている
+- [x] 上流への反映がすべて「反映済み」または「不要」になっている
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+
+## 実装メモ
+
+- 「未判定」は判定の待ちと失敗の両方を含む意味にし、由来を FR-M-6 に変えた。
+- 作成中の表示（FR-A-9）は、画面を開き直すまで出す。
+- Overview の範囲外の節（OV-52〜OV-59）は、2026-11-19 にユーザーが承認した。
+- 文書だけの Issue のためテストはない。検証：`table-length` 違反0件（変更した文書）、`trace_check` ERROR 0件。
+- レビュー：`docs/work/reviews/2026-11-19-issue-003.md`（中4件、低4件。すべて反映）。spec-analyze：`docs/work/analyze/2026-11-19-change-003.md`（CRITICAL・HIGH 0件）。
