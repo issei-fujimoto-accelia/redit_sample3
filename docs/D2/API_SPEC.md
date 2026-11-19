@@ -30,7 +30,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | HTTP | `code` | 条件 |
 |---|---|---|
 | 400 | `validation_error` | 入力が `DATA_DESIGN.md` 3節の制約に反する |
-| 400 | `invalid_parent` | 5段目のコメントに返信しようとした（FR-K-3） |
+| 400 | `invalid_parent` | 返信先が、同じ投稿の表示するコメントでない |
 | 401 | `unauthenticated` | `X-Board-User` がない |
 | 403 | `forbidden` | 作成者でない人が削除しようとした |
 | 404 | `not_found` | 対象がない。削除済みと非表示も含む |
@@ -90,7 +90,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 |---|---|---|
 | `id` | string | ― |
 | `parentId` | string / null | 返信先 |
-| `depth` | number | 深さ（1〜5） |
+| `depth` | number | 深さ（1以上）。SPA は5段目以降を畳む（SCR-3） |
 | `body` | string / null | 本文。削除済みで返信があるときは null（FR-K-5） |
 | `deleted` | boolean | 削除済みか |
 | `author` | `Author` / null | 作成者。AI コメントと削除済みは null |
@@ -101,7 +101,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `moderation` | `"pending"` / `"passed"` | ― |
 | `isNew` | boolean | 新着コメントか（FR-R-3） |
 | `createdAt` | string | ― |
-| `replies` | `Comment[]` | 返信。深さ5のコメントでは常に空 |
+| `replies` | `Comment[]` | 返信。深さの上限なく入れ子にする |
 
 ## 3. エンドポイント
 
@@ -111,7 +111,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `GET /api/me/communities` | 参加中のコミュニティと未読数 | FR-R-5 |
 | `GET /api/communities` | コミュニティの一覧（参加者の多い順） | FR-C-3, FR-C-8, FR-C-9, FR-C-10 |
 | `POST /api/communities` | コミュニティの作成と参加 | FR-C-1, FR-C-2, FR-C-7 |
-| `GET /api/communities/:id` | コミュニティ | FR-C-3 |
+| `GET /api/communities/:id` | コミュニティ | FR-C-3, FR-C-8, FR-C-9 |
 | `PUT /api/communities/:id/membership` | 参加 | FR-C-4 |
 | `DELETE /api/communities/:id/membership` | 退会 | FR-C-5 |
 | `GET /api/communities/:id/posts` | コミュニティの投稿の一覧 | FR-C-6 |
@@ -120,7 +120,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `GET /api/posts/:id` | 投稿とコメント。投稿を既読にする | FR-P-3, FR-R-1, FR-R-3 |
 | `DELETE /api/posts/:id` | 投稿の削除 | FR-P-4, FR-P-5 |
 | `GET /api/posts/:id/summary` | 要約 | FR-S-1, FR-S-2 |
-| `POST /api/posts/:id/comments` | コメントと返信の作成 | FR-K-1, FR-K-2, FR-M-1, FR-A-1, FR-A-2 |
+| `POST /api/posts/:id/comments` | コメントと返信の作成 | FR-K-1, FR-K-2, FR-K-6, FR-M-1, FR-A-1 |
 | `DELETE /api/comments/:id` | コメントの削除 | FR-K-4, FR-K-5 |
 | `POST /api/votes` | 投票、取り消し、切り替え | FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-A-8 |
 | `POST /api/title-suggestions` | タイトル提案 | FR-T-1, FR-T-3 |
@@ -175,7 +175,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 ### `GET /api/posts/:id`
 
 - 応答 200：`{ "post": Post, "comments": Comment[] }`
-- `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる。返信は5段まで入れ子にする
+- `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる。返信は深さの上限なく入れ子にする（FR-K-6）
 - 非表示のコメントと、返信のない削除済みのコメントは含めない
 - `post.unread`、`post.newCommentCount`、`isNew` は、この取得の前の `last_read_at` で求める。取得の後に投稿を既読にする（FR-R-1, FR-R-3）
 - エラー：404

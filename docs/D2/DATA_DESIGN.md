@@ -9,7 +9,7 @@ erDiagram
   communities ||--o{ memberships : "参加"
   communities ||--o{ posts : "投稿"
   posts ||--o{ comments : "コメント"
-  comments ||--o{ comments : "返信（5段まで）"
+  comments ||--o{ comments : "返信"
   posts ||--o{ votes : "投票"
   posts ||--o{ post_reads : "既読"
   comments ||--o{ votes : "投票"
@@ -74,7 +74,7 @@ erDiagram
 | `id` | TEXT | PRIMARY KEY | ― |
 | `post_id` | TEXT | NOT NULL、`posts.id` を参照 | ― |
 | `parent_id` | TEXT | NULL、`comments.id` を参照 | 返信先。NULL は投稿へのコメント |
-| `depth` | INTEGER | NOT NULL、1〜5 | 深さ。投稿へのコメントは1、返信は返信先の深さ＋1 |
+| `depth` | INTEGER | NOT NULL、1以上 | 深さ。投稿へのコメントは1、返信は返信先の深さ＋1。上限はない（FR-K-6） |
 | `author_id` | TEXT | NULL | 作成者。AI コメントは NULL |
 | `body` | TEXT | NOT NULL | 本文 |
 | `is_ai` | INTEGER | NOT NULL DEFAULT 0 | AI コメントなら 1 |
@@ -86,7 +86,7 @@ erDiagram
 | `deleted_at` | INTEGER | NULL | 削除した日時 |
 | `created_at` | INTEGER | NOT NULL | ― |
 
-- 返信先の `depth` が5のコメントへの返信は禁じる。api の Worker が確かめる（FR-K-3）。
+- 返信先は同じ投稿のコメントに限る。api の Worker が確かめる。深さの上限は設けない（FR-K-6）。
 
 ### `votes`
 

@@ -257,12 +257,12 @@ sequenceDiagram
 | FR-H-1, FR-H-2, FR-H-3 | 2節（api の Worker）、5節 |
 | FR-R-1, FR-R-2, FR-R-3, FR-R-4, FR-R-5, FR-R-6, FR-R-7 | 2節（api の Worker、SPA）、5節 |
 | FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | 2節、5節、9節 |
-| FR-K-1, FR-K-2, FR-K-3, FR-K-4, FR-K-5 | 2節、5節、9節 |
+| FR-K-1, FR-K-2, FR-K-4, FR-K-5, FR-K-6 | 2節、5節、9節 |
 | FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-V-5 | 2節、5節 |
 | FR-M-1, FR-M-2, FR-M-3, FR-M-4, FR-M-5, FR-M-6, FR-M-7, FR-M-8 | 4.1節、7.1節、8節、ADR-6 |
 | FR-T-1, FR-T-2, FR-T-3 | 4.2節、7.1節 |
 | FR-S-1, FR-S-2 | 4.3節、7.1節、8節 |
-| FR-A-1, FR-A-2, FR-A-3, FR-A-4, FR-A-5, FR-A-6, FR-A-7 | 4.4節、7.3節、ADR-6、ADR-7 |
+| FR-A-1, FR-A-3, FR-A-4, FR-A-5, FR-A-6, FR-A-7 | 4.4節、7.3節、ADR-6、ADR-7 |
 | FR-A-8 | 4.5節、ADR-9 |
 | NFR-1 | 1節、ADR-1 |
 | NFR-2 | 3節、ADR-2 |
