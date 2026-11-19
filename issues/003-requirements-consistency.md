@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: created
+status: doing
 type: change
 plan: []
 requirements: [FR-M-6, FR-M-8, FR-A-3, NFR-4, NFR-9]
@@ -44,7 +44,7 @@ UI 文書（004、006 で扱う）。
 | ADDED | FR-A-9 | AI コメントの作成を始めたとき、システムは作成中であることを表示する（#20） | docs/D2/REQUIREMENTS.md |
 | ADDED | NFR-15 | 画面はモバイル幅とデスクトップ幅の両方で使える（#23） | docs/D2/REQUIREMENTS.md |
 | ADDED | ― | 範囲外に、日本語以外の表示、ダークモード、プロフィール、通知、検索を足す（#17） | docs/D2/REQUIREMENTS.md 3節 |
-| ADDED | ― | 範囲外の節を足し、REQUIREMENTS の範囲外を写す（#18） | docs/D1/PROJECT_OVERVIEW.md |
+| ADDED | OV-52, OV-53, OV-54, OV-55, OV-56, OV-57, OV-58, OV-59 | 範囲外の節を足し、REQUIREMENTS の範囲外を写す（#18） | docs/D1/PROJECT_OVERVIEW.md |
 | ADDED | ― | 「スレッド」を「投稿とそのコメントのまとまり」として定義し、投稿の言い換えから外す（#24） | docs/D2/GLOSSARY.md |
 
 ## 影響範囲
@@ -64,7 +64,7 @@ UI 文書（004、006 で扱う）。
 
 | 文書 | 反映内容 | 状態 |
 |---|---|---|
-| docs/D1/PROJECT_OVERVIEW.md | 範囲外の節 | 承認待ち |
+| docs/D1/PROJECT_OVERVIEW.md | 範囲外の節（OV-52, OV-53, OV-54, OV-55, OV-56, OV-57, OV-58, OV-59）を書いた。内容の承認を待つ | 承認待ち |
 | spec/CONCEPT.md C-16 | 検証でルートが使えないと分かったときに見直す。今は変えない | 不要 |
 
 ## Acceptance criteria

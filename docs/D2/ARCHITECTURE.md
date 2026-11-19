@@ -264,6 +264,7 @@ sequenceDiagram
 | FR-S-1, FR-S-2 | 4.3節、7.1節、8節 |
 | FR-A-1, FR-A-3, FR-A-4, FR-A-5, FR-A-6, FR-A-7 | 4.4節、7.3節、ADR-6、ADR-7 |
 | FR-A-8 | 4.5節、ADR-9 |
+| FR-A-9 | 4.4節（`aiRequested`） |
 | NFR-1 | 1節、ADR-1 |
 | NFR-2 | 3節、ADR-2 |
 | NFR-3 | 9節、ADR-3 |
@@ -276,11 +277,12 @@ sequenceDiagram
 | NFR-12 | 8節、ADR-5 |
 | NFR-13 | 6節 |
 | NFR-14 | 5節（上限は DATA_DESIGN.md） |
+| NFR-15 | 2節（SPA）。画面の規則は UI 文書 |
 
 ## 14. 上流への反映
 
 | 内容 | 影響する上流 |
 |---|---|
-| ルートで Workers AI のモデルを使えないときの振り分け方を決めた（ADR-7） | REQUIREMENTS.md 7節 |
-| ADR-8 の 2 を採ると、本番だけ AI バインディングを使わなくなる | NFR-4 |
+| ルートで Workers AI のモデルを使えないときの振り分け方を決めた（ADR-7）。反映済み | REQUIREMENTS.md 7節 |
+| ADR-8 の 2 を採ると、本番だけ AI バインディングを使わなくなる。未決事項として反映済み | NFR-4 |
 | 要約を D1 に保存しないことにした | FR-S-1 |
