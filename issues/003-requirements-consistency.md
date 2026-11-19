@@ -3,7 +3,7 @@ created_at: 2026-11-19
 status: doing
 type: change
 plan: []
-requirements: [FR-M-6, FR-M-8, FR-A-3, NFR-4, NFR-9]
+requirements: [FR-M-6, FR-M-8, FR-A-3, FR-A-4, FR-A-9, NFR-4, NFR-9, NFR-15]
 refs: [UI-8, UI-9, UI-21]
 requires: human
 ---
@@ -66,6 +66,7 @@ UI 文書（004、006 で扱う）。
 |---|---|---|
 | docs/D1/PROJECT_OVERVIEW.md | 範囲外の節（OV-52, OV-53, OV-54, OV-55, OV-56, OV-57, OV-58, OV-59）を書いた。内容の承認を待つ | 承認待ち |
 | spec/CONCEPT.md C-16 | 検証でルートが使えないと分かったときに見直す。今は変えない | 不要 |
+| docs/D1/PROJECT_OVERVIEW.md OV-34 | 「UI 文書を見直す」のまま。見直しは Issue 004〜008 で行う | 不要 |
 
 ## Acceptance criteria
 

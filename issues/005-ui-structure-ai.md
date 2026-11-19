@@ -3,7 +3,7 @@ created_at: 2026-11-19
 status: created
 type: change
 plan: []
-requirements: [FR-M-5, FR-M-8, FR-T-1, FR-T-2, FR-T-3, FR-S-1, FR-S-2, FR-A-1, FR-A-3, FR-A-6]
+requirements: [FR-M-5, FR-M-6, FR-M-8, FR-T-1, FR-T-2, FR-T-3, FR-S-1, FR-S-2, FR-A-1, FR-A-3, FR-A-6, FR-A-9]
 refs: [FLW-4, SCR-3, SCR-4, UI-21]
 fix_with: design-structure
 requires: human

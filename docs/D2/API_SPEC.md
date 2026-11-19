@@ -81,7 +81,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `commentCount` | number | 表示するコメントの数 |
 | `unread` | boolean | 未読か（FR-R-2） |
 | `newCommentCount` | number | 新着コメントの数。未読の投稿では 0。条件は DATA_DESIGN.md 2節（FR-R-4） |
-| `moderation` | `"pending"` / `"passed"` | `pending` なら未判定の印を付ける（FR-M-8） |
+| `moderation` | `"pending"` / `"passed"` | `pending` なら未判定の印を付ける（FR-M-6, FR-M-8） |
 | `createdAt` | string | ― |
 
 ### `Comment`
@@ -197,7 +197,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 
 - 入力：`{ "body": string, "parentId": string | null }`
 - 応答 201：`{ "comment": Comment, "aiRequested": boolean }`
-- `aiRequested` は、本文に「@ai」を含み、AI コメントの作成を始めたとき true にする。SPA は「AI が返信を作成中」と表示する（FR-A-3）
+- `aiRequested` は、本文に「@ai」を含み、AI コメントの作成を始めたとき true にする。SPA は、画面を開き直すまで「AI が返信を作成中」と表示する（FR-A-3, FR-A-9）
 - エラー：400 `validation_error`、400 `invalid_parent`、404、422 `moderation_rejected`
 
 ### `DELETE /api/comments/:id`
