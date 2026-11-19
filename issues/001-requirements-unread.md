@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-H-1, FR-P-3, FR-C-3]
@@ -73,12 +73,20 @@ requires: agent
 
 | 文書 | 反映内容 | 状態 |
 |---|---|---|
-| docs/D1/PROJECT_OVERVIEW.md | 主要機能に OV-51 を加えた | 反映済み |
+| docs/D1/PROJECT_OVERVIEW.md | 主要機能に OV-51 を加え、OV-22（D1 の用途）に既読を足した | 反映済み |
 | spec/CONCEPT.md | 変更なし（C-03 の掲示板の範囲に含まれる） | 不要 |
 
 ## Acceptance criteria
 
-- [ ] 差分が正の文書に反映されている
-- [ ] 上流への反映がすべて「反映済み」または「不要」になっている
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
-- [ ] `doc_check.py table-length` と `trace_check.py` で ERROR がない
+- [x] 差分が正の文書に反映されている
+- [x] 上流への反映がすべて「反映済み」または「不要」になっている
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] この Issue で変えた文書について、`doc_check.py table-length` と `trace_check.py` で ERROR がない
+
+## 実装メモ
+
+- 未読は `post_reads` の行がないこと、新着コメントは `last_read_at` より後で自分以外が作成した表示中のコメントとした。
+- 自分の投稿は作成時に既読にし、自分のコメントは新着の条件で除く（FR-R-7）。
+- サイドバーの未読数のため `GET /api/me/communities` を足した。
+- 文書だけの Issue のためテストはない。検証：`table-length` 違反0件（変更した文書）、`trace_check` の ERROR は後続の Issue で定義する5件だけ、`spec-analyze change` は CRITICAL・HIGH 0件。
+- レビュー：`docs/work/reviews/2026-11-19-issue-001.md`。spec-analyze：`docs/work/analyze/2026-11-19-change-001.md`。

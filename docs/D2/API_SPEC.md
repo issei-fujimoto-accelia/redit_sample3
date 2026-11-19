@@ -78,7 +78,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `myVote` | `1` / `-1` / `0` | 自分の投票。0 は未投票 |
 | `commentCount` | number | 表示するコメントの数 |
 | `unread` | boolean | 未読か（FR-R-2） |
-| `newCommentCount` | number | 新着コメントの数。未読の投稿では 0（FR-R-4） |
+| `newCommentCount` | number | 新着コメントの数。未読の投稿では 0。条件は DATA_DESIGN.md 2節（FR-R-4） |
 | `moderation` | `"pending"` / `"passed"` | `pending` なら未判定の印を付ける（FR-M-8） |
 | `createdAt` | string | ― |
 
@@ -173,7 +173,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 - 応答 200：`{ "post": Post, "comments": Comment[] }`
 - `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる
 - 非表示のコメントと、返信のない削除済みのコメントは含めない
-- `isNew` は、この取得の前の `last_read_at` で判定する。取得の後に投稿を既読にする（FR-R-1, FR-R-3）
+- `post.unread`、`post.newCommentCount`、`isNew` は、この取得の前の `last_read_at` で求める。取得の後に投稿を既読にする（FR-R-1, FR-R-3）
 - エラー：404
 
 ### `DELETE /api/posts/:id`
