@@ -9,7 +9,7 @@ erDiagram
   communities ||--o{ memberships : "参加"
   communities ||--o{ posts : "投稿"
   posts ||--o{ comments : "コメント"
-  comments ||--o{ comments : "返信（1段）"
+  comments ||--o{ comments : "返信（5段まで）"
   posts ||--o{ votes : "投票"
   posts ||--o{ post_reads : "既読"
   comments ||--o{ votes : "投票"
@@ -74,6 +74,7 @@ erDiagram
 | `id` | TEXT | PRIMARY KEY | ― |
 | `post_id` | TEXT | NOT NULL、`posts.id` を参照 | ― |
 | `parent_id` | TEXT | NULL、`comments.id` を参照 | 返信先。NULL は投稿へのコメント |
+| `depth` | INTEGER | NOT NULL、1〜5 | 深さ。投稿へのコメントは1、返信は返信先の深さ＋1 |
 | `author_id` | TEXT | NULL | 作成者。AI コメントは NULL |
 | `body` | TEXT | NOT NULL | 本文 |
 | `is_ai` | INTEGER | NOT NULL DEFAULT 0 | AI コメントなら 1 |
@@ -85,7 +86,7 @@ erDiagram
 | `deleted_at` | INTEGER | NULL | 削除した日時 |
 | `created_at` | INTEGER | NOT NULL | ― |
 
-- 返信の返信は禁じる。`parent_id` の先のコメントの `parent_id` が NULL であることを、api の Worker が確かめる（FR-K-3）。
+- 返信先の `depth` が5のコメントへの返信は禁じる。api の Worker が確かめる（FR-K-3）。
 
 ### `votes`
 
@@ -122,6 +123,15 @@ erDiagram
 
 「表示するコメント」は `comment_count` と同じ範囲（削除済みと非表示を除き、AI コメントを含む）とする（4.3節）。
 
+### コミュニティの数値
+
+| 値 | 求め方 | 要件 |
+|---|---|---|
+| 参加者数 | `memberships` の行の数 | FR-C-8 |
+| 今日の投稿数 | 日本時間の当日0時以降に作成した、表示する投稿の数 | FR-C-9 |
+
+どちらも取得のたびに集計する。列として持たない。
+
 ### インデックス
 
 | インデックス | 用途 |
@@ -129,6 +139,7 @@ erDiagram
 | `posts (community_id, created_at DESC)` | コミュニティの新着順（FR-C-6） |
 | `posts (community_id, score DESC, created_at DESC)` | コミュニティの人気順（FR-C-6, FR-H-3） |
 | `memberships (user_id)` | ホームの対象のコミュニティ（FR-H-1） |
+| `memberships (community_id)` | 参加者数（FR-C-8, FR-C-10） |
 | `comments (post_id, created_at)` | 投稿のコメントの表示（FR-P-3）、新着コメントの数（FR-R-4） |
 | `post_reads (user_id)` | 未読の判定（FR-R-2, FR-R-5） |
 
@@ -140,7 +151,7 @@ api の Worker が、保存の前に次を検証する。文字数は前後の�
 |---|---|---|
 | コミュニティの名前 | 1字 | 30字 |
 | コミュニティの説明 | 0字 | 200字 |
-| タイトル | 1字 | 100字 |
+| タイトル | 1字 | 300字 |
 | 投稿の本文 | 0字 | 5,000字 |
 | コメントの本文 | 1字 | 2,000字 |
 

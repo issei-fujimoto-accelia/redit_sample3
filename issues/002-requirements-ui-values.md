@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: created
+status: doing
 type: change
 plan: []
 requirements: [FR-K-3, NFR-14, FR-C-3]
@@ -40,11 +40,12 @@ UI 文書とモック。実装。
 
 | 種別 | ID | 内容 | 文書 |
 |---|---|---|---|
-| MODIFIED | FR-K-3 | システムは、6段目になる返信を受け付けない | docs/D2/REQUIREMENTS.md |
+| MODIFIED | FR-K-3 | システムは、深さが6段になるコメントを受け付けない | docs/D2/REQUIREMENTS.md |
+| MODIFIED | FR-A-1, FR-A-2 | AI コメントは「@ai」を含むコメントへの返信にする。5段目なら同じ返信先にする | docs/D2/REQUIREMENTS.md |
 | MODIFIED | AC-15 | 5段目のコメントに返信しようとすると、システムは受け付けない | docs/D2/REQUIREMENTS.md |
 | ADDED | FR-C-8 | システムはコミュニティの参加者数を表示する | docs/D2/REQUIREMENTS.md |
 | ADDED | FR-C-9 | システムはコミュニティの今日の投稿数を表示する | docs/D2/REQUIREMENTS.md |
-| ADDED | FR-C-10 | 利用者はコミュニティの一覧を参加者の多い順で表示できる | docs/D2/REQUIREMENTS.md |
+| ADDED | FR-C-10 | システムはコミュニティの一覧を、参加者の多い順に表示する | docs/D2/REQUIREMENTS.md |
 | MODIFIED | ― | `comments` に深さを持たせ、返信の検証を5段に変える | docs/D2/DATA_DESIGN.md 2節 |
 | MODIFIED | ― | タイトルの上限を300字にする | docs/D2/DATA_DESIGN.md 3節 |
 | MODIFIED | ― | `Community` に参加者数と今日の投稿数を足す。一覧の並びを参加者の多い順にする | docs/D2/API_SPEC.md |
@@ -56,7 +57,7 @@ UI 文書とモック。実装。
 
 | 場所 | 内容 | 対応 |
 |---|---|---|
-| docs/D2/REQUIREMENTS.md FR-K-3、AC-15 | 返信の深さ | 更新する |
+| docs/D2/REQUIREMENTS.md FR-K-3、AC-15、FR-A-1、FR-A-2 | 返信の深さと AI コメントの返信先 | 更新する |
 | docs/D2/DATA_DESIGN.md 2節、3節 | `comments`、上限の表 | 更新する |
 | docs/D2/API_SPEC.md 1.2節、2節、4節 | エラー、`Comment`、`Community`、一覧 | 更新する |
 | docs/D2/ARCHITECTURE.md 13節 | 対応表 | 更新する |

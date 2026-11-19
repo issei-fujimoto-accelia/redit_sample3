@@ -253,7 +253,7 @@ sequenceDiagram
 
 | 要件 | 実現する節と ADR |
 |---|---|
-| FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-6, FR-C-7 | 2節（api の Worker）、5節 |
+| FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-6, FR-C-7, FR-C-8, FR-C-9, FR-C-10 | 2節（api の Worker）、5節 |
 | FR-H-1, FR-H-2, FR-H-3 | 2節（api の Worker）、5節 |
 | FR-R-1, FR-R-2, FR-R-3, FR-R-4, FR-R-5, FR-R-6, FR-R-7 | 2節（api の Worker、SPA）、5節 |
 | FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | 2節、5節、9節 |

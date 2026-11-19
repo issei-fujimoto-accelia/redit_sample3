@@ -24,13 +24,13 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 ### 1.2 エラー
 
 ```json
-{ "error": { "code": "validation_error", "message": "タイトルは100字以内です", "details": [{ "field": "title" }] } }
+{ "error": { "code": "validation_error", "message": "タイトルは300字以内です", "details": [{ "field": "title" }] } }
 ```
 
 | HTTP | `code` | 条件 |
 |---|---|---|
 | 400 | `validation_error` | 入力が `DATA_DESIGN.md` 3節の制約に反する |
-| 400 | `invalid_parent` | 返信に返信しようとした（FR-K-3） |
+| 400 | `invalid_parent` | 5段目のコメントに返信しようとした（FR-K-3） |
 | 401 | `unauthenticated` | `X-Board-User` がない |
 | 403 | `forbidden` | 作成者でない人が削除しようとした |
 | 404 | `not_found` | 対象がない。削除済みと非表示も含む |
@@ -62,6 +62,8 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `name` | string | 名前 |
 | `description` | string | 説明 |
 | `joined` | boolean | 自分が参加中か |
+| `memberCount` | number | 参加者数（FR-C-8） |
+| `todayPostCount` | number | 今日の投稿数（FR-C-9） |
 | `unreadCount` | number | 未読の投稿の数。参加していなければ 0（FR-R-5） |
 | `createdAt` | string | ― |
 
@@ -88,6 +90,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 |---|---|---|
 | `id` | string | ― |
 | `parentId` | string / null | 返信先 |
+| `depth` | number | 深さ（1〜5） |
 | `body` | string / null | 本文。削除済みで返信があるときは null（FR-K-5） |
 | `deleted` | boolean | 削除済みか |
 | `author` | `Author` / null | 作成者。AI コメントと削除済みは null |
@@ -98,7 +101,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `moderation` | `"pending"` / `"passed"` | ― |
 | `isNew` | boolean | 新着コメントか（FR-R-3） |
 | `createdAt` | string | ― |
-| `replies` | `Comment[]` | 返信。返信の中では常に空 |
+| `replies` | `Comment[]` | 返信。深さ5のコメントでは常に空 |
 
 ## 3. エンドポイント
 
@@ -106,7 +109,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 |---|---|---|
 | `GET /api/me` | 自分の表示名 | NFR-3 |
 | `GET /api/me/communities` | 参加中のコミュニティと未読数 | FR-R-5 |
-| `GET /api/communities` | コミュニティの一覧（名前の順） | FR-C-3 |
+| `GET /api/communities` | コミュニティの一覧（参加者の多い順） | FR-C-3, FR-C-8, FR-C-9, FR-C-10 |
 | `POST /api/communities` | コミュニティの作成と参加 | FR-C-1, FR-C-2, FR-C-7 |
 | `GET /api/communities/:id` | コミュニティ | FR-C-3 |
 | `PUT /api/communities/:id/membership` | 参加 | FR-C-4 |
@@ -137,6 +140,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 
 - クエリ：`page`
 - 応答 200：`{ "items": Community[], "hasNext": boolean }`
+- 参加者の多い順に並べ、同数は名前の順にする（FR-C-10）
 
 ### `POST /api/communities`
 
@@ -171,7 +175,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 ### `GET /api/posts/:id`
 
 - 応答 200：`{ "post": Post, "comments": Comment[] }`
-- `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる
+- `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる。返信は5段まで入れ子にする
 - 非表示のコメントと、返信のない削除済みのコメントは含めない
 - `post.unread`、`post.newCommentCount`、`isNew` は、この取得の前の `last_read_at` で求める。取得の後に投稿を既読にする（FR-R-1, FR-R-3）
 - エラー：404
