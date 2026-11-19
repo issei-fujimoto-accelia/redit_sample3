@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: created
+status: doing
 type: change
 plan: []
 requirements: [FR-H-1, FR-P-3, FR-C-3]
@@ -47,12 +47,13 @@ requires: agent
 | ADDED | FR-R-4 | システムは一覧の投稿に、新着コメントの数を表示する | docs/D2/REQUIREMENTS.md |
 | ADDED | FR-R-5 | システムは参加中のコミュニティごとに、未読の投稿の数を表示する | docs/D2/REQUIREMENTS.md |
 | ADDED | FR-R-6 | 利用者は投稿の詳細で、次の新着コメントへ移動できる | docs/D2/REQUIREMENTS.md |
-| ADDED | AC-N | 投稿を開いた後、一覧でその投稿の新着の印が消える | docs/D2/REQUIREMENTS.md |
+| ADDED | FR-R-7 | 自分が作成した投稿とコメントは、自分には既読として扱う | docs/D2/REQUIREMENTS.md |
+| ADDED | AC-17 | 投稿を開いた後に一覧へ戻ると、その投稿の新着の印が消える | docs/D2/REQUIREMENTS.md |
+| ADDED | AC-18 | 投稿を再び開くと、前回の後に追加されたコメントにだけ新着の印が付く | docs/D2/REQUIREMENTS.md |
 | ADDED | ― | 既読を記録するテーブル（利用者、投稿、最後に開いた日時） | docs/D2/DATA_DESIGN.md |
-| MODIFIED | ― | `Post` に未読と新着コメント数、`Comment` に新着、`Community` に未読数を足す | docs/D2/API_SPEC.md |
+| MODIFIED | ― | `Post` に未読と新着コメント数、`Comment` に新着、`Community` に未読数を足す。`GET /api/me/communities` を足す | docs/D2/API_SPEC.md |
 | ADDED | ― | 新着、既読、未読 | docs/D2/GLOSSARY.md |
 
-ID の番号は実施時に確定する（FR-R は新しい領域）。
 
 ## 影響範囲
 
@@ -66,13 +67,13 @@ ID の番号は実施時に確定する（FR-R は新しい領域）。
 | docs/D2/ARCHITECTURE.md 13節 | 要件との対応表 | 更新する |
 | docs/D2/GLOSSARY.md | 用語 | 更新する |
 | docs/D2/UX_STRUCTURE.md、screens/、components/ | 新着と既読の画面要素 | 更新しない（既に定義済み。由来の付け替えは 006） |
-| docs/D1/PROJECT_OVERVIEW.md | 主要機能 | 003 で範囲外の節と合わせて扱う |
+| docs/D1/PROJECT_OVERVIEW.md | 主要機能 | 更新する（OV-51） |
 
 ## 上流への反映
 
 | 文書 | 反映内容 | 状態 |
 |---|---|---|
-| docs/D1/PROJECT_OVERVIEW.md | 主要機能に新着と既読を加える（OV を追加） | 承認待ち |
+| docs/D1/PROJECT_OVERVIEW.md | 主要機能に OV-51 を加えた | 反映済み |
 | spec/CONCEPT.md | 変更なし（C-03 の掲示板の範囲に含まれる） | 不要 |
 
 ## Acceptance criteria

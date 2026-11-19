@@ -25,7 +25,7 @@ flowchart LR
 | web の Worker | SPA の配信。Access の JWT の検証。`/api/*` を api に渡す（ADR-1、ADR-3） | D1、AI の呼び出し |
 | api の Worker | API、業務ルール、D1 の読み書き、AI の機能の実行 | 認証の検証 |
 | `ai` モジュール | `env.AI.run` の唯一の呼び出し口。モデル、メタデータ、キャッシュを付ける（ADR-5） | 機能ごとの業務ルール |
-| D1 | コミュニティ、投稿、コメント、投票、参加、AI のログ ID の保存 | ― |
+| D1 | コミュニティ、投稿、コメント、投票、参加、既読、AI のログ ID の保存 | ― |
 | ゲートウェイ | ログ、キャッシュ、レート制限、リトライ、ルート | アプリのデータ |
 | Workers AI | 推論 | ― |
 
@@ -255,6 +255,7 @@ sequenceDiagram
 |---|---|
 | FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-6, FR-C-7 | 2節（api の Worker）、5節 |
 | FR-H-1, FR-H-2, FR-H-3 | 2節（api の Worker）、5節 |
+| FR-R-1, FR-R-2, FR-R-3, FR-R-4, FR-R-5, FR-R-6, FR-R-7 | 2節（api の Worker、SPA）、5節 |
 | FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | 2節、5節、9節 |
 | FR-K-1, FR-K-2, FR-K-3, FR-K-4, FR-K-5 | 2節、5節、9節 |
 | FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-V-5 | 2節、5節 |

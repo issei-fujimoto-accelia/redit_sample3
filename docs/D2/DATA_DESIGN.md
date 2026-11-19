@@ -11,6 +11,7 @@ erDiagram
   posts ||--o{ comments : "コメント"
   comments ||--o{ comments : "返信（1段）"
   posts ||--o{ votes : "投票"
+  posts ||--o{ post_reads : "既読"
   comments ||--o{ votes : "投票"
 ```
 
@@ -21,6 +22,7 @@ erDiagram
 | `posts` | 投稿 | タイトル、本文、スコア、モデレーションの状態 | FR-P-1, FR-M-1 |
 | `comments` | コメント、返信、AI コメント | 本文、返信先、AI コメントのモデルとログ ID | FR-K-1, FR-K-2, FR-A-5 |
 | `votes` | 投票 | 投稿かコメントへの、利用者ごとの1票 | FR-V-1, FR-V-2 |
+| `post_reads` | 既読 | 利用者が投稿を最後に開いた日時 | FR-R-1, FR-R-3, FR-R-7 |
 
 - 利用者のテーブルは持たない。利用者の ID は Access のメールアドレスとする（ADR-3）。
 - 要約とタイトル提案の結果は保存しない（ARCHITECTURE.md 4.2節、4.3節）。
@@ -97,6 +99,26 @@ erDiagram
 
 主キーは (`target_type`, `target_id`, `user_id`) とし、1人1票を保証する（FR-V-2）。
 
+### `post_reads`
+
+| 列 | 型 | 制約 | 内容 |
+|---|---|---|---|
+| `user_id` | TEXT | NOT NULL | 利用者 |
+| `post_id` | TEXT | NOT NULL、`posts.id` を参照 | ― |
+| `last_read_at` | INTEGER | NOT NULL | 最後に開いた日時 |
+
+- 主キーは (`user_id`, `post_id`) とする。行がなければ未読である。
+- 投稿を開いたとき、`last_read_at` を現在の日時にする（FR-R-1）。
+- 投稿とコメントを作成したとき、作成者の `last_read_at` を作成の日時にする（FR-R-7）。
+
+### 未読と新着コメントの求め方
+
+| 値 | 求め方 | 要件 |
+|---|---|---|
+| 未読の投稿 | 利用者の `post_reads` の行がない投稿 | FR-R-2 |
+| 新着コメント | `created_at` が利用者の `last_read_at` より後のコメント。既読の投稿だけが対象 | FR-R-3, FR-R-4 |
+| コミュニティの未読数 | そのコミュニティの、表示する投稿のうち未読のものの数 | FR-R-5 |
+
 ### インデックス
 
 | インデックス | 用途 |
@@ -104,7 +126,8 @@ erDiagram
 | `posts (community_id, created_at DESC)` | コミュニティの新着順（FR-C-6） |
 | `posts (community_id, score DESC, created_at DESC)` | コミュニティの人気順（FR-C-6, FR-H-3） |
 | `memberships (user_id)` | ホームの対象のコミュニティ（FR-H-1） |
-| `comments (post_id, created_at)` | 投稿のコメントの表示（FR-P-3） |
+| `comments (post_id, created_at)` | 投稿のコメントの表示（FR-P-3）、新着コメントの数（FR-R-4） |
+| `post_reads (user_id)` | 未読の判定（FR-R-2, FR-R-5） |
 
 ## 3. 検証
 
