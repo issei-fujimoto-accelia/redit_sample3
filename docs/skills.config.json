@@ -1,6 +1,7 @@
 {
   "contract": 1,
   "packages": [
+    "base",
     "design"
   ],
   "providers": {

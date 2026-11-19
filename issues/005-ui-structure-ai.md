@@ -1,0 +1,71 @@
+---
+created_at: 2026-11-19
+status: created
+type: change
+plan: []
+requirements: [FR-M-5, FR-M-8, FR-T-1, FR-T-2, FR-T-3, FR-S-1, FR-S-2, FR-A-1, FR-A-2, FR-A-3, FR-A-6]
+refs: [FLW-4, SCR-3, SCR-4, UI-21]
+fix_with: design-structure
+requires: human
+---
+
+# 005 画面に AI の機能を足す（要約、タイトル提案、AI コメント、モデレーション）
+
+起点：[spec-analyze external #1, #2, #3, #4, #5](../docs/work/analyze/2026-11-19-external.md)
+
+## Background
+
+要件にある AI の機能が、UX_STRUCTURE と画面の詳細設計にない。
+
+## Dependencies
+
+- 004
+
+## Scope
+
+`UX_STRUCTURE.md`、`screens/SCR-3.md`、`screens/SCR-4.md` を design-structure で直す。
+
+## Out of scope
+
+部品とトークン（007）。モック（008）。
+
+## Implementation notes
+
+- 判断はユーザーに一問ずつ確認する：要約の位置、タイトル提案の呼び出し方、AI コメントの見分け方、拒否の理由の文言、AI コメントにモデル名を出すか。
+- 人の確認：design-structure の人の確認②（変更点だけ）を記録する。
+
+## 差分
+
+| 種別 | ID | 内容 | 文書 |
+|---|---|---|---|
+| MODIFIED | UI-21 | 「モデレーションは範囲外」を外す | UX_STRUCTURE.md |
+| ADDED | ― | SCR-3 に要約の領域（読み込み中、表示、出さない）を足す | screens/SCR-3.md |
+| ADDED | ― | SCR-3 に AI コメントの表示と「作成中」の状態を足す | screens/SCR-3.md |
+| ADDED | ― | SCR-3 と SCR-4 に、拒否の理由の状態と文言を足す | screens/SCR-3.md、SCR-4.md |
+| ADDED | ― | SCR-1、SCR-3 に未判定の印を足す | screens/SCR-1.md、SCR-3.md |
+| MODIFIED | FLW-4 | タイトル提案の手順を足す | UX_STRUCTURE.md |
+| ADDED | ― | SCR-4 にタイトル提案の領域と状態を足す | screens/SCR-4.md |
+
+## 影響範囲
+
+検索した語：モデレーション、send-failed、composer、SCR-3、SCR-4、FLW-4
+
+| 場所 | 内容 | 対応 |
+|---|---|---|
+| docs/D2/UX_STRUCTURE.md 1節、4節、上流への反映 | FLW-4、UI-21 | 更新する |
+| docs/D2/screens/SCR-3.md、SCR-4.md、SCR-1.md | 領域、状態、操作、文言 | 更新する |
+| docs/D2/components/CMP-3.md、CMP-14.md | 未判定の印、AI コメント | 007 で更新する |
+| docs/D2/mock/screens/SCR-1.html、SCR-3.html、SCR-4.html | 画面 | 008 で更新する |
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| docs/D2/REQUIREMENTS.md | 画面の判断で要件が変わる場合に記録する | 不要（変わった場合に更新） |
+
+## Acceptance criteria
+
+- [ ] 差分が外部の文書に反映されている
+- [ ] 登録 `design_structure` の `check` が成功する
+- [ ] 人の確認②が記録されている
+- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない

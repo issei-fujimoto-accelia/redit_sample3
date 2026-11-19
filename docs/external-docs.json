@@ -1,0 +1,63 @@
+{
+  "external": {
+    "design_foundation": {
+      "description": "uiux_design_skill の design-foundation が作る UI の基礎（品質方針、ペルソナ、コンセプト、全体の規則）",
+      "prefixes": {
+        "PSN": {
+          "owner": ["docs/D2/UI_GUIDELINES.md"],
+          "upstream": ["OV", "C"],
+          "downstream": []
+        },
+        "UI": {
+          "owner": ["docs/D2/UI_GUIDELINES.md", "docs/D2/UX_STRUCTURE.md"],
+          "upstream": ["FR", "NFR", "OV", "C", "PSN"],
+          "downstream": ["plan", "issue"]
+        }
+      },
+      "files": [],
+      "check": ["python3 .claude/skills/design-review/scripts/design_check.py all --root ."],
+      "fix_with": "design-foundation"
+    },
+    "design_structure": {
+      "description": "uiux_design_skill の design-structure が作る操作シナリオ、画面一覧、遷移、画面の詳細設計",
+      "prefixes": {
+        "FLW": {
+          "owner": ["docs/D2/UX_STRUCTURE.md"],
+          "upstream": ["FR", "OV", "C", "PSN"],
+          "downstream": ["test"]
+        },
+        "SCR": {
+          "owner": ["docs/D2/UX_STRUCTURE.md"],
+          "upstream": ["FR", "OV", "C", "FLW"],
+          "downstream": ["plan", "issue"]
+        }
+      },
+      "files": ["docs/D2/screens/*.md"],
+      "check": ["python3 .claude/skills/design-review/scripts/design_check.py all --root ."],
+      "fix_with": "design-structure"
+    },
+    "design_visual": {
+      "description": "uiux_design_skill の design-visual が作るデザイントークンと共通部品の詳細設計",
+      "prefixes": {
+        "CMP": {
+          "owner": ["docs/D2/UI_GUIDELINES.md"],
+          "upstream": ["UI", "FR", "SCR"],
+          "downstream": ["plan"]
+        }
+      },
+      "files": ["docs/D2/components/*.md", "docs/D2/design-tokens.json"],
+      "check": [
+        "python3 .claude/skills/design-review/scripts/design_check.py all --root .",
+        "python3 .claude/skills/design-visual/scripts/tokens.py contrast --root ."
+      ],
+      "fix_with": "design-visual"
+    },
+    "design_mock": {
+      "description": "uiux_design_skill の design-mock が作り、design-revise で直す HTML モック",
+      "prefixes": {},
+      "files": ["docs/D2/mock/**"],
+      "check": ["python3 .claude/skills/design-review/scripts/design_check.py all --root ."],
+      "fix_with": "design-revise"
+    }
+  }
+}

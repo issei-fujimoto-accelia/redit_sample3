@@ -1,0 +1,65 @@
+---
+created_at: 2026-11-19
+status: created
+type: change
+plan: []
+requirements: [FR-A-6, FR-M-8, FR-C-5, FR-K-5]
+refs: [CMP-3, CMP-5, CMP-14]
+fix_with: design-visual
+requires: agent
+---
+
+# 007 部品とトークンに AI の表示と不足の状態を足す
+
+起点：[spec-analyze external #4, #5, #7, #8, #10, #22](../docs/work/analyze/2026-11-19-external.md)
+
+## Background
+
+005 と 006 で画面に足した要素を、部品とトークンで表す必要がある。CMP-14 の `pending` は GLOSSARY の「未判定」と名前が衝突する（#22）。
+
+## Dependencies
+
+- 005、006
+
+## Scope
+
+`components/` と `design-tokens.json` を design-visual で直す。
+
+## Out of scope
+
+モック（008）。
+
+## 差分
+
+| 種別 | ID | 内容 | 文書 |
+|---|---|---|---|
+| MODIFIED | CMP-14 | AI コメントの変種。`author` を任意にする | components/CMP-14.md |
+| MODIFIED | CMP-14 | 送信中の受け取る値の名前を `pending` から変える | components/CMP-14.md |
+| MODIFIED | CMP-14 | 未判定の印、削除済みの表示 | components/CMP-14.md |
+| MODIFIED | CMP-3 | 未判定の印 | components/CMP-3.md |
+| MODIFIED | CMP-5 | 参加中から退会する振る舞いと文言 | components/CMP-5.md |
+| ADDED | CMP-N | 005 で必要になった部品（要約、タイトルの案、拒否の理由） | components/、UI_GUIDELINES.md 7節 |
+| ADDED | ― | AI の出力を見分けるトークン | design-tokens.json |
+
+## 影響範囲
+
+検索した語：CMP-14、`pending`、CMP-3、CMP-5、`author`
+
+| 場所 | 内容 | 対応 |
+|---|---|---|
+| docs/D2/components/CMP-3.md、CMP-5.md、CMP-14.md | 受け取る値、状態と変種 | 更新する |
+| docs/D2/design-tokens.json | 色と印 | 更新する |
+| docs/D2/UI_GUIDELINES.md 7節、8節 | 部品の一覧とトークンの方針 | 更新する（provider は design） |
+| docs/D2/mock/assets/components.js | 部品の定義 | 008 で更新する |
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| docs/D2/API_SPEC.md | 部品の受け取る値と API の型がずれた場合に記録する | 不要（ずれた場合に更新） |
+
+## Acceptance criteria
+
+- [ ] 差分が外部の文書に反映されている
+- [ ] 登録 `design_visual` の `check`（design_check、コントラスト）が成功する
+- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない

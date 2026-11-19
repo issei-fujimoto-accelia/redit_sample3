@@ -1,0 +1,285 @@
+# Architecture
+
+要件を満たす構成、責務、データの流れ、環境とデプロイを定める。判断の理由は `docs/D2/adr/` の ADR に書く。
+
+## 1. 全体像
+
+```mermaid
+flowchart LR
+  B[ブラウザ（SPA）] --> A[Cloudflare Access]
+  A --> W[web の Worker<br/>board-web-*]
+  W -->|Service Binding| P[api の Worker<br/>board-api-*]
+  P --> D[(D1<br/>board-db*)]
+  P -->|AI バインディング| G[ゲートウェイ<br/>board-dev / board-prod]
+  G --> M[Workers AI<br/>全環境で共有]
+```
+
+- 利用者から届くのは web の Worker だけである（ADR-1）。
+- AI の呼び出しは、api の Worker からゲートウェイを通して Workers AI に届く（NFR-5）。
+
+## 2. コンポーネントと責務
+
+| コンポーネント | 責務 | 持たない責務 |
+|---|---|---|
+| SPA | 画面の表示と操作。Hono RPC で API を呼ぶ（ADR-2） | 業務ルール、AI の呼び出し |
+| web の Worker | SPA の配信。Access の JWT の検証。`/api/*` を api に渡す（ADR-1、ADR-3） | D1、AI の呼び出し |
+| api の Worker | API、業務ルール、D1 の読み書き、AI の機能の実行 | 認証の検証 |
+| `ai` モジュール | `env.AI.run` の唯一の呼び出し口。モデル、メタデータ、キャッシュを付ける（ADR-5） | 機能ごとの業務ルール |
+| D1 | コミュニティ、投稿、コメント、投票、参加、AI のログ ID の保存 | ― |
+| ゲートウェイ | ログ、キャッシュ、レート制限、リトライ、ルート | アプリのデータ |
+| Workers AI | 推論 | ― |
+
+## 3. リポジトリの構成
+
+npm のワークスペースにする。
+
+| 場所 | 内容 |
+|---|---|
+| `apps/web/` | web の Worker（`src/worker.ts`）と SPA（`src/client/`）。`vite.config.ts` と `wrangler.jsonc` |
+| `apps/api/` | api の Worker。`src/routes/`、`src/ai/`、`migrations/`、`wrangler.jsonc` |
+| `packages/shared/` | API の型（`AppType` の再公開）、機能名とメタデータの型 |
+| `docs/`、`spec/` | 文書 |
+
+## 4. データの流れ
+
+### 4.1 投稿とコメントの作成（モデレーション）
+
+```mermaid
+sequenceDiagram
+  participant S as SPA
+  participant P as api
+  participant AI as ai モジュール
+  participant D as D1
+  alt 同期方式
+    S->>P: 作成
+    P->>AI: moderation
+    AI-->>P: 判定（失敗なら ok:false）
+    P->>D: 適切または失敗なら保存（失敗は未判定）
+    P-->>S: 作成結果か拒否の理由
+  else 非同期方式
+    S->>P: 作成
+    P->>D: 保存（未判定）
+    P-->>S: 作成結果
+    P->>AI: waitUntil で moderation
+    P->>D: 判定を反映（不適切なら非表示）
+  end
+```
+
+- 方式は `MODERATION_MODE`（`sync` / `async`）で切り替える（FR-M-2）。
+- 非同期方式の判定の待ちと失敗は、どちらも未判定として表示する（FR-M-8、ADR-6）。
+
+### 4.2 タイトル提案
+
+- SPA が本文を送り、api が `title` 機能で AI を呼び、案を返す（FR-T-1）。
+- 失敗したときは、SPA は案の欄を出さず、入力を続けられる（NFR-12）。
+
+### 4.3 要約
+
+- 投稿の取得とは別の API で要約を取る。SPA は投稿を先に表示し、要約を後から出す。
+- api は `cacheKey` を `summary:<投稿 ID>:<コメント数>` にして AI を呼ぶ（NFR-11）。
+- 要約は D1 に保存しない。キャッシュの動きをゲートウェイで確かめるためである。
+
+### 4.4 AI コメント
+
+```mermaid
+sequenceDiagram
+  participant S as SPA
+  participant P as api
+  participant AI as ai モジュール
+  participant G as ゲートウェイ
+  participant D as D1
+  S->>P: 「@ai」を含むコメント
+  P->>D: コメントを保存
+  P-->>S: 作成結果
+  P->>AI: waitUntil で ai_comment（dynamic/board-reply）
+  AI->>G: ルートで振り分け
+  AI->>G: getLog(logId) でモデルを取得
+  P->>D: AI コメントを保存（モデル、ログ ID）
+```
+
+- SPA は、投稿を開き直すか再読み込みしたときに AI コメントを表示する（FR-A-3）。
+- 振り分けの方法は ADR-7 に従う。
+
+### 4.5 AI コメントへの投票
+
+- 投票を保存した後、api は waitUntil で `patchLog` を呼び、評価を記録する（ADR-9）。
+
+## 5. 保存
+
+- D1 だけを使う。R2 は使わない（OV-23）。
+- テーブル、制約、文字数の上限は `DATA_DESIGN.md` で決める。
+- AI に関わる列として、モデレーションの状態、AI コメントのモデルとログ ID を持つ。
+- D1 のスキーマは `apps/api/migrations/` の SQL で管理し、`wrangler d1 migrations apply --env <env>` で適用する。
+
+## 6. 外部サービス
+
+| サービス | 使い方 | 設定の場所 |
+|---|---|---|
+| Cloudflare Access | web の Worker の前で認証する | Zero Trust のダッシュボード |
+| Cloudflare D1 | 環境ごとに1つ | `apps/api/wrangler.jsonc` |
+| AI Gateway | 環境ごとに1つのゲートウェイ（ADR-4） | AI Gateway のダッシュボード（11節） |
+| Workers AI | 全環境で共有 | `apps/api/wrangler.jsonc` の `ai` |
+
+## 7. AI の呼び出し
+
+### 7.1 機能と設定
+
+| 機能名 | 要件 | モデルの環境変数 | 既定値 | キャッシュ |
+|---|---|---|---|---|
+| `moderation` | FR-M-1 | `MODEL_MODERATION` | `@cf/meta/llama-guard-3-8b` | 既定のキー、TTL 1日 |
+| `title` | FR-T-1 | `MODEL_TITLE` | `@cf/meta/llama-3.2-3b-instruct` | 既定のキー、TTL 1時間 |
+| `summary` | FR-S-1 | `MODEL_SUMMARY` | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` | `summary:<投稿 ID>:<コメント数>`、TTL 1日 |
+| `ai_comment` | FR-A-4 | `MODEL_AI_COMMENT` | `dynamic/board-reply` | 使わない（`skipCache`） |
+
+- モデルを変えるときは、環境変数を変えて再デプロイする（NFR-8）。
+- 入力は、どの機能も OpenAI chat completions の `messages` の形にそろえる。
+- 応答の形はモデルで違うため、`ai` モジュールで文字列に正規化する。
+
+### 7.2 メタデータ
+
+| キー | 値 | 目的 |
+|---|---|---|
+| `feature` | 7.1 の機能名 | 機能ごとの集計（AC-3、AC-4） |
+| `stage` | `local` / `deployed` | ローカル開発の分を分ける（AC-2） |
+| `ref` | 対象の投稿かコメントの ID | D1 のデータとログの突き合わせ |
+| `version` | デプロイしたコミットの短い ID | プロンプトを変えた前後の比較 |
+
+1回の呼び出しで付けられるメタデータは5件までである。
+
+### 7.3 ルート `board-reply`
+
+- Start → Percentage（50/50）→ 2つの Model → End とする。
+- 既定の振り分け先は、`@cf/meta/llama-3.1-8b-instruct-fp8-fast` と `@cf/meta/llama-3.3-70b-instruct-fp8-fast` とする。
+- ルートで Workers AI のモデルを使えないときは ADR-7 の代わりの方法をとる。
+
+## 8. 障害時の扱い
+
+| 起きること | 扱い | 要件 |
+|---|---|---|
+| モデレーションの失敗 | 投稿とコメントを受け付け、未判定にする | FR-M-8 |
+| タイトル提案の失敗 | 案を出さない。投稿の作成は続けられる | NFR-12 |
+| 要約の失敗 | 要約の欄を出さない | FR-S-2 |
+| AI コメントの失敗 | AI コメントを作らない | FR-A-7 |
+| ゲートウェイのレート制限（429） | AI の失敗として扱う | NFR-12 |
+| patchLog の失敗 | 無視する。投票は成り立つ | ADR-9 |
+| D1 の失敗 | API は 500 を返し、SPA はエラーを表示する | ― |
+
+- リトライはゲートウェイの設定で行い、アプリでは繰り返さない。
+- AI の失敗は、`ai` モジュールが `{ ok: false, reason }` で返す（ADR-5）。
+
+## 9. 認証と認可
+
+- Access の認証を、web の Worker が JWT で確かめる（ADR-3）。
+- 削除できるのは作成者だけである。api の Worker が `X-Board-User` と作成者を比べる（FR-P-4、FR-K-4）。
+- 管理者の役割は持たない。
+
+## 10. ログと個人情報
+
+- 開発のゲートウェイは、本文を含めてログを残す。投稿の内容とモデルの応答を確かめるためである。
+- 本番のゲートウェイは本文を残さない。方法は ADR-8 に従う（NFR-9）。
+- メタデータに、メールアドレスを入れない。
+
+## 11. 環境とデプロイ
+
+### 11.1 環境ごとのリソース
+
+| 対象 | 開発 | 本番 |
+|---|---|---|
+| web の Worker | `board-web-dev` | `board-web-production` |
+| api の Worker | `board-api-dev` | `board-api-production` |
+| D1 | `board-db-dev` | `board-db` |
+| ゲートウェイ | `board-dev` | `board-prod` |
+| Access のアプリケーション | web の開発用ホスト名 | web の本番用ホスト名 |
+
+- wrangler の env を `dev` と `production` にする。トップレベルにはバインディングを書かない。
+- バインディングと `vars` は env に継承されないため、env ごとに書く。
+
+### 11.2 環境変数
+
+| 変数 | Worker | 内容 |
+|---|---|---|
+| `APP_ENV` | web、api | `dev` / `production` |
+| `STAGE` | web、api | `local` / `deployed`。ローカル開発では `.dev.vars` で `local` にする |
+| `AI_GATEWAY_ID` | api | `board-dev` / `board-prod` |
+| `MODEL_MODERATION`、`MODEL_TITLE`、`MODEL_SUMMARY`、`MODEL_AI_COMMENT` | api | 7.1 の表 |
+| `MODERATION_MODE` | api | `sync` / `async` |
+| `ACCESS_TEAM_DOMAIN`、`ACCESS_AUD` | web | Access の JWT の検証 |
+| `DEV_USER_EMAIL` | web | ローカル開発の利用者。`STAGE=local` のときだけ使う |
+| `APP_VERSION` | api | デプロイ時にコミットの ID を渡す |
+
+### 11.3 ゲートウェイの設定
+
+ゲートウェイはダッシュボードで作り、次の表を正とする。設定を変えたら、この表を先に直す。
+
+| 設定 | `board-dev` | `board-prod` |
+|---|---|---|
+| ログ | 本文を含めて残す | 本文を残さない（ADR-8） |
+| キャッシュの既定 | 無効。リクエストごとに指定する | 同左 |
+| レート制限 | 低めに設定し、本番の枠を守る（ADR-4） | 未設定 |
+| リトライ | 1回 | 1回 |
+| ルート | `board-reply`（7.3） | `board-reply`（7.3） |
+
+### 11.4 ローカル開発
+
+- web は `vite dev`（`@cloudflare/vite-plugin`）、api は `wrangler dev --env dev` で動かす。
+- Service Binding は、ローカルで動く2つの Worker の間でつなぐ。
+- D1 はローカルで再現される。AI バインディングは本物に接続し、課金される（OV-32）。
+
+### 11.5 デプロイ
+
+| 手順 | コマンドの例 |
+|---|---|
+| D1 のマイグレーション | `wrangler d1 migrations apply board-db-dev --env dev --remote` |
+| api のデプロイ | `wrangler deploy --env dev`（`apps/api`） |
+| web のビルドとデプロイ | `CLOUDFLARE_ENV=dev vite build` の後に `wrangler deploy`（`apps/web`） |
+
+- api を web より先にデプロイする。API の変更は後方互換にする（ADR-1）。
+- フロントエンドだけを直したときは、web だけをデプロイする。
+- 本番は `dev` を `production` に替える。本番を実際にデプロイするかは未決である（OV-40）。
+
+## 12. 検証で確かめる前提
+
+設計が前提にしているが、文書で確かめられなかったこと。実装の初期に確かめる。
+
+| 前提 | 確かめ方 | 違ったときの扱い |
+|---|---|---|
+| ルートの Model ノードで Workers AI のモデルを指定できる（OV-41） | `board-dev` にルートを作り、AI コメントを呼ぶ | ADR-7 の代わりの方法 |
+| 本番で本文を残さず、トークン数とコストを残せる | ADR-8 の方法を順に試す | ADR-8 の 3、Requirements の見直し |
+| `aiGatewayLogId` は、並列に呼ばなければ正しい呼び出しを指す | 連続して呼び、ログ ID と D1 を突き合わせる | 呼び出しごとに `getLog` で照合する |
+| ゲートウェイのコストが Workers AI の請求と合う | ログのコストの合計と、請求画面の Neurons を比べる | 見積もりに請求画面の値を使う |
+| waitUntil の処理が打ち切られずに終わる | AI コメントの作成件数とログの件数を比べる | Queues を検討する（ADR-6） |
+
+## 13. 要件との対応
+
+| 要件 | 実現する節と ADR |
+|---|---|
+| FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-6, FR-C-7 | 2節（api の Worker）、5節 |
+| FR-H-1, FR-H-2, FR-H-3 | 2節（api の Worker）、5節 |
+| FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | 2節、5節、9節 |
+| FR-K-1, FR-K-2, FR-K-3, FR-K-4, FR-K-5 | 2節、5節、9節 |
+| FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-V-5 | 2節、5節 |
+| FR-M-1, FR-M-2, FR-M-3, FR-M-4, FR-M-5, FR-M-6, FR-M-7, FR-M-8 | 4.1節、7.1節、8節、ADR-6 |
+| FR-T-1, FR-T-2, FR-T-3 | 4.2節、7.1節 |
+| FR-S-1, FR-S-2 | 4.3節、7.1節、8節 |
+| FR-A-1, FR-A-2, FR-A-3, FR-A-4, FR-A-5, FR-A-6, FR-A-7 | 4.4節、7.3節、ADR-6、ADR-7 |
+| FR-A-8 | 4.5節、ADR-9 |
+| NFR-1 | 1節、ADR-1 |
+| NFR-2 | 3節、ADR-2 |
+| NFR-3 | 9節、ADR-3 |
+| NFR-4, NFR-5 | 2節、7節、ADR-5 |
+| NFR-6, NFR-7 | 11節、ADR-4 |
+| NFR-8 | 7.1節、11.2節 |
+| NFR-9 | 10節、ADR-8 |
+| NFR-10 | 7.2節、ADR-5 |
+| NFR-11 | 4.3節、7.1節 |
+| NFR-12 | 8節、ADR-5 |
+| NFR-13 | 6節 |
+| NFR-14 | 5節（上限は DATA_DESIGN.md） |
+
+## 14. 上流への反映
+
+| 内容 | 影響する上流 |
+|---|---|
+| ルートで Workers AI のモデルを使えないときの振り分け方を決めた（ADR-7） | REQUIREMENTS.md 7節 |
+| ADR-8 の 2 を採ると、本番だけ AI バインディングを使わなくなる | NFR-4 |
+| 要約を D1 に保存しないことにした | FR-S-1 |
