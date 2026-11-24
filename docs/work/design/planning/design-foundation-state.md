@@ -44,3 +44,29 @@ Status: unresolved
 - D-2：対象は Web のみ。モバイル幅とデスクトップ幅に対応する（2026-11-12）。skills.config.json の platforms を web に変更
 ## Assumptions（仮定したこと。Decision として扱わない）
 ## Deferred（今回は決めないこと）
+
+---
+
+# 2026-11-24 見直し（Issue 004）
+
+## Goal
+要件文書の作成後、UI_GUIDELINES.md の基礎の節に AI の機能と決定済みの設計を入れる。ペルソナとコンセプトは変えない。
+
+## Decision Areas
+### AI の出力の見せ方
+Status: resolved
+Known: FR-A-6（AI コメントを区別）、FR-S-1、FR-T-1。使わない表現に「本文に重なる装飾」がある。
+
+### 由来の付け替え
+Status: resolved
+Known: PSN-1 → OV-04, OV-51。PSN-2 → OV-04, OV-07。UI-1 → PSN-1, PSN-2, OV-04。UI-8 → OV-57。UI-9 → OV-58。
+
+### 描画方式
+Status: resolved
+Known: NFR-2、ADR-2（hono/jsx/dom と Vite の SPA）。
+
+## Decisions
+- 2026-11-24：AI の出力は「AI」の文言と専用の印で控えめに区別し、文字組みは人の書いたものと同じにする。専用の背景色の面は使わない。
+
+## Assumptions
+- AI を人のように見せる表現は使わない（FR-A-6 から導いた）。

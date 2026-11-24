@@ -4,8 +4,8 @@
 
 | 項目 | 内容 |
 |---|---|
-| 対象プラットフォーム | web（モバイル幅とデスクトップ幅のレスポンシブ） |
-| 入力 | 要件文書なし。インタビューの決定（`docs/work/design/planning/design-foundation-state.md` の Decisions） |
+| 対象プラットフォーム | web（モバイル幅とデスクトップ幅のレスポンシブ。NFR-15） |
+| 入力 | `spec/CONCEPT.md`、`docs/D1/PROJECT_OVERVIEW.md`、`docs/D2/REQUIREMENTS.md`、`docs/D2/GLOSSARY.md` |
 | 承認 | `docs/work/design/approvals.md` を参照 |
 
 ## 1. 品質方針の解釈（design-foundation）
@@ -13,8 +13,8 @@
 | 項目 | 内容 |
 |---|---|
 | 品質目標 | 一級のプロダクト UI の水準（比較対象は5節） |
-| この製品での到達の仕方 | 演出の量ではなく、投票と新着への即時の反応、スレッドの文字組み、状態の網羅で到達する |
-| 制約 | Web のみ。描画方式とクライアント JS の可否は未決（実装方式の決定時に決める） |
+| この製品での到達の仕方 | 演出の量ではなく、投票と新着への即時の反応、スレッドの文字組み、状態の網羅で到達する。AI の出力は人の書いたものと見分けられ、読む流れを乱さない |
+| 制約 | Web のみ。hono/jsx/dom と Vite で作る SPA で、クライアント JS を使う（NFR-2、ADR-2） |
 
 ### 使わない表現
 
@@ -24,30 +24,32 @@
 | 投票や新着以外に付ける常時のアニメーション | 活気を出す場所を絞らないと「反応」が目立たなくなるため（principles#motion-purpose） |
 | 色だけで既読と未読を区別する表示 | principles#color-meaning |
 | 硬い業務アプリ風の灰色一色の画面 | 与えたくない印象「硬い、寂しい」に当たるため |
+| AI の出力を囲む専用の背景色の面 | 使わない表現「本文やコメントに重なる装飾」と同じく、読む流れを乱すため（2026-11-24 決定） |
+| AI を人のように見せる顔のアイコンや感情の表現 | 利用者が人の意見と AI の出力を取り違えるため（FR-A-6） |
 
 ## 2. ペルソナ（design-foundation）
 
 判断が割れたときは PSN-1 を優先する。
 
 ### PSN-1：参加中コミュニティの新着を追い、議論を読み込む人
-由来：外部:docs/work/design/planning/design-foundation-state.md#Decisions
+由来：OV-04, OV-51
 | 項目 | 内容 |
 |---|---|
 | 属性 | 閲覧が中心で、投票と短いコメントをする。利用頻度と IT への慣れは未決 |
 | 目的 | 参加中コミュニティの新着を見逃さない。深い議論を読み込む |
 | 不満 | 既読と未読の区別がつかない。スレッドの文字組みが読みにくい |
 | 利用状況 | スマートフォンと PC が半々。場所、片手か両手か、時間の余裕は未決 |
-| デザインへの含意 | 未読と新着を、色に加えて印と文言で示す。本文とコメントは行の長さと行間を優先して組む。投票はどの幅でも1タップで届く位置に置く |
+| デザインへの含意 | 未読と新着を、色に加えて印と文言で示す。本文とコメントは行の長さと行間を優先して組む。投票はどの幅でも1タップで届く位置に置く。要約は長いスレッドを読む前の手がかりとして置く |
 
 ### PSN-2：話題を立てる人
-由来：外部:docs/work/design/planning/design-foundation-state.md#Decisions
+由来：OV-04, OV-07
 | 項目 | 内容 |
 |---|---|
 | 属性 | 投稿を作成する副ペルソナ。利用頻度と IT への慣れは未決 |
 | 目的 | 話題を立て、反応を得る |
 | 不満 | 未決（投稿の作成で何に困っているかを確認する必要がある） |
 | 利用状況 | 未決（PSN-1 と同じ端末比率と仮定しない） |
-| デザインへの含意 | 投稿の作成は全画面から1操作で開ける。投票とコメントの反応が投稿者に見える |
+| デザインへの含意 | 投稿の作成は全画面から1操作で開ける。投票とコメントの反応が作成者に見える。タイトル提案は入力を妨げない補助にする |
 
 ## 3. コンセプト（design-foundation）
 
@@ -69,15 +71,20 @@
 
 | ID | 規則 | 理由 | 由来 |
 |---|---|---|---|
-| UI-1 | WCAG 2.2 AA に適合する | 誰が読んでも議論を追える状態を最低線にする（principles#contrast、principles#keyboard） | 外部:docs/work/design/planning/design-foundation-state.md#Decisions |
+| UI-1 | WCAG 2.2 AA に適合する | 誰が読んでも議論を追える状態を最低線にする（principles#contrast、principles#keyboard） | PSN-1, PSN-2, OV-04 |
 | UI-2 | 本文とコメントの文字は16px以上、行間は1.7以上にする | PSN-1 は深い議論を読み込み、文字組みに不満を持つ | PSN-1 |
 | UI-3 | 本文とコメントの1行は全角40字以内に収める | PC 幅で行が長くなると読み込みにくくなる（PSN-1） | PSN-1 |
 | UI-4 | 未読と新着は、色に加えて印と文言で示す | principles#color-meaning、PSN-1 の不満 | PSN-1 |
 | UI-5 | 押せる領域は44×44 CSS px 以上にする | スマホで投票を1タップで確実に押せるようにする（principles#target-size、PSN-1） | PSN-1 |
 | UI-6 | 投票、送信などすべての操作は100ms 以内に見た目を変える | 与えたい印象「反応が速い」（principles#feedback） | PSN-1 |
 | UI-7 | 動きは投票、新着、開閉、遷移に限り、reduced-motion では移動と拡大を止める | 活気を出す場所を絞る（principles#motion-purpose、principles#reduced-motion） | PSN-1 |
-| UI-8 | 表示言語は日本語だけにする | 対象が日本語の利用者だけであるため | 外部:docs/work/design/planning/design-foundation-state.md#Decisions |
-| UI-9 | カラーモードはライトだけにする | ダークモードは今回の範囲外と決めたため | 外部:docs/work/design/planning/design-foundation-state.md#Decisions |
+| UI-8 | 表示言語は日本語だけにする | 対象が日本語の利用者だけであるため | OV-57 |
+| UI-9 | カラーモードはライトだけにする | ダークモードは今回の範囲外と決めたため | OV-58 |
+| UI-39 | AI の出力（要約、タイトルの案、AI コメント）には「AI」の文言と専用の印を付ける | 人の意見と AI の出力を取り違えないようにする（principles#color-meaning）。2026-11-24 決定 | FR-A-6, FR-S-1, FR-T-1 |
+| UI-40 | AI の出力の文字組みは、人の書いた本文とコメントと同じにする | 読む流れを乱さない（PSN-1、UI-2、UI-3） | PSN-1, FR-S-1, FR-A-6 |
+| UI-41 | 後から届く AI の出力は、読んでいる本文やコメントの位置をずらさない場所に出す | 読み込み中に読んでいる位置を失わせない（principles#feedback、PSN-1） | PSN-1, FR-S-1, FR-A-3 |
+| UI-42 | AI が失敗したときは、その欄を出さず、利用者の操作を止めない | AI 以外の機能を使い続けられるようにする（principles#error-prevention） | NFR-12, FR-S-2, FR-A-7 |
+| UI-43 | モデレーションの拒否の理由と未判定の印は、責めない文言にし、次にできることを示す | 拒否された人が直して出し直せるようにする（principles#error-prevention、PSN-2） | PSN-2, FR-M-5, FR-M-8 |
 
 ## 5. 品質基準とセルフチェック（design-foundation）
 
@@ -100,7 +107,7 @@
 | UI-25 | 書体は font-sans（Noto Sans JP）の normal と bold の2つに限り、数は tabular-nums で組む | 端末をまたいで文字組みをそろえ、投票数が変わっても幅が揺れない（PSN-1） | PSN-1 |
 | UI-26 | 角丸はカードと入力欄を rounded-md、ボタンと印を rounded-full にする | 丸みで与えたい印象「気軽」を出す | PSN-1 |
 | UI-27 | 1つのまとまりの中は gap-1〜gap-3、まとまりの間は gap-4 以上にする | 関係する要素を近くに置き、カードの区切りを余白で示す（principles#gestalt） | PSN-1 |
-| UI-28 | 文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm と text-ink-muted の4段に限る | 強さの段階を4段に抑える（principles#hierarchy） | PSN-1 |
+| UI-28 | 文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm（text-ink-muted）の4段にする | 強さの段階を4段に抑える（principles#hierarchy） | PSN-1 |
 
 ## 7. 共通部品（design-visual）
 
@@ -145,9 +152,8 @@
 
 ## 上流への反映
 
-要件文書がないため、次の決定はインタビューで行った。要件文書を作る場合は反映が必要である。
-
-| 決定 | 内容 |
-|---|---|
-| プロダクト | Reddit 風の掲示板。機能は基本セット（ホームフィード、コミュニティ、投稿詳細とコメント、投稿の作成、投票） |
-| 対象 | Web のみ（レスポンシブ）。日本語のみ。ライトモードのみ |
+| 内容 | 影響する上流 | 状態 |
+|---|---|---|
+| 当初は要件文書なしでインタビューで決めた。要件文書の作成後、PSN と UI の由来を OV、FR、NFR に付け替えた（Issue 004） | OV-04, OV-07, OV-51, OV-57, OV-58 | 反映済み |
+| 日本語のみ（UI-8）、ライトモードのみ（UI-9） | OV-57, OV-58 | 反映済み |
+| AI の出力は「AI」の文言と専用の印で控えめに区別し、専用の背景色の面は使わない（UI-39、UI-40） | FR-A-6 | 不要（要件の範囲内の判断） |
