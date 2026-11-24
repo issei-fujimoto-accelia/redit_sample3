@@ -23,13 +23,13 @@
 | data-ui | 名前 | 優先度 | 内容 | 部品 | 規則 | 理由 |
 |---|---|---|---|---|---|---|
 | SCR-4/header | ヘッダー | P1 | 「閉じる」、見出し、「投稿する」 | CMP-7, CMP-1 | UI-20 | 閉じても失わないので確認を出さない（principles#error-prevention） |
-| SCR-4/community | コミュニティの選択 | P1 | すべてのコミュニティから選ぶ。参加中を先頭に並べる（FR-P-2） | CMP-13 | ― | 選択式で入力の誤りを防ぐ（principles#error-prevention） |
+| SCR-4/community | コミュニティの選択 | P1 | すべてのコミュニティから選ぶ。参加中を先頭に、続きは下へ読み込む（FR-P-2） | CMP-13 | ― | 選択式で入力の誤りを防ぐ（principles#error-prevention） |
 | SCR-4/title | タイトル | P1 | 入力欄、文字数（上限300字） | CMP-13 | ― | 話題を一目で伝える要素（PSN-2） |
 | SCR-4/title-suggest | タイトルの提案 | P2 | 「AI で提案」、案（「AI」の文言と印）。案を押すとタイトルに入る | 未決（design-visual） | UI-39, UI-42 | 入力を妨げない補助にする（PSN-2、principles#hick） |
 | SCR-4/body | 本文 | P2 | 入力欄（任意）、文字数（上限5,000字） | CMP-13 | UI-2, UI-47 | 本文は任意なので強さを下げる（principles#hierarchy） |
 | SCR-4/draft | 下書きの表示 | P2 | 「下書きを復元しました」と「破棄」 | CMP-1 | UI-20 | 復元を知らせ、不要なら取り消せる（principles#feedback） |
 
-表示しない：画像やリンクの添付（範囲外のため。UI-21）
+表示しない：画像やリンクの添付（要件にないため）
 
 ワイヤー（モバイル）：
 
@@ -61,9 +61,12 @@
 | suggested | 案が届いた | title-suggest に案を表示 |
 | suggest-failed | 提案の取得に失敗した | 案を出さない。入力は続けられる（UI-42） |
 | moderation-rejected | 同期方式で不適切と判定された | 入力を保ち、header の下に拒否の理由（UI-43） |
+| communities-loading | 投稿先の一覧を取得中 | community に仮表示 |
+| communities-error | 投稿先の一覧の取得に失敗した | community の下にエラー文と「再読み込み」 |
+| no-communities | コミュニティが0件 | community の代わりに「コミュニティがありません。探す画面で作れます」 |
 | body-too-long | 本文が5,000字を超えた | body の下に直し方、文字数を強調。「投稿する」は押せない |
 
-該当なし：空（入力画面のため default が空にあたる）、読み込み中（固定の入力欄だけで取得がないため）
+該当なし：空（入力画面のため default が空にあたる）
 
 ## 操作
 
@@ -95,4 +98,6 @@
 | ラベル | SCR-4/title-suggest | AI |
 | 案内 | suggest-disabled | 本文を書くと、AI がタイトルを提案できます |
 | エラー | moderation-rejected | この内容は投稿できませんでした（{分類}）。書き直してもう一度投稿できます。 |
+| エラー | communities-error | コミュニティを読み込めませんでした。 |
+| 案内 | no-communities | コミュニティがありません。探す画面で作れます |
 | エラー | body-too-long | 本文は5,000字以内にしてください（あと{N}字減らす） |

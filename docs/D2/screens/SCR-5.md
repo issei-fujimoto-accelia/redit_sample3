@@ -29,7 +29,7 @@
 | SCR-5/tabbar | 下部タブ | P1 | SCR-1/tabbar と同じ（モバイル幅のみ） | CMP-8 | UI-10 | principles#thumb-zone |
 | SCR-5/toast | トースト | P2 | 参加の失敗の通知 | CMP-10 | UI-18 | principles#feedback |
 
-表示しない：検索欄（範囲外のため。UI-21）
+表示しない：検索欄（範囲外のため。OV-59）
 
 ワイヤー（モバイル）：
 

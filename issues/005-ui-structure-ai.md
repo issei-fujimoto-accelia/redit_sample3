@@ -24,7 +24,7 @@ requires: human
 
 ## Scope
 
-`UX_STRUCTURE.md`、`screens/SCR-3.md`、`screens/SCR-4.md` を design-structure で直す。
+`UX_STRUCTURE.md`、`screens/SCR-1.md`、`SCR-2.md`、`SCR-3.md`、`SCR-4.md` を design-structure で直す。
 
 ## Out of scope
 
@@ -46,6 +46,8 @@ requires: human
 | ADDED | ― | SCR-1、SCR-3 に未判定の印を足す | screens/SCR-1.md、SCR-3.md |
 | MODIFIED | FLW-4 | タイトル提案の手順を足す | UX_STRUCTURE.md |
 | ADDED | ― | SCR-4 にタイトル提案の領域と状態を足す | screens/SCR-4.md |
+| ADDED | FLW-6 | コメントで AI に聞く | UX_STRUCTURE.md |
+| MODIFIED | ― | SCR-2 の投稿カードにも未判定の印 | screens/SCR-2.md |
 
 ## 影響範囲
 
@@ -67,6 +69,6 @@ requires: human
 ## Acceptance criteria
 
 - [ ] 差分が外部の文書に反映されている
-- [ ] 登録 `design_structure` の `check` が成功する
+- [ ] `design_check.py ids` と `details` で ERROR がない（登録 `design_structure` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
 - [ ] 人の確認②が記録されている
 - [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない

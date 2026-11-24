@@ -65,5 +65,5 @@ requires: agent
 ## Acceptance criteria
 
 - [ ] 差分が外部の文書に反映されている
-- [ ] 登録 `design_visual` の `check`（design_check、コントラスト）が成功する
+- [ ] `design_check.py ids` と `details` で ERROR がない（登録 `design_visual` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
 - [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
