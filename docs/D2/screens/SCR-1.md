@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 要件 | 外部:docs/work/design/planning/design-foundation-state.md#Decisions（機能の基本セット） |
+| 要件 | FR-H-1, FR-H-2, FR-H-3, FR-R-2, FR-R-4, FR-R-5, FR-V-1, FR-M-8 |
 | 実装ルート | `/`（固定データ：`/?state=default`） |
 | 関わるシナリオ | FLW-1（手順1）、FLW-2（手順1）、FLW-4（手順1）、FLW-5（手順1） |
 
@@ -30,7 +30,7 @@
 | SCR-1/tabbar | 下部タブ | P1 | ホーム、探す、投稿（モバイル幅のみ） | CMP-8 | UI-10, UI-12 | 片手で届く位置（principles#thumb-zone） |
 | SCR-1/toast | トースト | P2 | 投票の失敗などの一時的な通知 | CMP-10 | UI-18 | 失敗を知らせ、表示を戻した理由を示す（principles#feedback） |
 
-表示しない：投稿者の名前（一覧では話題と熱を優先し、詳細で示すため）
+表示しない：作成者の名前（一覧では話題と熱を優先し、詳細で示すため）
 
 ワイヤー（モバイル）：
 

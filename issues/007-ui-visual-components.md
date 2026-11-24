@@ -4,8 +4,8 @@ status: created
 type: change
 plan: []
 requirements: [FR-A-6, FR-M-8, FR-C-5, FR-K-5]
-ui: [UI-39, UI-40, UI-43, UI-44]
-refs: [CMP-3, CMP-5, CMP-14]
+ui: [UI-39, UI-40, UI-43, UI-44, UI-45, UI-46, UI-47]
+refs: [CMP-3, CMP-5, CMP-13, CMP-14, SCR-6]
 fix_with: design-visual
 requires: agent
 ---
@@ -38,7 +38,10 @@ requires: agent
 | MODIFIED | CMP-14 | 送信中の受け取る値の名前を `pending` から変える | components/CMP-14.md |
 | MODIFIED | CMP-14 | 未判定の印、削除済みの表示 | components/CMP-14.md |
 | MODIFIED | CMP-3 | 未判定の印 | components/CMP-3.md |
-| MODIFIED | CMP-5 | 参加中から退会する振る舞いと文言 | components/CMP-5.md |
+| MODIFIED | CMP-5 | 参加中から退会する振る舞いと文言（UI-46） | components/CMP-5.md |
+| MODIFIED | CMP-13 | 文字数と上限の表示（UI-47） | components/CMP-13.md |
+| ADDED | ― | 削除の確認（UI-45）を表す部品か、CMP-1 の変種 | components/ |
+| MODIFIED | ― | SCR-6 の「部品」「動き」の列を埋める | screens/SCR-6.md |
 | ADDED | CMP-N | 005 で必要になった部品（要約、タイトルの案、拒否の理由） | components/、UI_GUIDELINES.md 7節 |
 | ADDED | ― | AI の出力を見分けるトークン | design-tokens.json |
 

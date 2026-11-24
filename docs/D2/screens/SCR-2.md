@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 要件 | 外部:docs/work/design/planning/design-foundation-state.md#Decisions（機能の基本セット） |
+| 要件 | FR-C-4, FR-C-5, FR-C-6, FR-C-8, FR-R-2, FR-R-4, FR-V-1, FR-M-8 |
 | 実装ルート | `/c/:name`（固定データ：`/c/demo?state=default`） |
 | 関わるシナリオ | FLW-5（参加の別経路） |
 
@@ -56,6 +56,7 @@
 | empty | 投稿が0件 | feed の代わりに説明と「最初の投稿をする」 |
 | error | 取得に失敗した | feed の代わりにエラー文と「再読み込み」 |
 | moderation-pending | 判定がまだの投稿がある | その投稿カードに未判定の印（UI-44） |
+| leave-failed | 退会の送信に失敗した | 「参加中」に戻し、toast を表示 |
 | join-failed | 参加の送信に失敗した | 「参加」に戻し、toast を表示 |
 
 該当なし：入力エラー（入力がない画面のため）、極端なデータ（SCR-1 の long と同じ投稿カードで扱うため）
@@ -65,6 +66,7 @@
 | 操作 | 対象 | 反応 | 遷移先 | 動き |
 |---|---|---|---|---|
 | 押す | SCR-2/about の「参加」 | すぐ「参加中」に変わる | ― | duration-fast、ease-out |
+| 押す | SCR-2/about の「参加中」 | すぐ「参加」に戻り、退会する（UI-46） | ― | duration-fast、ease-out |
 | 押す | SCR-2/feed の投稿カード | 押下の表示 | SCR-3 | duration-page、ease-out（前進。UI-31） |
 | 押す | SCR-2/feed の投票 | 弾んで色が変わり、数が変わる | ― | duration-bounce、ease-spring（UI-29） |
 | 押す | SCR-2/header・SCR-2/tabbar の「投稿」 | 押下の表示 | SCR-4 | duration-page、下から出る（UI-31） |
@@ -83,3 +85,5 @@
 | エラー | error | コミュニティを読み込めませんでした。再読み込みしてください。 |
 | ボタン | error | 再読み込み |
 | トースト | join-failed | 参加できませんでした。もう一度お試しください。 |
+| ラベル | SCR-2/about | 参加中（押すと退会） |
+| トースト | leave-failed | 退会できませんでした。もう一度お試しください。 |

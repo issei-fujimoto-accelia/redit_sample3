@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: created
+status: doing
 type: change
 plan: []
 requirements: [FR-C-1, FR-C-5, FR-C-7, FR-P-2, FR-P-4, FR-K-4, FR-K-5, NFR-3, NFR-14]
