@@ -5,3 +5,4 @@
 | 2026-11-12 | design-foundation | UI_GUIDELINES.md 1〜5節 | 承認 | i.fujimoto | 要件文書なし、インタビューで決定 |
 | 2026-11-12 | design-structure | UX_STRUCTURE.md、screens/SCR-1〜SCR-5 | 承認 | i.fujimoto | 新着順既定、ログイン等範囲外の仮定を含めて承認 |
 | 2026-11-12 | design-mock | docs/D2/mock（SCR-1〜SCR-5、components.html） | 承認 | i.fujimoto | UI-38（コミュニティ名リンク24px）を含む。指摘なし |
+| 2026-11-24 | design-foundation | UI_GUIDELINES.md 0〜5節と上流への反映（Issue 004：AI の出力の規則 UI-39〜UI-44、由来の付け替え） | 承認 | i.fujimoto | ペルソナとコンセプトは変更なし |

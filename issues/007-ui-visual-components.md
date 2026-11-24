@@ -4,7 +4,7 @@ status: created
 type: change
 plan: []
 requirements: [FR-A-6, FR-M-8, FR-C-5, FR-K-5]
-ui: [UI-39, UI-40, UI-43]
+ui: [UI-39, UI-40, UI-43, UI-44]
 refs: [CMP-3, CMP-5, CMP-14]
 fix_with: design-visual
 requires: agent

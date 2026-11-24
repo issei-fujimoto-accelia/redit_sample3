@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-M-1, FR-T-1, FR-S-1, FR-A-1, FR-A-6, NFR-2, NFR-15]
@@ -67,7 +67,16 @@ requires: human
 
 ## Acceptance criteria
 
-- [ ] 差分が外部の文書に反映されている
-- [ ] 登録 `design_foundation` の `check` が成功する
-- [ ] 人の確認①が `docs/work/design/approvals.md` に記録されている
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] 差分が外部の文書に反映されている
+- [x] 登録 `design_foundation` の `check` が成功する
+- [x] 人の確認①が `docs/work/design/approvals.md` に記録されている
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+
+## 実装メモ
+
+- AI の出力は「AI」の文言と専用の印で控えめに区別し、専用の背景色の面は使わない（2026-11-24 ユーザー決定）。UI-39〜UI-44 を追加した。
+- PSN と UI-1, UI-8, UI-9 の由来を OV と要件の ID に付け替えた。ペルソナとコンセプトの中身は変えていない。
+- UI-28 の文言を短くし、table-length の違反を解消した。
+- 検証：design_foundation の check（design_check all）は ERROR 0件。trace_check ERROR 0件。table-length 違反0件。
+- 人の確認①：2026-11-24 承認（`docs/work/design/approvals.md`）。
+- レビュー：`docs/work/reviews/2026-11-24-issue-004.md`（高1件は承認で解消、中4件と低1件は反映）。spec-analyze：`docs/work/analyze/2026-11-24-change-004.md`（CRITICAL・HIGH 0件）。
