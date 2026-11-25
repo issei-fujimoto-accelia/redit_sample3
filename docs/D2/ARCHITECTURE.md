@@ -38,6 +38,7 @@ npm のワークスペースにする。
 | `apps/web/` | web の Worker（`src/worker.ts`）と SPA（`src/client/`）。`vite.config.ts` と `wrangler.jsonc` |
 | `apps/api/` | api の Worker。`src/routes/`、`src/ai/`、`migrations/`、`wrangler.jsonc` |
 | `packages/shared/` | API の型（`AppType` の再公開）、機能名とメタデータの型 |
+| `apps/*/test/` | 自動テスト（TEST_STRATEGY.md） |
 | `docs/`、`spec/` | 文書 |
 
 ## 4. データの流れ
@@ -240,7 +241,7 @@ sequenceDiagram
 
 ## 12. 検証で確かめる前提
 
-設計が前提にしているが、文書で確かめられなかったこと。実装の初期に確かめる。
+設計が前提にしているが、文書で確かめられなかったこと。実装の初期に確かめる。請求との照合だけは、利用が溜まった後に確かめる。
 
 | 前提 | 確かめ方 | 違ったときの扱い |
 |---|---|---|
