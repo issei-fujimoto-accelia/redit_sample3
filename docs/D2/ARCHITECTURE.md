@@ -237,6 +237,7 @@ sequenceDiagram
 
 - api を web より先にデプロイする。API の変更は後方互換にする（ADR-1）。
 - フロントエンドだけを直したときは、web だけをデプロイする。
+- web の CSS の `src/client/styles/theme.css` は `design-tokens.json` から生成し、コミットする。トークンを変えたら `npm run tokens -w @board/web` で作り直す（生成には uiux_design_skill の `tokens.py` を使う）。
 - 本番は `dev` を `production` に替える。本番を実際にデプロイするかは未決である（OV-40）。
 
 ## 12. 検証で確かめる前提

@@ -1,0 +1,27 @@
+/* SPA の CSS。色、文字、余白、角丸、影、動きは theme.css（design-tokens.json から生成）だけを使う。
+   theme.css は npm run tokens で生成してコミットする。直接編集しない。 */
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  /* フォーカスは primary の2px の枠で示す（UI-35） */
+  :focus-visible {
+    outline: 2px solid var(--color-primary, currentColor);
+    outline-offset: 2px;
+  }
+}
+
+/* reduced-motion のときは拡大、移動、遷移を止める（UI-7、UI-33） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
