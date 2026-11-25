@@ -45,3 +45,10 @@ IMPLEMENTATION_PLAN の W-6 を実装する。テストのレベルとファイ�
 ## Tests
 
 - 自動テストなし。手動の確認は Acceptance criteria に書いた
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| adr/ADR-7 | ルートを Percentage から Rate Limit（上限の内側は 70B、外側は 8B）に変更。Percentage はダッシュボードで設定できない | 反映済み（2026-11-25 ユーザーが決定） |
+| ARCHITECTURE.md 7.3節 | ルートの構成と設定の表 | 反映済み |

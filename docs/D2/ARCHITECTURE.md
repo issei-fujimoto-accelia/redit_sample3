@@ -150,8 +150,14 @@ sequenceDiagram
 
 ### 7.3 ルート `board-reply`
 
-- Start → Percentage（50/50）→ 2つの Model → End とする。
-- 既定の振り分け先は、`@cf/meta/llama-3.1-8b-instruct-fp8-fast` と `@cf/meta/llama-3.3-70b-instruct-fp8-fast` とする。
+- Start → Rate Limit → Model → End とする（ADR-7）。
+
+| ノード | 設定 |
+|---|---|
+| Rate Limit | 件数で数える。キーなし（全員で共有）。60秒に5件まで |
+| Model（上限の内側、success） | `@cf/meta/llama-3.3-70b-instruct-fp8-fast`。失敗したら下の 8B へ |
+| Model（上限の外側、fallback） | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` |
+
 - ルートで Workers AI のモデルを使えないときは ADR-7 の代わりの方法をとる。
 
 ## 8. 障害時の扱い
