@@ -28,7 +28,9 @@ export default {
     if (model) {
       const modelVar = { moderation: "MODEL_MODERATION", title: "MODEL_TITLE", summary: "MODEL_SUMMARY", ai_comment: "MODEL_AI_COMMENT" }[feature];
       // バインディングを確実に引き継ぐため、元の env を prototype にする
-      env = Object.assign(Object.create(env), { [modelVar]: model }) as Cloudflare.Env;
+      const derived = Object.create(env);
+      Object.defineProperty(derived, modelVar, { value: model, enumerable: true });
+      env = derived as Cloudflare.Env;
     }
     const result =
       feature === "summary"

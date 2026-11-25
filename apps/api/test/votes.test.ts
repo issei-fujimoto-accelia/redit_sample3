@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
-import { call, HANAKO, resetDb, TARO } from "./api";
+import { call, HANAKO, resetDb, TARO, withEnv } from "./api";
+import { makeFakeAi } from "./fake-ai";
 
 let postId = "";
 let commentId = "";
@@ -80,5 +81,46 @@ describe("投票", () => {
   it("FR-V-1: 向きと対象の種類の誤りは 400 validation_error になる", async () => {
     expect((await vote("post", postId, 2)).body.error?.code).toBe("validation_error");
     expect((await vote("user", postId, 1)).body.error?.code).toBe("validation_error");
+  });
+});
+
+describe("AI コメントへの投票の評価", () => {
+  const insertAiComment = (logId: string | null) =>
+    env.DB.prepare(
+      `INSERT INTO comments (id, post_id, parent_id, depth, author_id, body, is_ai, ai_model, ai_log_id, moderation_status, created_at)
+       VALUES ('ai1', ?, ?, 2, NULL, 'AI の返信', 1, 'm', ?, 'passed', ?)`,
+    )
+      .bind(postId, commentId, logId, Date.now())
+      .run();
+  const voteWith = (fake: ReturnType<typeof makeFakeAi>, targetId: string, value: number) =>
+    call("POST", "/api/votes", HANAKO, { targetType: "comment", targetId, value }, withEnv({ AI: fake.ai }));
+
+  it("FR-A-8: AI コメントに投票したとき、その生成のログに評価を記録する（上向きは 1、下向きは -1）", async () => {
+    await insertAiComment("log-ai");
+    const fake = makeFakeAi();
+    await voteWith(fake, "ai1", 1);
+    await voteWith(fake, "ai1", -1);
+    expect(fake.patches).toEqual([
+      { gatewayId: "board-dev", logId: "log-ai", data: { feedback: 1 } },
+      { gatewayId: "board-dev", logId: "log-ai", data: { feedback: -1 } },
+    ]);
+  });
+
+  it("FR-A-8: 取り消しと、人のコメントへの投票では評価を記録しない", async () => {
+    await insertAiComment("log-ai");
+    const fake = makeFakeAi();
+    await voteWith(fake, "ai1", 1);
+    await voteWith(fake, "ai1", 1); // 取り消し
+    await voteWith(fake, commentId, 1);
+    expect(fake.patches).toHaveLength(1);
+  });
+
+  it("FR-A-8: 評価の記録に失敗しても、投票は成り立つ", async () => {
+    await insertAiComment("log-ai");
+    const fake = makeFakeAi();
+    fake.failPatch();
+    const res = await voteWith(fake, "ai1", 1);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ score: 1, myVote: 1 });
   });
 });

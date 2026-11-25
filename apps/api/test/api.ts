@@ -7,9 +7,18 @@ import { makeFakeAi, textReply } from "./fake-ai";
 export const TARO = "taro@example.com";
 export const HANAKO = "hanako@example.com";
 
-/** env の一部を差し替える。バインディングを確実に引き継ぐため、元の env を prototype にする */
-export const withEnv = (overrides: Record<string, unknown>, base: Cloudflare.Env = env) =>
-  Object.assign(Object.create(base), overrides) as Cloudflare.Env;
+/**
+ * env の一部を差し替える。バインディングを引き継ぐため、元の env を prototype にする。
+ * env のバインディングは prototype の setter を持つことがあり、代入すると共有の env を書き換えてしまう。
+ * そのため代入ではなく、自分のプロパティとして定義する
+ */
+export const withEnv = (overrides: Record<string, unknown>, base: Cloudflare.Env = env) => {
+  const derived = Object.create(base);
+  for (const [key, value] of Object.entries(overrides)) {
+    Object.defineProperty(derived, key, { value, enumerable: true, writable: true, configurable: true });
+  }
+  return derived as Cloudflare.Env;
+};
 
 /** 既定のテストの env。AI はすべての入力を安全と判定する（本物は呼ばない。TEST_STRATEGY 3節） */
 export const defaultEnv = () => withEnv({ AI: makeFakeAi({ fallback: textReply("safe") }).ai });

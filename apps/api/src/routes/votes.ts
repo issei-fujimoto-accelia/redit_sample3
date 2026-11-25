@@ -1,5 +1,6 @@
 // 投票（API_SPEC 4節。FR-V-1〜FR-V-5）
 import { Hono } from "hono";
+import { recordFeedback } from "../ai/feedback";
 import { z } from "zod";
 import { VISIBLE_COMMENT } from "../lib/comments";
 import { VISIBLE_POST } from "../lib/communities";
@@ -56,6 +57,13 @@ export const votes = new Hono<AppEnv>().post("/", validate("json", voteBody), as
     db.prepare(`SELECT score FROM ${TABLE[targetType]} WHERE id = ?`).bind(targetId),
   ]);
   const score = (scored.results[0] as { score: number }).score;
-  // AI コメントへの投票の評価の記録は 024 で足す（ADR-9）
+  // AI コメントへの投票なら、応答の後に評価を記録する。取り消しでは書き換えない（FR-A-8、ADR-9）
+  if (targetType === "comment" && myVote !== 0) {
+    const ai = await db
+      .prepare("SELECT ai_log_id FROM comments WHERE id = ? AND is_ai = 1 AND ai_log_id IS NOT NULL")
+      .bind(targetId)
+      .first<{ ai_log_id: string }>();
+    if (ai) c.executionCtx.waitUntil(recordFeedback(c.env, ai.ai_log_id, myVote));
+  }
   return c.json({ score, myVote: myVote as 1 | -1 | 0 });
 });
