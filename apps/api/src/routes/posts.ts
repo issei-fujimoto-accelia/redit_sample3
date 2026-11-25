@@ -5,7 +5,7 @@ import { z } from "zod";
 import { commentTree } from "../lib/comments";
 import { findCommunity, VISIBLE_POST } from "../lib/communities";
 import { apiError } from "../lib/errors";
-import { findPost, ORDER_BY, queryPosts } from "../lib/posts";
+import { findPost, markRead, ORDER_BY, queryPosts } from "../lib/posts";
 import type { AppEnv } from "../lib/user";
 import { PAGE_SIZE, pageQuery, trimmed, validate } from "../lib/validate";
 
@@ -43,14 +43,17 @@ export const communityPosts = new Hono<AppEnv>()
     }
     const { title, body } = c.req.valid("json");
     const id = crypto.randomUUID();
+    const now = Date.now();
     // モデレーションは 020 で足す。それまでは判定済みとして保存する
-    await c.env.DB.prepare(
-      `INSERT INTO posts (id, community_id, author_id, title, body, moderation_status, created_at)
-       VALUES (?, ?, ?, ?, ?, 'passed', ?)`,
-    )
-      .bind(id, communityId, c.var.user, title, body, Date.now())
-      .run();
-    return c.json((await findPost(c.env.DB, c.var.user, id))!, 201);
+    await c.env.DB.batch([
+      c.env.DB.prepare(
+        `INSERT INTO posts (id, community_id, author_id, title, body, moderation_status, created_at)
+         VALUES (?, ?, ?, ?, ?, 'passed', ?)`,
+      ).bind(id, communityId, c.var.user, title, body, now),
+      // 作成者には既読として扱う（FR-R-7）
+      markRead(c.env.DB, c.var.user, id, now),
+    ]);
+    return c.json((await findPost(c.env.DB, c.var.user, id))!.post, 201);
   });
 
 /** /api/home/posts：参加中のコミュニティの投稿（FR-H-1） */
@@ -70,10 +73,14 @@ export const homePosts = new Hono<AppEnv>().get("/", validate("query", listQuery
 /** /api/posts/:id */
 export const posts = new Hono<AppEnv>()
   .get("/:id", async (c) => {
-    const post = await findPost(c.env.DB, c.var.user, c.req.param("id"));
-    if (!post) return apiError(c, 404, "not_found", "投稿が見つかりません");
-    const comments = await commentTree(c.env.DB, c.var.user, post.id);
-    return c.json({ post, comments });
+    // 既読の時刻は取得の前に決める。取得中に作られたコメントを、次に開いたときに新着にするため
+    const readAt = Date.now();
+    const found = await findPost(c.env.DB, c.var.user, c.req.param("id"));
+    if (!found) return apiError(c, 404, "not_found", "投稿が見つかりません");
+    // 未読と新着は、この取得の前の既読の時刻で求め、取得の後に既読にする（API_SPEC 4節）
+    const comments = await commentTree(c.env.DB, c.var.user, found.post.id, found.lastReadAt);
+    await markRead(c.env.DB, c.var.user, found.post.id, readAt).run();
+    return c.json({ post: found.post, comments });
   })
   .delete("/:id", async (c) => {
     const id = c.req.param("id");

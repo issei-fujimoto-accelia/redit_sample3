@@ -37,7 +37,8 @@ type Row = {
 /** 表示するコメント（削除済みと非表示を除く。comment_count と同じ範囲。DATA_DESIGN 4.3節） */
 export const VISIBLE_COMMENT = "k.deleted_at IS NULL AND k.moderation_status != 'hidden'";
 
-export const toComment = (r: Row, user: string): Comment => {
+/** lastReadAt：この取得の前に投稿を開いた時刻。未読（null）なら新着の印を付けない（FR-R-3） */
+export const toComment = (r: Row, user: string, lastReadAt: number | null = null): Comment => {
   // 非表示も削除済みと同じく本文を伏せる（返信があるときだけ残る。DATA_DESIGN 4.1節）
   const deleted = r.deleted_at !== null || r.moderation_status === "hidden";
   return {
@@ -52,8 +53,9 @@ export const toComment = (r: Row, user: string): Comment => {
     score: r.score,
     myVote: r.my_vote === 1 ? 1 : r.my_vote === -1 ? -1 : 0,
     moderation: r.moderation_status === "pending" ? "pending" : "passed",
-    // 新着の印は 017 で求める
-    isNew: false,
+    // 前回開いた後に、自分以外が作成した表示するコメント（FR-R-3, FR-R-7）
+    isNew:
+      !deleted && lastReadAt !== null && r.created_at > lastReadAt && (r.author_id === null || r.author_id !== user),
     createdAt: iso(r.created_at),
     replies: [],
   };
@@ -80,12 +82,12 @@ export const findComment = async (db: D1Database, user: string, id: string) => {
  * 投稿のコメントを古い順の入れ子にする。
  * 削除済みと非表示は、表示する返信があるときだけ本文を伏せて残す（FR-K-5、DATA_DESIGN 4.1節）。
  */
-export const commentTree = async (db: D1Database, user: string, postId: string) => {
+export const commentTree = async (db: D1Database, user: string, postId: string, lastReadAt: number | null) => {
   const { results } = await db
     .prepare(`${COMMENT_SELECT} WHERE k.post_id = ?2 ORDER BY k.created_at, k.id`)
     .bind(user, postId)
     .all<Row>();
-  const nodes = new Map(results.map((r) => [r.id, toComment(r, user)]));
+  const nodes = new Map(results.map((r) => [r.id, toComment(r, user, lastReadAt)]));
   const roots: Comment[] = [];
   for (const node of nodes.values()) {
     if (node.parentId === null) roots.push(node);
