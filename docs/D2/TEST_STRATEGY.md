@@ -18,11 +18,11 @@
 | 記号 | レベル | 対象 | 道具 | 実行環境 |
 |---|---|---|---|---|
 | U | 単体 | `apps/api/src/ai/` の関数、入力の検証、設定の読み取り | Vitest | Node |
-| I | 結合 | api のルート（D1 を含む）、web の Worker の認証と転送 | Vitest と Workers の Vitest 連携 | workerd |
+| I | 結合 | api のルート（D1 を含む）、web の Worker の認証と転送 | Vitest 5 と `@cloudflare/vitest-plugin` 1.9 | workerd |
 | M | 手動 | 画面、ゲートウェイのログとコスト、デプロイした環境 | ブラウザ、ダッシュボード | ローカル、開発環境 |
 
 - I の D1 は、`apps/api/migrations/` をテストの前に適用した空のデータベースを使う。
-- I の AI バインディングは差し替えの実装を使う（3節）。
+- I の AI バインディングは差し替えの実装を使う（3節）。リモートのバインディングは無効にする。
 - I の web の Worker は、api への Service Binding を差し替えの実装にする。
 - M の結果は `docs/work/verify/YYYY-MM-DD.md` に、確かめた ID、手順、結果を残す。
 
@@ -94,7 +94,7 @@
 
 | 要件 | レベル | ファイルまたは手順 |
 |---|---|---|
-| NFR-1 | I、M | `apps/web/test/proxy.test.ts`、AC-16 |
+| NFR-1 | U、I、M | `apps/api/test/config.test.ts`、`apps/web/test/proxy.test.ts`、AC-16 |
 | NFR-2 | M | `vite build` が通り、配信した SPA が開ける |
 | NFR-3 | I、M | `apps/web/test/auth.test.ts`、`apps/api/test/me.test.ts`、AC-16 |
 | NFR-4, NFR-5, NFR-10 | U | `apps/api/test/ai.test.ts` |
@@ -138,9 +138,7 @@
 
 ## 8. 未決事項
 
-| 事項 | 決める必要があること |
-|---|---|
-| Workers の Vitest 連携のパッケージ | 実装の開始時に、その時点の推奨のパッケージと版を決める |
+なし。
 
 ## 9. 上流への反映
 

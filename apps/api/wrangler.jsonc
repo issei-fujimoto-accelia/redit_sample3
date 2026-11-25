@@ -1,0 +1,60 @@
+{
+  // api の Worker（ARCHITECTURE 2節、11節）。公開 URL を持たず、web から Service Binding で呼ばれる（ADR-1）。
+  // バインディングと vars は env に継承されないため、env ごとに書く（ARCHITECTURE 11.1節）。
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "board-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-16",
+  "env": {
+    "dev": {
+      "workers_dev": false,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "board-db-dev",
+          // 036 で D1 を作成したら、実際の ID に置き換える
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "ai": { "binding": "AI" },
+      "vars": {
+        "APP_ENV": "dev",
+        "STAGE": "deployed",
+        "AI_GATEWAY_ID": "board-dev",
+        "MODEL_MODERATION": "@cf/meta/llama-guard-3-8b",
+        "MODEL_TITLE": "@cf/meta/llama-3.2-3b-instruct",
+        "MODEL_SUMMARY": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "MODEL_AI_COMMENT": "dynamic/board-reply",
+        "MODERATION_MODE": "sync",
+        "APP_VERSION": "local"
+      }
+    },
+    "production": {
+      "workers_dev": false,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "board-db",
+          // 本番のデプロイ（OV-40）を決めたら、実際の ID に置き換える
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "ai": { "binding": "AI" },
+      "vars": {
+        "APP_ENV": "production",
+        "STAGE": "deployed",
+        "AI_GATEWAY_ID": "board-prod",
+        "MODEL_MODERATION": "@cf/meta/llama-guard-3-8b",
+        "MODEL_TITLE": "@cf/meta/llama-3.2-3b-instruct",
+        "MODEL_SUMMARY": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "MODEL_AI_COMMENT": "dynamic/board-reply",
+        "MODERATION_MODE": "sync",
+        "APP_VERSION": "local"
+      }
+    }
+  }
+}

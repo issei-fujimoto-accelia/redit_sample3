@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-1]
 requirements: [NFR-1, NFR-6, NFR-13]
@@ -39,10 +39,23 @@ IMPLEMENTATION_PLAN の W-1 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] `apps/api/test/config.test.ts` が env ごとの設定を確かめる
-- [ ] `npm test` が通る
+- [x] `apps/api/test/config.test.ts` が env ごとの設定を確かめる
+- [x] `npm test` が通る
 
 ## Tests
 
+- NFR-1：フロントエンドとバックエンドは、別の Worker で動く
 - NFR-6：本番と開発は、別の Worker、D1、ゲートウェイを使う
 - NFR-13：システムは、サードパーティのモデルを呼ばない
+
+## 実装メモ
+
+- Workers の Vitest 連携は `@cloudflare/vitest-plugin` 1.9（`@cloudflare/vitest-pool-workers` は改名されて更新が止まった）。Vitest 5、TypeScript 7。
+- AI バインディングはローカルでもリモートに接続するため、テストの project で `remoteBindings: false` にした。これがないと API トークンを求めて起動しない。
+- workerd の project は、一時的なテストで起動し、env `dev` の `APP_ENV`、`DB`、`AI` を読めることを確かめた（テストは残していない。010 以降で実際のテストが入る）。
+- U と I は Vitest の projects で分けた。Node で動かすのは `config.test.ts` と `ai.test.ts`。
+- 型は `wrangler types --env dev` で生成する（`worker-configuration.d.ts`、コミットしない）。`npm run typecheck` で生成と検査を行う。
+- D1 の `database_id` と Access の値は仮の値。036 で置き換える。
+- ルートの `wrangler.jsonc`（モックの配信）はそのまま残した。
+- テスト：`apps/api/test/config.test.ts`（NFR-1、NFR-6、NFR-13 の8件）
+- レビュー：`docs/work/reviews/2026-11-25-issue-009.md`

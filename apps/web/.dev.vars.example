@@ -1,0 +1,4 @@
+# ローカル開発用。.dev.vars にコピーして使う（.dev.vars はコミットしない）。
+STAGE=local
+# ローカル開発で使う利用者（ADR-3）。STAGE=local のときだけ使う
+DEV_USER_EMAIL=

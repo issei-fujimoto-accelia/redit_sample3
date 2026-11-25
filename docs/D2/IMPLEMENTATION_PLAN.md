@@ -23,7 +23,7 @@
 | W-5 | `ai` モジュール（runAI）。ゲートウェイ、メタデータ、モデルの環境変数、キャッシュ、失敗の形 | NFR-4, NFR-5, NFR-8, NFR-10, NFR-11, NFR-12 | W-1 | NFR-4, NFR-5, NFR-8, NFR-10, NFR-11 |
 | W-6 | ゲートウェイ `board-dev`、`board-prod`、ルート `board-reply` を作り、ARCHITECTURE 12節の前提を確かめる | NFR-7, NFR-9 | W-5 | M：AC-2、12節の1と2 |
 
-- 作業 W-1 で、Workers の Vitest 連携のパッケージと版を決める（TEST_STRATEGY 8節）。
+- 作業 W-1 で、Workers の Vitest 連携に `@cloudflare/vitest-plugin`（旧 `@cloudflare/vitest-pool-workers`）を使うと決めた。
 - 作業 W-6 は AI の作業（W-12, W-13, W-14, W-15）より前に行う。前提が違えば ADR-7、ADR-8 の代わりの方法に切り替えるためである。
 - 作業 W-6 は、12節の2を `board-dev` に本番と同じログの設定を一時的に入れて確かめる。
 - 作業 W-6 で前提が違ったときは、ARCHITECTURE 12節と該当の ADR を直してから先へ進む。
@@ -132,7 +132,6 @@ flowchart LR
 
 | 事項 | 決める必要があること |
 |---|---|
-| Workers の Vitest 連携のパッケージ | W-1 の開始時に、推奨のパッケージと版を決める |
 | ルートで Workers AI を使えるか（OV-41、ADR-7） | W-6 の結果で、ルートか ADR-7 の代わりの方法かを決める |
 | 本番で本文を残さない方法（ADR-8） | W-6 の結果で方法を決める。方法2なら NFR-4 の扱いを決める |
 | 本番のデプロイ（OV-40） | 計画の外。決めたら AC-10 を確かめる作業を足す |

@@ -1,0 +1,33 @@
+{
+  // web の Worker（ARCHITECTURE 2節、11節）。SPA を配信し、/api/* を api の Worker に渡す（ADR-1）。
+  // バインディングと vars は env に継承されないため、env ごとに書く（ARCHITECTURE 11.1節）。
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "board-web",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-16",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "env": {
+    "dev": {
+      "services": [{ "binding": "API", "service": "board-api-dev" }],
+      "vars": {
+        "APP_ENV": "dev",
+        "STAGE": "deployed",
+        // 036 で Access のアプリケーションを作ったら設定する
+        "ACCESS_TEAM_DOMAIN": "",
+        "ACCESS_AUD": ""
+      }
+    },
+    "production": {
+      "services": [{ "binding": "API", "service": "board-api-production" }],
+      "vars": {
+        "APP_ENV": "production",
+        "STAGE": "deployed",
+        "ACCESS_TEAM_DOMAIN": "",
+        "ACCESS_AUD": ""
+      }
+    }
+  }
+}
