@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-8]
 requirements: [FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5, FR-C-6, FR-H-1, FR-H-2, FR-H-3, NFR-14]
@@ -36,8 +36,8 @@ IMPLEMENTATION_PLAN の W-8 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] `posts.test.ts`、`feed.test.ts`、`limits.test.ts` が通る
-- [ ] `npm test` が通る
+- [x] `posts.test.ts`、`feed.test.ts`、`limits.test.ts` が通る
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -51,3 +51,14 @@ IMPLEMENTATION_PLAN の W-8 を実装する。テストのレベルとファイ�
 - FR-H-2：利用者はホームの投稿を新着順と人気順で並べ替えられる
 - FR-H-3：人気順のとき、システムはスコアの降順に並べ、同点は新しい順にする
 - NFR-14：システムは、各文章の文字数を `DATA_DESIGN.md` の上限で制限する
+
+## 実装メモ
+
+- 投稿の取得は `src/lib/posts.ts` の `POST_SELECT`（表示する投稿だけ）。`myVote` は votes から求める。
+- `unread` と `newCommentCount` は仮の値（false、0）。017 で求める。
+- `GET /api/posts/:id` の `comments` は仮の空配列。018 で組み立てる（018 の Scope と Tests に足した）。
+- 投稿はモデレーションを呼ばずに `passed` で保存する。020 で判定を足す。
+- 削除は作成者だけ（403）。ない投稿、削除済み、非表示は 404。行は消さず `deleted_at` を入れる。
+- 並びは新着順 `created_at DESC`、人気順 `score DESC, created_at DESC`。最後に `id` で順を固定する。
+- テスト：`posts.test.ts`（FR-P の13件）、`feed.test.ts`（FR-C-6、FR-H の9件）、`limits.test.ts`（タイトルと本文の2件を追加）
+- レビュー：`docs/work/reviews/2026-11-25-issue-016.md`

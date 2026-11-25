@@ -23,6 +23,7 @@ IMPLEMENTATION_PLAN の W-10 を実装する。テストのレベルとファイ
 
 - `POST /api/posts/:id/comments`、`DELETE /api/comments/:id`
 - 返信の深さに上限を設けない。削除済みは本文を伏せて返信を残す
+- `GET /api/posts/:id` の `comments`（古い順、`replies` の入れ子、非表示と返信のない削除済みを除く。016 で仮置き）
 
 ## Out of scope
 
@@ -46,3 +47,5 @@ IMPLEMENTATION_PLAN の W-10 を実装する。テストのレベルとファイ
 - FR-K-5：返信があるコメントを削除したとき、システムは本文を伏せて返信を残す
 - FR-K-6：利用者は、どの深さのコメントにも返信を作成できる
 - NFR-14：コメントの本文の上限（`limits.test.ts`）
+- FR-P-3：投稿の取得で、コメントを古い順の入れ子で返す
+- FR-P-5：削除した投稿のコメントは表示しない

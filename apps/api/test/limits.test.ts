@@ -32,6 +32,27 @@ describe("コミュニティの名前と説明", () => {
   });
 });
 
+describe("投稿のタイトルと本文", () => {
+  const post = async (title: string, body = "") => {
+    const c = (await create("ねこ部")).body as unknown as { id: string };
+    return call("POST", `/api/communities/${c.id}/posts`, TARO, { title, body });
+  };
+
+  it("NFR-14: タイトルは1字から300字まで（前後の空白を除く）", async () => {
+    expect((await post("  ")).status).toBe(400);
+    await resetDb();
+    expect((await post("あ".repeat(301))).status).toBe(400);
+    await resetDb();
+    expect((await post("あ".repeat(300))).status).toBe(201);
+  });
+
+  it("NFR-14: 投稿の本文は5,000字まで", async () => {
+    expect((await post("t", "あ".repeat(5001))).status).toBe(400);
+    await resetDb();
+    expect((await post("t", "あ".repeat(5000))).status).toBe(201);
+  });
+});
+
 describe("入力の誤り", () => {
   it("NFR-14: 読めない JSON は 400 validation_error になる", async () => {
     const res = await app.request(

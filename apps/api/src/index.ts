@@ -5,12 +5,16 @@ import { apiError } from "./lib/errors";
 import { type AppEnv, requireUser } from "./lib/user";
 import { communities } from "./routes/communities";
 import { me } from "./routes/me";
+import { communityPosts, homePosts, posts } from "./routes/posts";
 
 const app = new Hono<AppEnv>()
   .basePath("/api")
   .use(requireUser)
   .route("/me", me)
-  .route("/communities", communities);
+  .route("/communities/:id/posts", communityPosts)
+  .route("/communities", communities)
+  .route("/home/posts", homePosts)
+  .route("/posts", posts);
 
 app.notFound((c) => apiError(c, 404, "not_found", "見つかりません"));
 app.onError((err, c) => {
