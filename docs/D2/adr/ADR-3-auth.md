@@ -30,3 +30,4 @@
 
 - web の Worker に `ACCESS_TEAM_DOMAIN` と `ACCESS_AUD` の設定が要る。
 - 利用者の ID はメールアドレスとする。表示名はメールアドレスの `@` より前を使う。
+- web の Worker が検証するのは `/api/*` だけである。SPA の静的ファイルは Worker を通らず、Access だけで守る。静的ファイルに利用者のデータは含まない。

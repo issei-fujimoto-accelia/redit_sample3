@@ -32,7 +32,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | 400 | `validation_error` | 入力が `DATA_DESIGN.md` 3節の制約に反する |
 | 400 | `invalid_parent` | 返信先が、同じ投稿の表示するコメントでない |
 | 401 | `unauthenticated` | `X-Board-User` がない |
-| 403 | `forbidden` | 作成者でない人が削除しようとした |
+| 403 | `forbidden` | 作成者でない人が削除しようとした。web の Worker で Access の JWT を確かめられなかった |
 | 404 | `not_found` | 対象がない。削除済みと非表示も含む |
 | 409 | `name_taken` | 同じ名前のコミュニティがある（FR-C-7） |
 | 422 | `moderation_rejected` | 同期方式で不適切と判定した（FR-M-4, FR-M-5） |
