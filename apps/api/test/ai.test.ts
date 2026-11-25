@@ -101,13 +101,14 @@ describe("runAI", () => {
     expect(b.logId).toBe("log-2");
   });
 
-  it("NFR-4: AI コメントは、推論を止める指定を入力に足す。ほかの機能は入力をそのまま渡す", async () => {
+  it("NFR-4: ルート（dynamic/）で呼ぶときだけ、推論を止める指定を入力に足す", async () => {
     const fake = makeFakeAi({ fallback: textReply("ok") });
-    const env = baseEnv(fake.ai);
+    const env = baseEnv(fake.ai, { MODEL_TITLE: "dynamic/board-reply" });
     await runAI(env, "ai_comment", { messages }, { ref: "1" });
     await runAI(env, "title", { messages }, { ref: "2" });
-    expect(fake.calls[0].inputs).toEqual({ messages, chat_template_kwargs: { enable_thinking: false } });
-    expect(fake.calls[1].inputs).toEqual({ messages });
+    await runAI(env, "summary", { messages }, { ref: "3", cacheKey: "summary:3:5" });
+    const off = { messages, chat_template_kwargs: { enable_thinking: false } };
+    expect(fake.calls.map((c) => c.inputs)).toEqual([off, off, { messages }]);
   });
 
   it("NFR-4: Workers AI の応答とルートの応答を、どちらも文字列にする", async () => {

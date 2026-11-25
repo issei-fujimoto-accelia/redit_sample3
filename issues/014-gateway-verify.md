@@ -52,3 +52,8 @@ IMPLEMENTATION_PLAN の W-6 を実装する。テストのレベルとファイ�
 |---|---|---|
 | adr/ADR-7 | ルートを Percentage から Rate Limit（上限の内側は 70B、外側は 8B）に変更。Percentage はダッシュボードで設定できない | 反映済み（2026-11-25 ユーザーが決定） |
 | ARCHITECTURE.md 7.3節 | ルートの構成と設定の表 | 反映済み |
+| adr/ADR-7 | Rate Limit は切り替わらず、機能ごとの分岐（Conditional）に変更。タイトル提案もルートで呼ぶ | 反映済み（2026-11-25 ユーザーが決定） |
+| ARCHITECTURE.md 7.1節、7.3節 | `MODEL_TITLE` の既定値をルートに。ルートで呼ぶときは推論を止める | 反映済み |
+| REQUIREMENTS.md AC-8 | 「AI コメントとタイトル提案で、機能ごとに別のモデルを確認できる」に変更 | 反映済み |
+| PROJECT_OVERVIEW.md OV-14 | 備考を「機能ごとにモデルを選ぶ」に変更 | 反映済み |
+| issues/036 | AC-8 の文言 | 反映済み |

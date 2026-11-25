@@ -129,13 +129,13 @@ sequenceDiagram
 | 機能名 | 要件 | モデルの環境変数 | 既定値 | キャッシュ |
 |---|---|---|---|---|
 | `moderation` | FR-M-1 | `MODEL_MODERATION` | `@cf/meta/llama-guard-3-8b` | 既定のキー、TTL 1日 |
-| `title` | FR-T-1 | `MODEL_TITLE` | `@cf/meta/llama-3.2-3b-instruct` | 既定のキー、TTL 1時間 |
+| `title` | FR-T-1 | `MODEL_TITLE` | `dynamic/board-reply` | 既定のキー、TTL 1時間 |
 | `summary` | FR-S-1 | `MODEL_SUMMARY` | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` | `summary:<投稿 ID>:<コメント数>`、TTL 1日 |
 | `ai_comment` | FR-A-4 | `MODEL_AI_COMMENT` | `dynamic/board-reply` | 使わない（`skipCache`） |
 
 - モデルを変えるときは、環境変数を変えて再デプロイする（NFR-8）。
 - 入力は、どの機能も OpenAI chat completions の `messages` の形にそろえる。
-- `ai_comment` は、入力に `chat_template_kwargs: { enable_thinking: false }` を足し、推論モデルに推論を止めさせる（7.3節）。
+- ルート（`dynamic/`）で呼ぶときは、入力に `chat_template_kwargs: { enable_thinking: false }` を足し、推論モデルに推論を止めさせる（7.3節）。
 - 応答の形はモデルで違うため、`ai` モジュールで文字列に正規化する。
 
 ### 7.2 メタデータ
@@ -151,17 +151,18 @@ sequenceDiagram
 
 ### 7.3 ルート `board-reply`
 
-- Start → Rate Limit → Model → End とする（ADR-7）。
+- Start → Conditional → Model → End とする（ADR-7）。
 
 | ノード | 設定 |
 |---|---|
-| Rate Limit | 件数で数える。キーなし（全員で共有）。60秒に5件まで |
-| Model（上限の内側、success） | `@cf/qwen/qwen3.8-27b`。失敗したら下のモデルへ |
-| Model（上限の外側、fallback） | `@cf/zai-org/glm-4.7-flash`。推論を止めて呼ぶ（7.1節） |
+| Conditional | `metadata.feature` が `ai_comment` に等しいか |
+| Model（true：AI コメント） | `@cf/qwen/qwen3.8-27b` |
+| Model（false：タイトル提案） | `@cf/zai-org/glm-4.7-flash` |
 
 - モデルはルートの Model ノードで選べるものから選んだ（2026-11-25、無料プラン）。`@cf/meta/llama-3.2-3b-instruct` は Model ノードで ID の誤りと表示され、`@cf/deepseek-ai/deepseek-v4.1-flash-1017` は無料プランで使えなかった。
 
-- ルートで Workers AI のモデルを使えないときは ADR-7 の代わりの方法をとる。
+- ルートの分岐が読めるのはメタデータだけで、バインディングの `gateway.metadata` で送ったものも読める（2026-11-25 に確認）。
+- Rate Limit ノードは、上限を超えても切り替わらないことがあった（2026-11-25）。
 
 ## 8. 障害時の扱い
 

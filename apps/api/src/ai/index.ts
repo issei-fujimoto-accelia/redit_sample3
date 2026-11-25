@@ -16,20 +16,12 @@ type CallOptions<F extends AiFeature> = F extends "summary"
 const DAY = 86400;
 const HOUR = 3600;
 
-/** 機能ごとのモデルの環境変数、キャッシュの方針、入力に足す値（ARCHITECTURE 7.1節） */
-const FEATURES: Record<
-  AiFeature,
-  { modelVar: keyof Cloudflare.Env; cache: { ttl: number } | "skip"; extraInput?: Record<string, unknown> }
-> = {
+/** 機能ごとのモデルの環境変数とキャッシュの方針（ARCHITECTURE 7.1節） */
+const FEATURES: Record<AiFeature, { modelVar: keyof Cloudflare.Env; cache: { ttl: number } | "skip" }> = {
   moderation: { modelVar: "MODEL_MODERATION", cache: { ttl: DAY } },
   title: { modelVar: "MODEL_TITLE", cache: { ttl: HOUR } },
   summary: { modelVar: "MODEL_SUMMARY", cache: { ttl: DAY } },
-  // ルートの振り分け先の推論モデルは、推論を止めて本文だけを返させる（ARCHITECTURE 7.3節）
-  ai_comment: {
-    modelVar: "MODEL_AI_COMMENT",
-    cache: "skip",
-    extraInput: { chat_template_kwargs: { enable_thinking: false } },
-  },
+  ai_comment: { modelVar: "MODEL_AI_COMMENT", cache: "skip" },
 };
 
 /** モデルで違う応答の形を文字列にする。読めなければ null */
@@ -55,8 +47,10 @@ export const runAI = async <F extends AiFeature>(
   input: AiInput,
   options: CallOptions<F>,
 ): Promise<AiResult> => {
-  const { modelVar, cache, extraInput } = FEATURES[feature];
+  const { modelVar, cache } = FEATURES[feature];
   const model = String(env[modelVar]);
+  // ルートの振り分け先の推論モデルは、推論を止めて本文だけを返させる（ARCHITECTURE 7.1節、7.3節）
+  const extraInput = model.startsWith("dynamic/") ? { chat_template_kwargs: { enable_thinking: false } } : {};
   const gateway: GatewayOptions = {
     id: env.AI_GATEWAY_ID,
     // メタデータは5件まで。メールアドレスを入れない（ARCHITECTURE 7.2節、10節）
