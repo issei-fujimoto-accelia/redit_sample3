@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-M-5, FR-M-8, FR-T-1, FR-S-1, FR-A-6, FR-C-1, FR-C-5, FR-P-4, FR-K-4]
@@ -54,6 +54,6 @@ requires: human
 
 ## Acceptance criteria
 
-- [ ] `design_check all` の ERROR が0件、コントラストの NG が0件、`shoot.py` のページのエラーが0件
-- [ ] 各ラウンドの記録（`docs/work/design/revisions/R-NN.md`）がそろっている
-- [ ] 人の確認③が `approvals.md` に記録されている
+- [x] `design_check all` の ERROR が0件、コントラストの NG が0件、`shoot.py` のページのエラーが0件
+- [x] 各ラウンドの記録（`docs/work/design/revisions/R-NN.md`）がそろっている
+- [x] 人の確認③が `approvals.md` に記録されている
