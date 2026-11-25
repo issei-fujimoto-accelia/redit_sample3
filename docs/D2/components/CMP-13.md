@@ -37,7 +37,7 @@
 | 種類 | 名前 | 見た目の違い（トークン名） | きっかけ |
 |---|---|---|---|
 | 変種 | text | 1行、bg-surface-raised、border-line、rounded-md | 既定 |
-| 変種 | textarea | 複数行。高さは内容に合わせ、最小3行 | kind="textarea" |
+| 変種 | textarea | 複数行。高さは3行で、超えたら中をスクロールする（利用者が広げられる） | kind="textarea" |
 | 変種 | select | 右端に「▾」 | kind="select" |
 | 状態 | empty | placeholder を text-ink-muted で示す | 値なし |
 | 状態 | filled | 値を text-ink で示す | value |

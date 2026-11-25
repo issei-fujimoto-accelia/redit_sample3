@@ -42,7 +42,7 @@
 
 | きっかけ | 変化 | トークン | reduced-motion のとき |
 |---|---|---|---|
-| 表示中 | 不透明度をゆっくり往復 | duration-glow、ease-in-out | 止める |
+| 表示中 | 不透明度をゆっくり往復 | Tailwind の animate-pulse（モックと同じ） | 止める |
 
 ## アクセシビリティ
 
