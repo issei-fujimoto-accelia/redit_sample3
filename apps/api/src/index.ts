@@ -1,16 +1,23 @@
 // api の Worker（ARCHITECTURE 2節）。ルートは機能ごとに src/routes/ に置く。
 import { Hono } from "hono";
+import { HTTPException } from "hono/http-exception";
 import { apiError } from "./lib/errors";
 import { type AppEnv, requireUser } from "./lib/user";
+import { communities } from "./routes/communities";
 import { me } from "./routes/me";
 
 const app = new Hono<AppEnv>()
   .basePath("/api")
   .use(requireUser)
-  .route("/me", me);
+  .route("/me", me)
+  .route("/communities", communities);
 
 app.notFound((c) => apiError(c, 404, "not_found", "見つかりません"));
 app.onError((err, c) => {
+  // 読めない JSON などの入力の誤り（Hono のバリデーターが投げる）は 400 にする（API_SPEC 1.2節）
+  if (err instanceof HTTPException && err.status === 400) {
+    return apiError(c, 400, "validation_error", "入力が正しくありません");
+  }
   console.error(err);
   return apiError(c, 500, "internal_error", "処理に失敗しました");
 });

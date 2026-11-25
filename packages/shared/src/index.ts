@@ -17,8 +17,11 @@ export type AiMetadata = {
   version: string;
 };
 
+/** 文字数を数える。前後の空白を除き、Unicode の文字（コードポイント）で数える（DATA_DESIGN 3節） */
+export const charCount = (text: string) => [...text.trim()].length;
+
 /**
- * 文字数の上限（DATA_DESIGN 3節、NFR-14）。前後の空白を除いて数える。
+ * 文字数の上限（DATA_DESIGN 3節、NFR-14）。数え方は charCount。
  * web と api で共有する。
  */
 export const LIMITS = {

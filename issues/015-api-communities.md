@@ -1,9 +1,9 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-7]
-requirements: [FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-7, FR-C-8, FR-C-9, FR-C-10, FR-R-5]
+requirements: [FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-7, FR-C-8, FR-C-9, FR-C-10, FR-R-5, NFR-14]
 requires: agent
 ---
 
@@ -36,8 +36,8 @@ IMPLEMENTATION_PLAN の W-7 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] `apps/api/test/communities.test.ts` が通る
-- [ ] `npm test` が通る
+- [x] `apps/api/test/communities.test.ts` が通る
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -51,3 +51,22 @@ IMPLEMENTATION_PLAN の W-7 を実装する。テストのレベルとファイ�
 - FR-C-9：システムはコミュニティの今日の投稿数を表示する
 - FR-C-10：システムはコミュニティの一覧を、参加者の多い順に表示する
 - FR-R-5：システムは参加中のコミュニティごとに、未読の投稿の数を表示する
+- NFR-14：名前と説明の文字数の上限（`limits.test.ts`）
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| DATA_DESIGN.md 3節 | 文字数は Unicode の文字（コードポイント）で数える | 反映済み |
+| IMPLEMENTATION_PLAN.md W-7 | NFR-14 を足す（名前と説明の上限） | 反映済み |
+
+## 実装メモ
+
+- コミュニティの数値（参加者数、今日の投稿数、未読数）は、取得のたびに SQL の副問い合わせで集計する（`src/lib/communities.ts`）。
+- 「表示する投稿」は `deleted_at IS NULL AND moderation_status != 'hidden'`（未判定は含む）。
+- 日本時間の当日0時は `jstTodayStart`。今日の投稿数はその時刻以降。
+- 名前の重複は UNIQUE 制約（COLLATE NOCASE）の違反を 409 `name_taken` にする。
+- 入力の検証は `validate()` と `trimmed()`。文字数は `packages/shared` の `charCount` で数える（SPA も同じものを使う）。zod の既定の英語の文は出さない。
+- 読めない JSON（Hono の `HTTPException` 400）は 400 `validation_error` にする。
+- テスト：`communities.test.ts`（FR-C、FR-R-5 の15件）、`limits.test.ts`（NFR-14 の5件）。道具は `test/api.ts`（`call`、`resetDb`、`insertPost`）。
+- レビュー：`docs/work/reviews/2026-11-25-issue-015.md`
