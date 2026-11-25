@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-2]
 requirements: [NFR-14]
@@ -24,6 +24,7 @@ IMPLEMENTATION_PLAN の W-2 を実装する。テストのレベルとファイ�
 - `apps/api/migrations/0001_init.sql`（DATA_DESIGN 2節の全テーブルとインデックス）
 - `apps/api/seed/dev.sql`（コミュニティを3つ。DATA_DESIGN 6節）
 - テストの前にマイグレーションを当てる設定
+- 文字数の上限の値を `packages/shared` に置く（DATA_DESIGN 3節）
 
 ## Out of scope
 
@@ -36,9 +37,23 @@ IMPLEMENTATION_PLAN の W-2 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] マイグレーションを空の D1 に当てられる
-- [ ] `npm test` が通る
+- [x] マイグレーションを空の D1 に当てられる
+- [x] `npm test` が通る
 
 ## Tests
 
 - 自動テストなし。NFR-14 の上限は 016、018 の `limits.test.ts` で確かめる
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| ARCHITECTURE.md 3節 | `packages/shared/` に文字数の上限を置く | 反映済み |
+
+## 実装メモ
+
+- CHECK 制約で `moderation_status`、`target_type`、`value`、`depth` の値を制限した（DATA_DESIGN 2節の制約の欄）。
+- テストの前のマイグレーションは、`readD1Migrations` を `TEST_MIGRATIONS` として渡し、`test/apply-migrations.ts` で当てる。
+- 一時的なテストで、テーブルが作られることと、名前の重複が大文字と小文字を区別せず拒否されることを確かめた（テストは残していない。015 から D1 のテストが入る）。
+- `wrangler d1 migrations apply board-db-dev --env dev --local` と seed の投入をローカルで確かめた。npm スクリプト `db:migrate:local`、`db:seed:local` を足した。
+- レビュー：`docs/work/reviews/2026-11-25-issue-010.md`

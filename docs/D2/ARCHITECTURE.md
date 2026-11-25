@@ -37,7 +37,7 @@ npm のワークスペースにする。
 |---|---|
 | `apps/web/` | web の Worker（`src/worker.ts`）と SPA（`src/client/`）。`vite.config.ts` と `wrangler.jsonc` |
 | `apps/api/` | api の Worker。`src/routes/`、`src/ai/`、`migrations/`、`wrangler.jsonc` |
-| `packages/shared/` | API の型（`AppType` の再公開）、機能名とメタデータの型 |
+| `packages/shared/` | API の型（`AppType` の再公開）、機能名とメタデータの型、文字数の上限 |
 | `apps/*/test/` | 自動テスト（TEST_STRATEGY.md） |
 | `docs/`、`spec/` | 文書 |
 

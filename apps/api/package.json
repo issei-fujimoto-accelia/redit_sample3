@@ -6,7 +6,9 @@
     "dev": "wrangler dev --env dev",
     "test": "vitest run",
     "typecheck": "wrangler types --env dev && tsc -p .",
-    "types": "wrangler types --env dev"
+    "types": "wrangler types --env dev",
+    "db:migrate:local": "wrangler d1 migrations apply board-db-dev --env dev --local",
+    "db:seed:local": "wrangler d1 execute board-db-dev --env dev --local --file seed/dev.sql"
   },
   "dependencies": {
     "hono": "^4.13.22"
