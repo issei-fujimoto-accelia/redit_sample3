@@ -45,10 +45,38 @@ describe("AI コメント", () => {
 
   it("FR-A-1: 「@ai」を含まないコメントでは AI コメントを作らず、aiRequested は false", async () => {
     const fake = fakeAi();
-    const { json } = await comment("メールは ai@example.com です");
+    const { json } = await comment("メールは ai@example.com、サイトは x@ai.com です", fake);
     expect(json.aiRequested).toBe(false);
     expect(fake.calls.filter((c) => c.model === ROUTE)).toHaveLength(0);
     expect((await aiRows()).results).toHaveLength(0);
+  });
+
+  it("FR-A-1: 文末の「@ai.」や、行頭の「@AI」も検出する", async () => {
+    const { mentionsAi } = await import("../src/ai/comment");
+    expect(mentionsAi("教えて @ai.")).toBe(true);
+    expect(mentionsAi("@AI どう？")).toBe(true);
+    expect(mentionsAi("x@ai.com")).toBe(false);
+  });
+
+  it("FR-A-1, FR-M-7: 非同期方式では、判定の後に AI コメントを作る。不適切と判定したコメントには作らない", async () => {
+    const order: string[] = [];
+    const fake = makeFakeAi({
+      replies: {
+        [GUARD]: (inputs: unknown) => {
+          order.push("moderation");
+          return textReply(JSON.stringify(inputs).includes("NG") ? "unsafe\nS10" : "safe");
+        },
+        [ROUTE]: () => {
+          order.push("ai_comment");
+          return chatReply("返信");
+        },
+      },
+    });
+    const e = withEnv({ AI: fake.ai, MODERATION_MODE: "async" });
+    await call("POST", `/api/posts/${postId}/comments`, HANAKO, { body: "@ai 教えて", parentId: null }, e);
+    await call("POST", `/api/posts/${postId}/comments`, HANAKO, { body: "@ai NG", parentId: null }, e);
+    expect(order).toEqual(["moderation", "ai_comment", "moderation"]);
+    expect((await aiRows()).results).toHaveLength(1);
   });
 
   it("FR-A-3: AI コメントは、元のコメントの保存と応答の後に作成する", async () => {
@@ -105,6 +133,12 @@ describe("AI コメント", () => {
     // 元のコメントは保存されている
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM comments WHERE is_ai = 0").first<{ n: number }>();
     expect(n?.n).toBe(2);
+  });
+
+  it("FR-A-1: AI の返信は、コメントの本文の上限（2,000字）に収める", async () => {
+    await comment("@ai 長く", fakeAi(chatReply("あ".repeat(2500))));
+    const row = (await aiRows()).results[0] as { body: string };
+    expect([...row.body].length).toBe(2000);
   });
 
   it("FR-A-7: 同期方式で不適切と判定されたコメントには、AI コメントを作らない", async () => {

@@ -140,11 +140,14 @@ describe("runAI", () => {
 });
 
 describe("AI の呼び出しの場所（ADR-5）", () => {
-  it("NFR-5: AI バインディング（env.AI）を使うのは src/ai/ だけである", () => {
+  it("NFR-5: AI バインディング（env.AI）を使うのは src/ai/ だけで、推論を呼ぶのは runAI だけである", () => {
     const src = join(import.meta.dirname, "../src");
     const files = readdirSync(src, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".ts"));
     const users = files.filter((f) => /\.AI\b/.test(readFileSync(join(src, f), "utf8")));
-    expect(users.map((f) => f.split("\\").join("/")).every((f) => f.startsWith("ai/"))).toBe(true);
-    expect(users.length).toBeGreaterThan(0);
+    const norm = (f: string) => f.split("\\").join("/");
+    expect(users.map(norm).every((f) => f.startsWith("ai/"))).toBe(true);
+    // 推論（run）を呼ぶのは runAI（ai/index.ts）だけ。ほかはログの読み書き（getLog、patchLog）だけ
+    const runners = users.filter((f) => /\.run\(/.test(readFileSync(join(src, f), "utf8")));
+    expect(runners.map(norm)).toEqual(["ai/index.ts"]);
   });
 });

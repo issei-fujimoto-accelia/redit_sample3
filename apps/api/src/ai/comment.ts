@@ -1,9 +1,10 @@
 // AI コメント（FR-A-1, FR-A-3〜FR-A-5, FR-A-7、ARCHITECTURE 4.4節、ADR-7）
+import { LIMITS } from "@board/shared";
 import { recountComments } from "../lib/comments";
 import { runAI } from "./index";
 
-/** 「@ai」を含むか（FR-A-1）。メールアドレスの一部（ai@…）は含めない */
-export const mentionsAi = (body: string) => /(^|[^\w@.])@ai(?![\w@.])/i.test(body);
+/** 「@ai」を含むか（FR-A-1）。メールアドレスやドメインの一部（x@ai.com など）は含めない */
+export const mentionsAi = (body: string) => /(^|[^\w@.])@ai(?![\w@]|\.\w)/i.test(body);
 
 const SYSTEM = [
   "あなたは掲示板の利用者の質問に答える AI です。",
@@ -44,7 +45,8 @@ export const createAiComment = async (env: Cloudflare.Env, t: Target) => {
     },
     { ref: t.commentId },
   );
-  const text = result.ok ? result.text.trim() : "";
+  // コメントの本文の上限に収める（DATA_DESIGN 3節）
+  const text = result.ok ? [...result.text.trim()].slice(0, LIMITS.commentBody.max).join("") : "";
   if (!text) return;
   const model = await routedModel(env, result.logId, result.model);
   await env.DB.batch([

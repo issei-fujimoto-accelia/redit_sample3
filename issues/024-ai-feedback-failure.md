@@ -47,3 +47,12 @@ IMPLEMENTATION_PLAN の W-16 を実装する。テストのレベルとファイ
 
 - FR-A-8：AI コメントに投票したとき、システムはその投票をゲートウェイのログに評価として記録する
 - NFR-12：AI の呼び出しが失敗しても、利用者は AI 以外の機能を使える
+
+## 実装メモ
+
+- AI コメントへの投票（取り消し以外）で、応答の後に `patchLog(ai_log_id, { feedback: 1 | -1 })`。失敗しても投票は成り立つ。
+- `ai-failure.test.ts` で、AI の例外と 429、同期と非同期で、投稿、コメント、投票、要約、タイトル提案を確かめた。
+- テストの道具の `withEnv` が、代入で共有の env のバインディングを書き換えていたので、`defineProperty` で定義するように直した。`scripts/gateway-check.ts` の同じ書き方も直した。
+- テスト：`votes.test.ts`（FR-A-8 の3件）、`ai-failure.test.ts`（NFR-12、AC-13 の6件）
+- レビュー：`docs/work/reviews/2026-11-25-issue-024.md`
+- 残り：人の確認（連続して AI を呼び、12節の3 を確かめる）。

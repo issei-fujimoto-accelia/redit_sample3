@@ -57,25 +57,30 @@ export const postComments = new Hono<AppEnv>().post("/", validate("json", create
       .bind(id, postId, parentId, depth, c.var.user, body, status, logId, Date.now()),
     recountComments(db, postId),
   ]);
-  if (!isSync(c.env)) {
-    // 非同期方式：未判定で公開し、応答の後に判定する。不適切なら非表示にして数え直す（FR-M-6, FR-M-7）
-    c.executionCtx.waitUntil(
-      moderate(c.env, body, id).then(async (verdict) => {
-        if (verdict.status === "failed") return; // 未判定のまま残す（FR-M-8）
-        await db.batch([
-          db
-            .prepare("UPDATE comments SET moderation_status = ?, moderation_log_id = ? WHERE id = ?")
-            .bind(verdict.status === "passed" ? "passed" : "hidden", verdict.logId, id),
-          recountComments(db, postId),
-        ]);
-      }),
-    );
-  }
   // 「@ai」を含むなら、応答の後に AI コメントを作る（FR-A-1, FR-A-3, ADR-6）
   const aiRequested = mentionsAi(body);
-  if (aiRequested) {
+  if (!isSync(c.env) || aiRequested) {
+    // 応答の後の AI の呼び出しは1つの処理で順に行う。並列にすると aiGatewayLogId を取り違える（ADR-5）
     c.executionCtx.waitUntil(
-      createAiComment(c.env, { postId, postTitle: post.title, postBody: post.body, commentId: id, depth, body }),
+      (async () => {
+        if (!isSync(c.env)) {
+          // 非同期方式：未判定で公開し、応答の後に判定する。不適切なら非表示にして数え直す（FR-M-6, FR-M-7）
+          const verdict = await moderate(c.env, body, id);
+          if (verdict.status !== "failed") {
+            await db.batch([
+              db
+                .prepare("UPDATE comments SET moderation_status = ?, moderation_log_id = ? WHERE id = ?")
+                .bind(verdict.status === "passed" ? "passed" : "hidden", verdict.logId, id),
+              recountComments(db, postId),
+            ]);
+          }
+          // 非表示にしたコメントには AI コメントを作らない
+          if (verdict.status === "rejected") return;
+        }
+        if (aiRequested) {
+          await createAiComment(c.env, { postId, postTitle: post.title, postBody: post.body, commentId: id, depth, body });
+        }
+      })(),
     );
   }
   return c.json({ comment: (await findComment(db, c.var.user, id))!, aiRequested }, 201);

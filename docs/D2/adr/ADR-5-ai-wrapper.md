@@ -16,6 +16,8 @@
 - `runAI` は、`await` の直後に `aiGatewayLogId` を読み、結果と一緒に返す。
 - `runAI` は、失敗を例外ではなく `{ ok: false, reason }` で返す。
 
+- ゲートウェイのログの読み書き（`getLog`、`patchLog`）は、`ai` モジュールの中の別の関数で行う。`env.AI` を使うのは `ai` モジュールだけとする。
+
 ## Alternatives
 
 | 案 | 採らない理由 |
