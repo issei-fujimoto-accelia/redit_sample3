@@ -7,6 +7,16 @@ export type { AppType } from "@board/api";
 export const AI_FEATURES = ["moderation", "title", "summary", "ai_comment"] as const;
 export type AiFeature = (typeof AI_FEATURES)[number];
 
+/** ゲートウェイのログに付けるメタデータ（ARCHITECTURE 7.2節）。5件まで。メールアドレスを入れない */
+export type AiMetadata = {
+  feature: AiFeature;
+  stage: "local" | "deployed";
+  /** 対象の投稿かコメントの ID */
+  ref: string;
+  /** デプロイしたコミットの短い ID */
+  version: string;
+};
+
 /**
  * 文字数の上限（DATA_DESIGN 3節、NFR-14）。前後の空白を除いて数える。
  * web と api で共有する。

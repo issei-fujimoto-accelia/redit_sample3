@@ -11,7 +11,8 @@
     "db:seed:local": "wrangler d1 execute board-db-dev --env dev --local --file seed/dev.sql"
   },
   "dependencies": {
-    "hono": "^4.13.22"
+    "hono": "^4.13.22",
+    "@board/shared": "*"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.9.2",

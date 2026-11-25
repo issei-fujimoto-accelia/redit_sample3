@@ -167,7 +167,7 @@ sequenceDiagram
 | D1 の失敗 | API は 500 を返し、SPA はエラーを表示する | ― |
 
 - リトライはゲートウェイの設定で行い、アプリでは繰り返さない。
-- AI の失敗は、`ai` モジュールが `{ ok: false, reason }` で返す（ADR-5）。
+- AI の失敗は、`ai` モジュールが `{ ok: false, reason }` で返す（ADR-5）。`reason` は `error`、`rate_limited`（429）、`invalid_response`（応答を読めない）とする。
 
 ## 9. 認証と認可
 

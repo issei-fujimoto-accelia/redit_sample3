@@ -34,6 +34,7 @@
 | 失敗 | 例外と 429 を起こせる。AI の失敗の扱い（ARCHITECTURE 8節）を確かめる |
 | `aiGatewayLogId` | 呼び出しごとに決まった値を返す |
 | `gateway(id).patchLog` | 呼ばれた引数を記録する。失敗も起こせる |
+| `gateway(id).getLog` | ログ ID ごとに決めたモデルを返す（ADR-7） |
 | モデレーションの応答 | 安全、不適切（分類付き）、読めない応答の3種類を返せる |
 
 - テストでは、記録した `gateway` の `id`、`cacheKey`、`skipCache`、`metadata` を確かめる。
