@@ -76,7 +76,7 @@
 | FR-H-1, FR-H-2, FR-H-3 | I | `apps/api/test/feed.test.ts` |
 | FR-R-1, FR-R-2, FR-R-3, FR-R-4, FR-R-7 | I | `apps/api/test/reads.test.ts` |
 | FR-R-6 | M | SCR-3 の状態 |
-| FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | I | `apps/api/test/posts.test.ts` |
+| FR-P-1, FR-P-2, FR-P-3, FR-P-4, FR-P-5 | I | `apps/api/test/posts.test.ts`。コメントの表示は `comments.test.ts` |
 | FR-K-1, FR-K-2, FR-K-4, FR-K-5, FR-K-6 | I | `apps/api/test/comments.test.ts` |
 | FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-V-5 | I | `apps/api/test/votes.test.ts` |
 | FR-M-1, FR-M-2, FR-M-3, FR-M-4, FR-M-6, FR-M-7 | I | `apps/api/test/moderation.test.ts` |

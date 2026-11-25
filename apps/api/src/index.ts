@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { apiError } from "./lib/errors";
 import { type AppEnv, requireUser } from "./lib/user";
+import { comments, postComments } from "./routes/comments";
 import { communities } from "./routes/communities";
 import { me } from "./routes/me";
 import { communityPosts, homePosts, posts } from "./routes/posts";
@@ -14,7 +15,9 @@ const app = new Hono<AppEnv>()
   .route("/communities/:id/posts", communityPosts)
   .route("/communities", communities)
   .route("/home/posts", homePosts)
-  .route("/posts", posts);
+  .route("/posts/:id/comments", postComments)
+  .route("/posts", posts)
+  .route("/comments", comments);
 
 app.notFound((c) => apiError(c, 404, "not_found", "見つかりません"));
 app.onError((err, c) => {

@@ -2,6 +2,7 @@
 import { LIMITS } from "@board/shared";
 import { Hono } from "hono";
 import { z } from "zod";
+import { commentTree } from "../lib/comments";
 import { findCommunity, VISIBLE_POST } from "../lib/communities";
 import { apiError } from "../lib/errors";
 import { findPost, ORDER_BY, queryPosts } from "../lib/posts";
@@ -71,8 +72,8 @@ export const posts = new Hono<AppEnv>()
   .get("/:id", async (c) => {
     const post = await findPost(c.env.DB, c.var.user, c.req.param("id"));
     if (!post) return apiError(c, 404, "not_found", "投稿が見つかりません");
-    // コメントは 018 で足す
-    return c.json({ post, comments: [] as unknown[] });
+    const comments = await commentTree(c.env.DB, c.var.user, post.id);
+    return c.json({ post, comments });
   })
   .delete("/:id", async (c) => {
     const id = c.req.param("id");

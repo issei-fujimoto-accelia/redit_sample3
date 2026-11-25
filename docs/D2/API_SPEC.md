@@ -176,7 +176,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 
 - 応答 200：`{ "post": Post, "comments": Comment[] }`
 - `comments` は投稿へのコメントを古い順に並べ、各コメントの `replies` に返信を古い順に入れる。返信は深さの上限なく入れ子にする（FR-K-6）
-- 非表示のコメントと、返信のない削除済みのコメントは含めない
+- 削除済みと非表示のコメントは、表示する返信があるときだけ、本文を伏せて（`deleted: true`）返信を残す。返信がなければ含めない
 - `post.unread`、`post.newCommentCount`、`isNew` は、この取得の前の `last_read_at` で求める。取得の後に投稿を既読にする（FR-R-1, FR-R-3）
 - エラー：404
 
