@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: doing
 type: feature
 plan: [W-14]
 requirements: [FR-S-1, FR-S-2, NFR-11]

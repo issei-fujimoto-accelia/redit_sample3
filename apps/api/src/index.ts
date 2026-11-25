@@ -7,6 +7,7 @@ import { comments, postComments } from "./routes/comments";
 import { communities } from "./routes/communities";
 import { me } from "./routes/me";
 import { communityPosts, homePosts, posts } from "./routes/posts";
+import { summary } from "./routes/summary";
 import { titles } from "./routes/titles";
 import { votes } from "./routes/votes";
 
@@ -18,6 +19,7 @@ const app = new Hono<AppEnv>()
   .route("/communities", communities)
   .route("/home/posts", homePosts)
   .route("/posts/:id/comments", postComments)
+  .route("/posts/:id/summary", summary)
   .route("/posts", posts)
   .route("/comments", comments)
   .route("/votes", votes)
