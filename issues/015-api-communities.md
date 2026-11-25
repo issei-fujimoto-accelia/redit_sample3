@@ -1,0 +1,53 @@
+---
+created_at: 2026-11-25
+status: created
+type: feature
+plan: [W-7]
+requirements: [FR-C-1, FR-C-2, FR-C-3, FR-C-4, FR-C-5, FR-C-7, FR-C-8, FR-C-9, FR-C-10, FR-R-5]
+requires: agent
+---
+
+# 015 コミュニティの API
+
+元計画：[IMPLEMENTATION_PLAN.md W-7](../docs/D2/IMPLEMENTATION_PLAN.md#22-api)
+
+## Background
+
+IMPLEMENTATION_PLAN の W-7 を実装する。テストのレベルとファイルは TEST_STRATEGY 6節に従う。
+
+## Dependencies
+
+- [010-d1-schema](010-d1-schema.md)
+- [011-api-skeleton](011-api-skeleton.md)
+
+## Scope
+
+- `GET /api/me/communities`、`GET /api/communities`、`POST /api/communities`、`GET /api/communities/:id`
+- 参加と退会（API_SPEC 4節）
+
+## Out of scope
+
+- 投稿の一覧（016）
+
+## Implementation notes
+
+- TDD で進める（失敗するテスト、最小の実装、通過）。
+- 数値の求め方は DATA_DESIGN「コミュニティの数値」に従う
+
+## Acceptance criteria
+
+- [ ] `apps/api/test/communities.test.ts` が通る
+- [ ] `npm test` が通る
+
+## Tests
+
+- FR-C-1：利用者はコミュニティを作成できる
+- FR-C-2：コミュニティを作成したとき、システムは作成者をそのコミュニティに参加させる
+- FR-C-3：利用者はコミュニティの一覧を表示できる
+- FR-C-4：利用者はコミュニティに参加できる
+- FR-C-5：利用者は参加中のコミュニティから退会できる
+- FR-C-7：システムは、既にある名前のコミュニティの作成を受け付けない
+- FR-C-8：システムはコミュニティの参加者数を表示する
+- FR-C-9：システムはコミュニティの今日の投稿数を表示する
+- FR-C-10：システムはコミュニティの一覧を、参加者の多い順に表示する
+- FR-R-5：システムは参加中のコミュニティごとに、未読の投稿の数を表示する
