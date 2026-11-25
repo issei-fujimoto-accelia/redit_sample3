@@ -108,7 +108,7 @@
 | UI-25 | 書体は font-sans（Noto Sans JP）の normal と bold の2つに限り、数は tabular-nums で組む | 端末をまたいで文字組みをそろえ、投票数が変わっても幅が揺れない（PSN-1） | PSN-1 |
 | UI-26 | 角丸はカードと入力欄を rounded-md、ボタンと印を rounded-full にする | 丸みで与えたい印象「気軽」を出す | PSN-1 |
 | UI-27 | 1つのまとまりの中は gap-1〜gap-3、まとまりの間は gap-4 以上にする | 関係する要素を近くに置き、カードの区切りを余白で示す（principles#gestalt） | PSN-1 |
-| UI-48 | ai と ai-subtle は AI の印（CMP-15）にだけ使い、本文と見出しには使わない | AI の出力を見分ける手がかりを印に絞る（UI-39、principles#color-meaning） | UI-39, FR-A-6 |
+| UI-48 | ai と ai-subtle は AI の印（CMP-15）にだけ使い、本文と見出しには使わない | AI の出力を見分ける手がかりを印に絞る（principles#color-meaning）。2026-11-25 決定 | PSN-1, FR-A-6 |
 | UI-28 | 文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm（text-ink-muted）の4段にする | 強さの段階を4段に抑える（principles#hierarchy） | PSN-1 |
 
 ## 7. 共通部品（design-visual）
@@ -143,7 +143,7 @@
 | UI-30 | 新着コメントへ移動したら、その背景を heat-subtle から duration-glow で一度だけ消していく | 移動先を見失わせない（principles#motion-purpose 注意の誘導） | PSN-1 |
 | UI-31 | 画面の遷移は duration-page とし、投稿の作成は下から出て下に戻る | 前進と空間の関係を示す（principles#motion-duration、principles#motion-purpose） | PSN-1, PSN-2 |
 | UI-32 | 開閉とトーストは duration-base で、出現は ease-out、退出は ease-in にする | principles#motion-duration | PSN-1 |
-| UI-49 | 要約、タイトルの案、AI コメントは、届いたときに動きを付けずに出す | 動きは投票、新着、開閉、遷移に限る（UI-7、principles#motion-purpose） | PSN-1, FR-S-1, FR-A-3 |
+| UI-49 | 要約、タイトルの案、AI コメントは、届いたときに動きを付けずに出す | 動きは投票、新着、開閉、遷移に限る（UI-7、principles#motion-purpose） | PSN-1, FR-S-1, FR-T-1, FR-A-3 |
 | UI-33 | reduced-motion のときは拡大、移動、遷移を止め、色と不透明度の変化だけを残す | UI-7 を守る（principles#reduced-motion） | PSN-1 |
 
 ## 9. アクセシビリティと予算（design-visual）

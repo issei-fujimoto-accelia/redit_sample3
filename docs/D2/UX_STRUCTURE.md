@@ -141,7 +141,7 @@ flowchart LR
 | UI-21 | ログインは範囲外とし、すべての画面はログイン済みとして設計する | 認証は Cloudflare Access が画面の前で行う（NFR-3） | NFR-3 |
 | UI-45 | 自分の投稿とコメントの削除だけは、取り消せないため確認を1回出す | UI-20 の例外。取り消しのない操作だけ確認する（principles#error-prevention） | PSN-2, FR-P-4, FR-K-4 |
 | UI-46 | 参加中を押すと退会し、確認は出さない。失敗したら戻してトーストで知らせる | 参加し直せば戻せるため確認を出さない（principles#error-prevention、UI-18） | PSN-1, FR-C-5 |
-| UI-47 | 文字数の上限がある入力欄は、入力中に残りの字数を示し、超えたら送信できなくする | 送った後に拒否されないようにする（principles#error-prevention） | NFR-14 |
+| UI-47 | 文字数の上限がある入力欄は、入力中に字数と上限を示し、超えたら送信できなくする | 送った後に拒否されないようにする（principles#error-prevention） | NFR-14 |
 
 ## 上流への反映
 

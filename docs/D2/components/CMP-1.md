@@ -35,7 +35,7 @@
 | 変種 | text | 背景なし、text-primary | variant="text" |
 | 変種 | danger | bg-danger、text-on-primary、rounded-full | variant="danger" |
 | 変種 | small | min-h-9、px-4、text-sm | size="sm" |
-| 状態 | hover | primary は不透明度を下げる、secondary と text は bg-surface-subtle | ポインターを重ねる |
+| 状態 | hover | primary と danger は不透明度を下げる、secondary と text は bg-surface-subtle | ポインターを重ねる |
 | 状態 | pressed | scale-95、duration-fast | 押している間 |
 | 状態 | focus | outline（primary、2px） | キーボードでフォーカス |
 | 状態 | disabled | opacity-50、カーソルは既定 | disabled |

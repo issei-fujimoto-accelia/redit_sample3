@@ -445,6 +445,12 @@
       "bg": "color.danger",
       "min": 4.5,
       "note": "削除の確認ボタンの文字"
+    },
+    {
+      "fg": "color.ink.muted",
+      "bg": "color.ai.subtle",
+      "min": 4.5,
+      "note": "AI の印のモデル名"
     }
   ]
 }

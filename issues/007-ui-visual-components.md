@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-A-6, FR-M-8, FR-C-5, FR-K-5]
@@ -64,6 +64,15 @@ requires: agent
 
 ## Acceptance criteria
 
-- [ ] 差分が外部の文書に反映されている
-- [ ] `design_check.py ids` と `details` で ERROR がない（登録 `design_visual` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] 差分が外部の文書に反映されている
+- [x] `design_check.py ids` と `details` で ERROR がない（登録 `design_visual` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+
+## 実装メモ
+
+- AI の印に色の役割 ai と ai.subtle を足した（2026-11-25 ユーザー決定）。判定待ちの印は無彩色の枠だけ。
+- 新しい部品：CMP-15 AI の印、CMP-16 判定待ちの印、CMP-17 確認ダイアログ。CMP-1 に danger、CMP-14 に ai・own・moderation-pending・deleted を足し、pending を sending に改めた。
+- 新しい規則：UI-48（ai の色は印だけ）、UI-49（AI の出力は動きなしで出す）、UI-50（ダイアログのフォーカス）。
+- 検証：contrast NG 0件、`design_check.py ids`・`details` ERROR 0件、trace_check ERROR 0件、table-length 違反0件。`all` はモックの不足で失敗するため Issue 008 で満たす。
+- 人の確認③で確認すること：CMP-17 の新設、CMP-1 の danger、sending への改名、「判定待ち」と「未判定」の文言。
+- レビュー：`docs/work/reviews/2026-11-25-issue-007.md`（中3件、低6件。7件反映、2件は確認③へ）。spec-analyze：`docs/work/analyze/2026-11-25-change-007.md`（CRITICAL・HIGH 0件）。
