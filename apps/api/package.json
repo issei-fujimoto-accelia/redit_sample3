@@ -19,5 +19,10 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts"
+    }
   }
 }

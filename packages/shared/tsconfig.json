@@ -1,1 +1,6 @@
-{ "extends": "../../tsconfig.base.json", "include": ["src"] }
+{
+  "extends": "../../tsconfig.base.json",
+  // AppType は api の Worker の型（Cloudflare.Env）に依存する
+  "compilerOptions": { "types": ["../../apps/api/worker-configuration.d.ts"] },
+  "include": ["src"]
+}

@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-3]
 requirements: [NFR-3]
@@ -36,9 +36,18 @@ IMPLEMENTATION_PLAN の W-3 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] `apps/api/test/me.test.ts` が通る
-- [ ] `npm test` が通る
+- [x] `apps/api/test/me.test.ts` が通る
+- [x] `npm test` が通る
 
 ## Tests
 
 - NFR-3：システムは、Cloudflare Access で認証された利用者にだけ画面と API を提供する
+
+## 実装メモ
+
+- ルートは `/api` を基準に、機能ごとに `src/routes/` に置く。`requireUser` を全ルートに付ける。
+- 未定義のルートは 404 `not_found`、例外は 500 `internal_error` を同じエラーの形で返す。
+- `AppType` は `@board/api` の型として公開し、`packages/shared` から再公開する。`hc<AppType>` で `api.me.$get()` の型が推論されることを確かめた。
+- shared の型検査は api の `worker-configuration.d.ts` に依存するため、先に `wrangler types` を動かす。
+- テスト：`apps/api/test/me.test.ts`（NFR-3 の2件）
+- レビュー：`docs/work/reviews/2026-11-25-issue-011.md`
