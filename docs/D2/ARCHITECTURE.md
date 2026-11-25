@@ -156,10 +156,11 @@ sequenceDiagram
 | ノード | 設定 |
 |---|---|
 | Conditional | `metadata.feature` が `ai_comment` に等しいか |
-| Model（true：AI コメント） | `@cf/qwen/qwen3.8-27b` |
-| Model（false：タイトル提案） | `@cf/zai-org/glm-4.7-flash` |
+| Model（true：AI コメント） | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` |
+| Model（false：タイトル提案） | `@cf/meta/llama-3.2-3b-instruct` |
 
-- モデルはルートの Model ノードで選べるものから選んだ（2026-11-25、無料プラン）。`@cf/meta/llama-3.2-3b-instruct` は Model ノードで ID の誤りと表示され、`@cf/deepseek-ai/deepseek-v4.1-flash-1017` は無料プランで使えなかった。
+- Model ノードでは `@cf/meta/llama-3.2-3b-instruct` などに「モデルの ID を確かめてください」と表示されたが、呼ぶと使えた（2026-11-25）。表示だけで使えるかを判断しない。
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1017` は無料プランで使えなかった。
 
 - ルートの分岐が読めるのはメタデータだけで、バインディングの `gateway.metadata` で送ったものも読める（2026-11-25 に確認）。
 - Rate Limit ノードは、上限を超えても切り替わらないことがあった（2026-11-25）。
