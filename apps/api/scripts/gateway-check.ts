@@ -25,6 +25,20 @@ export default {
       feature === "summary"
         ? await runAI(env, feature, { messages }, { ref, cacheKey: `summary:${ref}:0` })
         : await runAI(env, feature, { messages }, { ref });
+    // 失敗したときは、原因を見るために同じ呼び出しをもう一度だけ直接行い、例外の内容を返す（確認用。課金される）
+    let error: unknown = null;
+    if (!result.ok) {
+      try {
+        await (env.AI as unknown as { run: (m: string, i: unknown, o: unknown) => Promise<unknown> }).run(
+          result.model,
+          { messages },
+          { gateway: { id: env.AI_GATEWAY_ID, skipCache: true } },
+        );
+      } catch (err) {
+        const e = err as { name?: string; message?: string; status?: number; cause?: unknown };
+        error = { name: e?.name, message: e?.message, status: e?.status, cause: String(e?.cause ?? "") };
+      }
+    }
     // ログは少し遅れて記録されるため、待ってから読む
     let log: unknown = null;
     if (result.logId) {
@@ -35,6 +49,6 @@ export default {
         log = { error: String(err) };
       }
     }
-    return Response.json({ gateway: env.AI_GATEWAY_ID, feature, result, log }, { status: 200 });
+    return Response.json({ gateway: env.AI_GATEWAY_ID, feature, result, error, log }, { status: 200 });
   },
 };
