@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-C-1, FR-C-5, FR-C-7, FR-P-2, FR-P-4, FR-K-4, FR-K-5, NFR-3, NFR-14]
@@ -72,8 +72,17 @@ AI の機能（005）。部品（007）。モック（008）。
 
 ## Acceptance criteria
 
-- [ ] 差分が外部の文書に反映されている
-- [ ] `design_check.py ids` と `details` で ERROR がない（登録 `design_structure` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
-- [ ] 人の確認②が記録されている
-- [ ] `trace_check.py` の INFO から、FLW と SCR の `外部:` の由来がなくなっている
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] 差分が外部の文書に反映されている
+- [x] `design_check.py ids` と `details` で ERROR がない（登録 `design_structure` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
+- [x] 人の確認②が記録されている
+- [x] `trace_check.py` の INFO から、FLW と SCR の `外部:` の由来がなくなっている
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+
+## 実装メモ
+
+- コミュニティの作成は新しい画面 SCR-6（2026-11-24 ユーザー決定）。FLW-7（作る）、FLW-8（削除）を足した。
+- 削除だけは確認を1回出す（UI-45）。退会は確認なし（UI-46）。文字数の上限は入力中に示す（UI-47）。
+- FLW と SCR の由来を FR に付け替え、`外部:` の由来をなくした。UI-21 の由来を NFR-3 にし、範囲外の根拠を OV-54、OV-59 に直した。
+- 検証：`design_check.py ids`、`details` は ERROR 0件。`trace_check` ERROR 0件。table-length 違反0件。登録の `check`（`all`）は Issue 008 で満たす。
+- 人の確認②：2026-11-25 承認（Issue 005 と同時）。
+- レビュー：`docs/work/reviews/2026-11-24-issue-006.md`。spec-analyze：`docs/work/analyze/2026-11-24-change-006.md`（CRITICAL・HIGH 0件）。

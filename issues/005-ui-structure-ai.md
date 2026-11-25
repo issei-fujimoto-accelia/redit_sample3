@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-19
-status: doing
+status: done
 type: change
 plan: []
 requirements: [FR-M-5, FR-M-6, FR-M-8, FR-T-1, FR-T-2, FR-T-3, FR-S-1, FR-S-2, FR-A-1, FR-A-3, FR-A-6, FR-A-9]
@@ -68,7 +68,16 @@ requires: human
 
 ## Acceptance criteria
 
-- [ ] 差分が外部の文書に反映されている
-- [ ] `design_check.py ids` と `details` で ERROR がない（登録 `design_structure` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
-- [ ] 人の確認②が記録されている
-- [ ] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+- [x] 差分が外部の文書に反映されている
+- [x] `design_check.py ids` と `details` で ERROR がない（登録 `design_structure` の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす）
+- [x] 人の確認②が記録されている
+- [x] `spec-analyze change` で CRITICAL と HIGH の指摘がない
+
+## 実装メモ
+
+- ユーザーの決定（2026-11-24）：要約は本文の下・コメントの上に自動表示、タイトル提案は「AI で提案」ボタン、AI コメントにモデル名を小さく表示。
+- AI の作成中の表示は保存の応答（`aiRequested`）で出す。同期方式で拒否されたら先に追加したコメントを取り除く。
+- 要約の失敗時に仮表示を消すことは UI-41 の例外として記録し、人の確認②で承認された。
+- 検証：`design_check.py ids`、`details` は ERROR 0件。`trace_check` ERROR 0件。table-length 違反0件。登録の `check`（`all`）はモックの不足で失敗するため、Issue 008 で満たす。
+- 人の確認②：2026-11-25 承認。
+- レビュー：`docs/work/reviews/2026-11-24-issue-005.md`。spec-analyze：`docs/work/analyze/2026-11-24-change-005.md`（CRITICAL・HIGH 0件）。
