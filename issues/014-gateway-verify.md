@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-6]
 requirements: [NFR-7, NFR-9]
@@ -38,9 +38,9 @@ IMPLEMENTATION_PLAN の W-6 を実装する。テストのレベルとファイ�
 
 ## Acceptance criteria
 
-- [ ] AC-2：ローカル開発で AI の機能を使うと、ログの実行区分が local になる
-- [ ] ARCHITECTURE 12節の1と2の結果が記録されている
-- [ ] `npm test` が通る
+- [x] AC-2：ローカル開発で AI の機能を使うと、ログの実行区分が local になる
+- [x] ARCHITECTURE 12節の1と2の結果が記録されている
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -57,3 +57,13 @@ IMPLEMENTATION_PLAN の W-6 を実装する。テストのレベルとファイ�
 | REQUIREMENTS.md AC-8 | 「AI コメントとタイトル提案で、機能ごとに別のモデルを確認できる」に変更 | 反映済み |
 | PROJECT_OVERVIEW.md OV-14 | 備考を「機能ごとにモデルを選ぶ」に変更 | 反映済み |
 | issues/036 | AC-8 の文言 | 反映済み |
+
+## 実装メモ
+
+- 確認の手順と結果：`docs/work/verify/2026-11-25-gateway.md`。確認用の Worker：`apps/api/scripts/gateway-check.ts`（ローカル専用、デプロイしない）。
+- ルートで Workers AI のモデルを使えた（12節の1）。Model ノードの ID の警告は、表示だけで使えるかを判断できない。
+- Percentage はダッシュボードで設定できず、Rate Limit は上限を超えても切り替わらなかった。ユーザーの決定で、機能ごとの分岐（Conditional）にした（ADR-7）。
+- バインディングの `gateway.metadata` で送ったメタデータは、ルートの Conditional で読める。
+- バインディング経由の失敗は `AiGatewayError: 7003: Error` だけで、理由が出ない。
+- ルートで呼ぶときは `chat_template_kwargs.enable_thinking: false` を足す（推論モデルに切り替えたとき用）。
+- AC-2、AC-8、12節の2はユーザーが確認した。
