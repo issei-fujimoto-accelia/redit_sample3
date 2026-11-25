@@ -108,25 +108,29 @@
 | UI-25 | 書体は font-sans（Noto Sans JP）の normal と bold の2つに限り、数は tabular-nums で組む | 端末をまたいで文字組みをそろえ、投票数が変わっても幅が揺れない（PSN-1） | PSN-1 |
 | UI-26 | 角丸はカードと入力欄を rounded-md、ボタンと印を rounded-full にする | 丸みで与えたい印象「気軽」を出す | PSN-1 |
 | UI-27 | 1つのまとまりの中は gap-1〜gap-3、まとまりの間は gap-4 以上にする | 関係する要素を近くに置き、カードの区切りを余白で示す（principles#gestalt） | PSN-1 |
+| UI-48 | ai と ai-subtle は AI の印（CMP-15）にだけ使い、本文と見出しには使わない | AI の出力を見分ける手がかりを印に絞る（UI-39、principles#color-meaning） | UI-39, FR-A-6 |
 | UI-28 | 文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm（text-ink-muted）の4段にする | 強さの段階を4段に抑える（principles#hierarchy） | PSN-1 |
 
 ## 7. 共通部品（design-visual）
 
 | ID | 名前 | 用途 | 使う画面 | 理由 | 由来 |
 |---|---|---|---|---|---|
-| CMP-1 | ボタン | 画面の操作（主要、副次、文字だけ） | SCR-1, SCR-2, SCR-3, SCR-4 | 押下と処理中の見た目をそろえる（principles#feedback） | UI-5, UI-6 |
+| CMP-1 | ボタン | 画面の操作（主要、副次、文字だけ、取り消せない操作） | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6 | 押下と処理中の見た目をそろえる（principles#feedback） | UI-5, UI-6 |
 | CMP-2 | 投票 | 上向き・下向きの投票と数 | SCR-1, SCR-2, SCR-3 | シグネチャー「弾む投票」を一か所で定める（principles#feedback） | UI-13, UI-29 |
 | CMP-3 | 投稿カード | 一覧の1件の投稿 | SCR-1, SCR-2 | 一覧の読み方を画面間でそろえる（principles#jakob） | UI-14, UI-15, SCR-1, SCR-2 |
 | CMP-4 | 新着の印 | 未読の投稿と新着コメントの印 | SCR-1, SCR-2, SCR-3 | 色に加えて文言で示す（principles#color-meaning） | UI-4, UI-14, UI-15 |
-| CMP-5 | 参加の切り替え | コミュニティへの参加と参加中の表示 | SCR-2, SCR-5 | 結果を待たずに切り替える振る舞いをそろえる（principles#feedback） | UI-18 |
+| CMP-5 | 参加の切り替え | コミュニティへの参加、参加中の表示、退会 | SCR-2, SCR-5 | 結果を待たずに切り替える振る舞いをそろえる（principles#feedback） | UI-18, UI-46 |
 | CMP-6 | 並びの切り替え | 新着順と人気順の切り替え | SCR-1, SCR-2 | 同じ操作を同じ形にする（principles#jakob） | SCR-1, SCR-2 |
-| CMP-7 | アプリヘッダー | 見出し、戻る、投稿 | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5 | 場所と戻り方を全画面で同じ位置に示す（principles#jakob） | UI-12 |
+| CMP-7 | アプリヘッダー | 見出し、戻る、投稿 | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6 | 場所と戻り方を全画面で同じ位置に示す（principles#jakob） | UI-12 |
 | CMP-8 | 下部タブ | モバイル幅の主な移動先 | SCR-1, SCR-2, SCR-5 | 片手で届く位置に移動先を置く（principles#thumb-zone） | UI-10, UI-12 |
 | CMP-9 | サイドバー | デスクトップ幅の移動先と参加中コミュニティ | SCR-1, SCR-2, SCR-5 | 新着のある場所を一目で選ぶ（principles#recognition） | UI-11 |
 | CMP-10 | トースト | 失敗などの一時的な通知 | SCR-1, SCR-2, SCR-3, SCR-5 | 表示を戻した理由を知らせる（principles#feedback） | UI-18 |
 | CMP-11 | 状態の案内 | 空とエラーの説明と次の操作 | SCR-1, SCR-2, SCR-3, SCR-5 | 行き止まりを作らず次の操作を示す（principles#error-prevention） | SCR-1, SCR-2, SCR-3, SCR-5 |
 | CMP-12 | 仮表示 | 読み込み中の形だけの表示 | SCR-1, SCR-2, SCR-3, SCR-5 | 読み込み中にレイアウトを動かさない（principles#feedback） | SCR-1, SCR-2, SCR-3, SCR-5 |
-| CMP-13 | 入力欄 | 1行と複数行の文字入力、選択 | SCR-3, SCR-4 | ラベル、文字数、エラーの扱いをそろえる（principles#error-prevention） | UI-19, UI-20 |
+| CMP-13 | 入力欄 | 1行と複数行の文字入力、選択 | SCR-3, SCR-4, SCR-6 | ラベル、文字数、エラーの扱いをそろえる（principles#error-prevention） | UI-19, UI-20 |
+| CMP-15 | AI の印 | AI の出力に付ける「AI」の文言と記号、モデル名 | SCR-3, SCR-4 | AI の出力の見分け方を一か所で定める（principles#color-meaning） | UI-39, UI-48 |
+| CMP-16 | 判定待ちの印 | モデレーションの判定がまだの投稿とコメントの印 | SCR-1, SCR-2, SCR-3 | 判定待ちの示し方をそろえる（principles#recognition） | UI-44 |
+| CMP-17 | 確認ダイアログ | 取り消せない操作の前の確認 | SCR-3 | フォーカスと読み上げの扱いを一か所で定める（principles#keyboard） | UI-45, UI-50 |
 | CMP-14 | コメント | コメント1件と深さの線 | SCR-3 | シグネチャー「色付きの深さの線」と状態を定める（principles#gestalt） | UI-15, UI-17, SCR-3 |
 
 部品ごとの詳細は `docs/D2/components/CMP-N.md` に書く。
@@ -139,6 +143,7 @@
 | UI-30 | 新着コメントへ移動したら、その背景を heat-subtle から duration-glow で一度だけ消していく | 移動先を見失わせない（principles#motion-purpose 注意の誘導） | PSN-1 |
 | UI-31 | 画面の遷移は duration-page とし、投稿の作成は下から出て下に戻る | 前進と空間の関係を示す（principles#motion-duration、principles#motion-purpose） | PSN-1, PSN-2 |
 | UI-32 | 開閉とトーストは duration-base で、出現は ease-out、退出は ease-in にする | principles#motion-duration | PSN-1 |
+| UI-49 | 要約、タイトルの案、AI コメントは、届いたときに動きを付けずに出す | 動きは投票、新着、開閉、遷移に限る（UI-7、principles#motion-purpose） | PSN-1, FR-S-1, FR-A-3 |
 | UI-33 | reduced-motion のときは拡大、移動、遷移を止め、色と不透明度の変化だけを残す | UI-7 を守る（principles#reduced-motion） | PSN-1 |
 
 ## 9. アクセシビリティと予算（design-visual）
@@ -149,6 +154,7 @@
 | UI-35 | フォーカスは primary の2px の枠で示し、すべての部品で消さない | principles#keyboard | PSN-1 |
 | UI-36 | Web フォントは Noto Sans JP の2ウェイトに限り、font-display: swap で本文の表示を待たせない | 書体をそろえつつ「反応が速い」を損なわない | PSN-1 |
 | UI-38 | メタ情報のコミュニティ名のリンクは24×24 CSS px 以上（WCAG 2.2 2.5.8）とし、UI-5 の例外にする | 投稿カードは全体が詳細へのリンクで44px 以上あり、コミュニティへはサイドバーと詳細のヘッダーからも行ける。メタ行を44px にすると一覧の密度が下がる（PSN-1） | PSN-1 |
+| UI-50 | 確認ダイアログは開いている間フォーカスを閉じ込め、Esc で閉じ、閉じたら元のボタンに戻す | principles#keyboard | PSN-2, FR-P-4, FR-K-4 |
 | UI-37 | アイコンだけのボタンには aria-label を付け、投票数は「上向き投票、128」のように読み上げる | 見えない利用者にも数と状態を伝える（principles#recognition） | PSN-1 |
 
 ## 上流への反映

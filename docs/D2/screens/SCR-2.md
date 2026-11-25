@@ -27,7 +27,7 @@
 | SCR-2/header | ヘッダー | P1 | 戻る、コミュニティ名、デスクトップ幅では「投稿」 | CMP-7, CMP-1 | UI-12 | 場所と戻り方を示す（principles#jakob） |
 | SCR-2/about | コミュニティの概要 | P1 | 名前、説明1行、参加者数、「参加」または「参加中」 | CMP-5 | UI-18 | 参加の判断に要る情報だけを先に示す（principles#progressive-disclosure） |
 | SCR-2/sort | 並びの切り替え | P2 | 新着順（既定）、人気順 | CMP-6 | ― | SCR-1 と同じ操作にする（principles#jakob） |
-| SCR-2/feed | 投稿の一覧 | P1 | SCR-1/feed と同じ投稿カード（コミュニティ名は出さない） | CMP-3, CMP-2, CMP-4, CMP-11, CMP-12 | UI-13, UI-14, UI-15, UI-16 | 一覧の読み方を画面間でそろえる（PSN-1） |
+| SCR-2/feed | 投稿の一覧 | P1 | SCR-1/feed と同じ投稿カード（コミュニティ名は出さない） | CMP-3, CMP-2, CMP-4, CMP-11, CMP-12, CMP-16 | UI-13, UI-14, UI-15, UI-16 | 一覧の読み方を画面間でそろえる（PSN-1） |
 | SCR-2/sidebar | サイドバー | P1 | SCR-1/sidebar と同じ（デスクトップ幅のみ） | CMP-9 | UI-11 | 画面をまたいで同じ移動先を示す |
 | SCR-2/tabbar | 下部タブ | P1 | SCR-1/tabbar と同じ（モバイル幅のみ） | CMP-8 | UI-10 | principles#thumb-zone |
 | SCR-2/toast | トースト | P2 | 参加の失敗などの通知 | CMP-10 | UI-18 | principles#feedback |

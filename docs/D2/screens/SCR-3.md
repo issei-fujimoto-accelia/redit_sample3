@@ -24,10 +24,10 @@
 | data-ui | 名前 | 優先度 | 内容 | 部品 | 規則 | 理由 |
 |---|---|---|---|---|---|---|
 | SCR-3/header | ヘッダー | P1 | 戻る、コミュニティ名 | CMP-7 | ― | 場所と戻り方を示す（principles#jakob） |
-| SCR-3/post | 投稿 | P1 | コミュニティ名、作成者、経過時間、タイトル、本文、投票、コメント数、未判定の印、自分の投稿なら「削除」 | CMP-2, CMP-12, CMP-11 | UI-2, UI-3, UI-13, UI-44, UI-45 | 議論の起点を読み込む（PSN-1） |
-| SCR-3/summary | AI の要約 | P1 | 「AI」の文言と印、「AI の要約」、要約の文。届くまで仮表示 | 未決（design-visual） | UI-39, UI-40, UI-41, UI-42 | 長い議論を読む前の手がかり（PSN-1、principles#progressive-disclosure） |
+| SCR-3/post | 投稿 | P1 | コミュニティ名、作成者、経過時間、タイトル、本文、投票、コメント数、未判定の印、自分の投稿なら「削除」 | CMP-2, CMP-12, CMP-11, CMP-16, CMP-1, CMP-17 | UI-2, UI-3, UI-13, UI-44, UI-45 | 議論の起点を読み込む（PSN-1） |
+| SCR-3/summary | AI の要約 | P1 | 「AI」の文言と印、「AI の要約」、要約の文。届くまで仮表示 | CMP-15, CMP-12 | UI-39, UI-40, UI-41, UI-42, UI-49 | 長い議論を読む前の手がかり（PSN-1、principles#progressive-disclosure） |
 | SCR-3/new-jump | 次の新着へ | P1 | 新着コメント数と「次の新着へ」 | CMP-4, CMP-1 | UI-15 | 議論の続きだけを追う（PSN-1） |
-| SCR-3/comments | コメントのツリー | P1 | コメント：作成者、経過時間、本文、投票、「返信」、自分のコメントなら「削除」、新着の印、未判定の印、深さの線。削除済みで返信のあるコメントは本文を伏せる。AI コメントは「AI」の印とモデル名。4段より深い返信は「続きの返信 N件」に畳む | CMP-14, CMP-2, CMP-4, CMP-1, CMP-11, CMP-12 | UI-2, UI-3, UI-4, UI-15, UI-39, UI-44 | 長い議論の関係を追う（PSN-1、principles#gestalt、principles#progressive-disclosure） |
+| SCR-3/comments | コメントのツリー | P1 | コメント：作成者、経過時間、本文、投票、「返信」、自分のコメントなら「削除」、新着の印、未判定の印、深さの線。削除済みで返信のあるコメントは本文を伏せる。AI コメントは「AI」の印とモデル名。4段より深い返信は「続きの返信 N件」に畳む | CMP-14, CMP-2, CMP-4, CMP-15, CMP-16, CMP-1, CMP-17, CMP-11, CMP-12 | UI-2, UI-3, UI-4, UI-15, UI-39, UI-44 | 長い議論の関係を追う（PSN-1、principles#gestalt、principles#progressive-disclosure） |
 | SCR-3/composer | コメント入力 | P1 | 返信先の表示と取り消し、入力欄、文字数（上限2,000字）、「送信」、AI の作成中の表示、拒否の理由。モバイル幅は下部固定、デスクトップ幅は投稿の直下 | CMP-13, CMP-1 | UI-17, UI-19, UI-43, UI-47 | 短いコメントを気軽に送る（PSN-1、principles#thumb-zone） |
 | SCR-3/toast | トースト | P2 | 投票の失敗などの通知 | CMP-10 | UI-18 | principles#feedback |
 

@@ -92,6 +92,21 @@
       "$type": "color",
       "$value": "#2b231f",
       "$description": "トーストの背景"
+    },
+    "ai": {
+      "$type": "color",
+      "$value": "#1c6a80",
+      "$description": "AI の印の文字と記号（UI-48）。本文には使わない",
+      "subtle": {
+        "$type": "color",
+        "$value": "#e2f1f5",
+        "$description": "AI の印の背景"
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "#1d171466",
+      "$description": "ダイアログの後ろを暗くする幕"
     }
   },
   "font": {
@@ -268,6 +283,10 @@
     "toast": {
       "$type": "dimension",
       "$value": "20"
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "30"
     }
   },
   "$contrast": [
@@ -396,6 +415,36 @@
       "bg": "color.surface",
       "min": 3,
       "note": "フォーカスの枠（1.4.11）"
+    },
+    {
+      "fg": "color.ai",
+      "bg": "color.surface",
+      "min": 4.5,
+      "note": "要約の見出しの AI の印"
+    },
+    {
+      "fg": "color.ai",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "note": "コメントの AI の印"
+    },
+    {
+      "fg": "color.ai",
+      "bg": "color.ai.subtle",
+      "min": 4.5,
+      "note": "AI の印の文字"
+    },
+    {
+      "fg": "color.ai",
+      "bg": "color.surface.subtle",
+      "min": 4.5,
+      "note": "まとまりの上の AI の印"
+    },
+    {
+      "fg": "color.on-primary",
+      "bg": "color.danger",
+      "min": 4.5,
+      "note": "削除の確認ボタンの文字"
     }
   ]
 }

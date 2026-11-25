@@ -33,6 +33,7 @@
 | comments | ○ | ― | 文字列 | コメント数 |
 | new-comments | ― | なし | 文字列 | 新着コメント数。0なら渡さない |
 | unread | ― | なし | 真偽 | 未読 |
+| moderation-pending | ― | なし | 真偽 | 判定待ち。meta に CMP-16 を出す |
 
 ## 状態と変種
 
@@ -41,6 +42,7 @@
 | 状態 | read | bg-surface-raised、border-line-soft。タイトルは text-ink | 既読 |
 | 状態 | unread | meta の先頭に CMP-4、タイトルは bold | unread |
 | 状態 | new-comments | actions に CMP-4（コメント）と「新着コメント N件」 | new-comments |
+| 状態 | moderation-pending | meta の末尾に CMP-16 | moderation-pending |
 | 状態 | hover | border-line | ポインターを重ねる |
 | 状態 | pressed | bg-surface-subtle | 押している間 |
 | 状態 | focus | タイトルのリンクに outline（primary、2px） | キーボードでフォーカス |

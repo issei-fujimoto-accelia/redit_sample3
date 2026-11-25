@@ -25,7 +25,7 @@
 | SCR-4/header | ヘッダー | P1 | 「閉じる」、見出し、「投稿する」 | CMP-7, CMP-1 | UI-20 | 閉じても失わないので確認を出さない（principles#error-prevention） |
 | SCR-4/community | コミュニティの選択 | P1 | すべてのコミュニティから選ぶ。参加中を先頭に、続きは下へ読み込む（FR-P-2） | CMP-13 | ― | 選択式で入力の誤りを防ぐ（principles#error-prevention） |
 | SCR-4/title | タイトル | P1 | 入力欄、文字数（上限300字） | CMP-13 | ― | 話題を一目で伝える要素（PSN-2） |
-| SCR-4/title-suggest | タイトルの提案 | P2 | 「AI で提案」、案（「AI」の文言と印）。案を押すとタイトルに入る | 未決（design-visual） | UI-39, UI-42 | 入力を妨げない補助にする（PSN-2、principles#hick） |
+| SCR-4/title-suggest | タイトルの提案 | P2 | 「AI で提案」、案（「AI」の文言と印）。案を押すとタイトルに入る | CMP-1, CMP-15 | UI-39, UI-42, UI-49 | 入力を妨げない補助にする（PSN-2、principles#hick） |
 | SCR-4/body | 本文 | P2 | 入力欄（任意）、文字数（上限5,000字） | CMP-13 | UI-2, UI-47 | 本文は任意なので強さを下げる（principles#hierarchy） |
 | SCR-4/draft | 下書きの表示 | P2 | 「下書きを復元しました」と「破棄」 | CMP-1 | UI-20 | 復元を知らせ、不要なら取り消せる（principles#feedback） |
 

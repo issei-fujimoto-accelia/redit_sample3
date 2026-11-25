@@ -4,7 +4,8 @@ status: created
 type: change
 plan: []
 requirements: [FR-M-5, FR-M-8, FR-T-1, FR-S-1, FR-A-6, FR-C-1, FR-C-5, FR-P-4, FR-K-4]
-refs: [SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6, CMP-3, CMP-5, CMP-14]
+ui: [UI-39, UI-41, UI-44, UI-45, UI-46, UI-47, UI-48, UI-49, UI-50]
+refs: [SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6, CMP-1, CMP-3, CMP-5, CMP-14, CMP-15, CMP-16, CMP-17]
 fix_with: design-revise
 requires: human
 ---

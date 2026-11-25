@@ -14,9 +14,9 @@
 | 部位 | data-ui | 内容 | 必須 |
 |---|---|---|---|
 | rail | CMP-14/rail | 深さの線 | ○ |
-| meta | CMP-14/meta | 新着の印、投稿者、経過時間 | ○ |
+| meta | CMP-14/meta | 新着の印、作成者か AI の印（CMP-15）、経過時間、判定待ちの印（CMP-16） | ○ |
 | body | CMP-14/body | 本文 | ○ |
-| actions | CMP-14/actions | 投票（CMP-2 の sm）、「返信」 | ○ |
+| actions | CMP-14/actions | 投票（CMP-2 の sm）、「返信」、自分のコメントなら「削除」 | ○ |
 | children | ― | 返信（入れ子の ui-comment） | ― |
 
 ## 受け取る値
@@ -24,14 +24,19 @@
 | 名前 | 必須 | 既定値 | 選べる値 | 内容 |
 |---|---|---|---|---|
 | depth | ― | 1 | 1, 2, 3, 4, 5 | 深さ。5は5以降をまとめる |
-| author | ○ | ― | 文字列 | 投稿者 |
+| author | ― | なし | 文字列 | 作成者。AI コメントと削除済みでは渡さない |
+| ai | ― | なし | 真偽 | AI コメント。meta に CMP-15 を出す |
+| model | ― | なし | 文字列 | AI コメントを生成したモデル名（CMP-15 の model） |
+| own | ― | なし | 真偽 | 自分のコメント。actions に「削除」を出す |
+| moderation-pending | ― | なし | 真偽 | 判定待ち。meta に CMP-16 を出す |
+| deleted | ― | なし | 真偽 | 削除済み。本文を伏せる |
 | time | ○ | ― | 文字列 | 経過時間 |
 | votes | ○ | ― | 文字列 | 投票の合計 |
 | vote | ― | none | none, up, down | 自分の投票 |
 | new | ― | なし | 真偽 | 新着 |
 | glow | ― | なし | 真偽 | 新着へ移動した直後の光 |
 | replying | ― | なし | 真偽 | 返信先になっている |
-| pending | ― | なし | 真偽 | 送信中（自分の追加したコメント） |
+| sending | ― | なし | 真偽 | 送信中（自分の追加したコメント）。旧名 pending は GLOSSARY の「未判定」と重なるため改めた |
 | more | ― | なし | 文字列 | 畳んだ返信の件数。渡すと「続きの返信 N件」 |
 
 ## 状態と変種
@@ -47,7 +52,11 @@
 | 状態 | new | meta の先頭に CMP-4 | new |
 | 状態 | glow | 背景 bg-heat-subtle から消えていく | glow |
 | 状態 | replying | 背景 bg-surface-subtle、「返信」が text-primary bold | replying |
-| 状態 | pending | 不透明度を下げ、経過時間の代わりに「送信中」 | pending |
+| 状態 | sending | 不透明度を下げ、経過時間の代わりに「送信中」 | sending |
+| 変種 | ai | meta に CMP-15（model があれば with-model）。作成者の名前は出さない。本文は人と同じ文字組み（UI-40） | ai |
+| 状態 | own | actions に「削除」（CMP-1 の text） | own |
+| 状態 | moderation-pending | meta の末尾に CMP-16 | moderation-pending |
+| 状態 | deleted | 本文の代わりに「このコメントは削除されました」を text-ink-muted で示す。投票と「返信」は出さない | deleted |
 | 状態 | collapsed | 子の代わりに「続きの返信 N件」（CMP-1 の text） | more |
 
 ## 大きさと伸び縮み
@@ -70,7 +79,7 @@
 | 項目 | 内容 |
 |---|---|
 | role | article。ツリーは入れ子の list で深さを伝える |
-| 名前 | 「{投稿者}のコメント」 |
+| 名前 | 「{作成者}のコメント」。AI コメントは「AI のコメント」 |
 | キー操作 | Tab で投票、返信の順に移る |
 | 読み上げ | 新着は「新着」、深さは list の入れ子で伝える。線は aria-hidden |
 
@@ -82,3 +91,7 @@
 | UI-3 | 1行は40字以内 |
 | UI-15 | 新着コメントに印 |
 | UI-30 | 新着へ移動したら一度だけ光る |
+| UI-39 | AI コメントに「AI」の印を付ける |
+| UI-40 | AI コメントは人と同じ文字組み |
+| UI-44 | 判定待ちは内容を疑わない言い方で示す |
+| UI-45 | 削除は確認を1回出す（CMP-17） |

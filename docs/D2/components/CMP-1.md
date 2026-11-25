@@ -6,7 +6,7 @@
 |---|---|
 | 用途 | 画面の操作を示す。主要（投稿する、送信）、副次（再読み込み）、文字だけ（返信、破棄） |
 | 使わない場面 | 投票（CMP-2）、参加（CMP-5）、並びの切り替え（CMP-6） |
-| 使う画面 | SCR-1, SCR-2, SCR-3, SCR-4 |
+| 使う画面 | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6 |
 | カスタム要素名（モック） | ui-button |
 
 ## 構成
@@ -20,7 +20,7 @@
 
 | 名前 | 必須 | 既定値 | 選べる値 | 内容 |
 |---|---|---|---|---|
-| variant | ― | primary | primary, secondary, text | 見た目の強さ |
+| variant | ― | primary | primary, secondary, text, danger | 見た目の強さ。danger は取り消せない操作だけ |
 | size | ― | md | md, sm | md はタップ領域 min-h-11、sm はヘッダー内の min-h-9（周囲の余白で44×44を確保） |
 | href | ― | なし | 文字列 | 指定するとリンクとして描く |
 | disabled | ― | なし | 真偽 | 押せない |
@@ -33,6 +33,7 @@
 | 変種 | primary | bg-primary、text-on-primary、rounded-full | 既定 |
 | 変種 | secondary | bg-surface-raised、text-ink、border-line、rounded-full | variant="secondary" |
 | 変種 | text | 背景なし、text-primary | variant="text" |
+| 変種 | danger | bg-danger、text-on-primary、rounded-full | variant="danger" |
 | 変種 | small | min-h-9、px-4、text-sm | size="sm" |
 | 状態 | hover | primary は不透明度を下げる、secondary と text は bg-surface-subtle | ポインターを重ねる |
 | 状態 | pressed | scale-95、duration-fast | 押している間 |

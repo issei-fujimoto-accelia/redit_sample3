@@ -1,11 +1,11 @@
 ---
 created_at: 2026-11-19
-status: created
+status: doing
 type: change
 plan: []
 requirements: [FR-A-6, FR-M-8, FR-C-5, FR-K-5]
-ui: [UI-39, UI-40, UI-43, UI-44, UI-45, UI-46, UI-47]
-refs: [CMP-3, CMP-5, CMP-13, CMP-14, SCR-6]
+ui: [UI-39, UI-40, UI-43, UI-44, UI-45, UI-46, UI-47, UI-48, UI-49, UI-50]
+refs: [CMP-1, CMP-3, CMP-5, CMP-7, CMP-13, CMP-14, CMP-15, CMP-16, CMP-17, SCR-6]
 fix_with: design-visual
 requires: agent
 ---
