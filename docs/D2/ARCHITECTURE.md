@@ -155,8 +155,10 @@ sequenceDiagram
 | ノード | 設定 |
 |---|---|
 | Rate Limit | 件数で数える。キーなし（全員で共有）。60秒に5件まで |
-| Model（上限の内側、success） | `@cf/meta/llama-3.3-70b-instruct-fp8-fast`。失敗したら下の 8B へ |
-| Model（上限の外側、fallback） | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` |
+| Model（上限の内側、success） | `@cf/qwen/qwen3.8-27b`。失敗したら下のモデルへ |
+| Model（上限の外側、fallback） | `@cf/openai/gpt-oss-20b` |
+
+- モデルはルートの Model ノードで選べるものから選んだ（2026-11-25、無料プラン）。`@cf/meta/llama-3.2-3b-instruct` は Model ノードで ID の誤りと表示され、`@cf/deepseek-ai/deepseek-v4.1-flash-1017` は無料プランで使えなかった。
 
 - ルートで Workers AI のモデルを使えないときは ADR-7 の代わりの方法をとる。
 
