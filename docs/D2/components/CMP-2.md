@@ -36,7 +36,7 @@
 | 状態 | bouncing | 押した矢印を scale-125 から戻す | 押した直後（bounce） |
 | 状態 | hover | 矢印の背景を bg-surface-subtle、rounded-full | ポインターを重ねる |
 | 状態 | focus | outline（primary、2px） | キーボードでフォーカス |
-| 変種 | small | 矢印を小さくし、数を text-sm にする。タップ領域は min-h-11 を保つ | size="sm" |
+| 変種 | small | 数を text-sm にする。矢印の大きさとタップ領域（min-h-11）は変えない | size="sm" |
 | 変種 | long-count | 数は「1.2万」のように4文字以内で示し、幅を固定する | count が5桁以上 |
 
 ## 大きさと伸び縮み
