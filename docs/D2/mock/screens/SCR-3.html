@@ -12,16 +12,17 @@
   <script src="../assets/components.js" defer></script>
   <title>SCR-3 投稿詳細</title>
 </head>
-<body data-ui="SCR-3" data-states="default loading no-comments no-new replying sending send-failed error long vote-failed" class="min-h-dvh bg-surface font-sans text-ink">
+<body data-ui="SCR-3" data-states="default loading no-comments no-new replying sending send-failed error long vote-failed summary-loading no-summary summary-failed ai-requested moderation-pending moderation-rejected comment-too-long delete-confirm deleted-comment delete-failed own" class="min-h-dvh bg-surface font-sans text-ink">
   <div data-ui="SCR-3/header" class="sticky top-0 z-(--z-sticky)">
     <ui-app-header heading="c/自炊のコツ" back="SCR-1.html"></ui-app-header>
   </div>
 
   <main class="mx-auto w-full max-w-feed px-4 pt-4 pb-44 lg:pb-12">
-    <section data-ui="SCR-3/post" data-rules="UI-2 UI-3 UI-13">
-      <article data-state="default no-comments no-new replying sending send-failed vote-failed">
+    <section data-ui="SCR-3/post" data-rules="UI-2 UI-3 UI-13 UI-44 UI-45">
+      <article data-state="default no-comments no-new replying sending send-failed vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed deleted-comment moderation-pending own delete-confirm">
         <p class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
           <a href="SCR-2.html" class="inline-flex min-h-6 items-center font-bold text-ink hover:underline" data-rules="UI-38">c/自炊のコツ</a><span aria-hidden="true">・</span><span>yuki</span><span aria-hidden="true">・</span><span>3時間前</span>
+          <ui-pending-badge data-state="moderation-pending"></ui-pending-badge>
         </p>
         <h2 class="mt-2 text-xl font-bold">作り置きは何日まで大丈夫？</h2>
         <div class="mt-3 max-w-measure space-y-3 text-base">
@@ -31,6 +32,7 @@
         <div class="mt-2 -ml-3 flex items-center gap-3">
           <ui-vote count="128" value="up"></ui-vote>
           <span class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 42件</span>
+          <ui-button data-state="own delete-confirm" variant="text" size="sm" href="SCR-3.html?state=delete-confirm">削除</ui-button>
         </div>
       </article>
       <article data-state="long">
@@ -50,21 +52,33 @@
       </div>
     </section>
 
-    <section data-ui="SCR-3/composer" data-rules="UI-17 UI-19" data-state="default no-comments no-new replying sending send-failed long vote-failed"
+    <section data-ui="SCR-3/summary" data-rules="UI-39 UI-40 UI-41 UI-42 UI-49" aria-label="AI の要約"
+      data-state="default no-new replying sending send-failed long vote-failed summary-loading ai-requested moderation-pending moderation-rejected comment-too-long delete-confirm deleted-comment delete-failed own"
+      class="mt-6 border-y border-line-soft py-4">
+      <h3 class="flex items-center gap-2 text-sm font-bold text-ink"><ui-ai-badge></ui-ai-badge>AI の要約</h3>
+      <p data-state="default no-new replying sending send-failed long vote-failed ai-requested moderation-pending moderation-rejected comment-too-long delete-confirm deleted-comment delete-failed own" class="mt-2 max-w-measure text-base text-ink">冷蔵の作り置きは3日までとする人が多く、残ったものは火を通して冷凍に回すという意見がまとまっています。保存容器の消毒や、冷凍時に日付を書く工夫も挙がっています。</p>
+      <div data-state="summary-loading" class="mt-2" aria-busy="true"><ui-skeleton shape="comment" count="1"></ui-skeleton></div>
+    </section>
+
+    <section data-ui="SCR-3/composer" data-rules="UI-17 UI-19 UI-43 UI-47" data-state="default no-comments no-new replying sending send-failed long vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed moderation-pending deleted-comment own delete-confirm"
       class="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t border-line-soft bg-surface-raised px-4 pt-2 pb-4 shadow-raised lg:static lg:mt-6 lg:rounded-md lg:border lg:shadow-none">
       <div class="mx-auto flex max-w-feed flex-col gap-2">
         <p data-state="send-failed" role="alert" class="flex items-center gap-2 text-sm text-danger">送信できませんでした。書いた内容は残っています。</p>
+        <p data-state="ai-requested" role="status" class="flex items-center gap-2 text-sm text-ink-muted"><ui-ai-badge></ui-ai-badge>AI が返信を作成中です。少し後に開き直すと表示されます。</p>
+        <div data-state="moderation-rejected"><ui-state-message tone="error">この内容は送信できませんでした（攻撃的な表現）。書き直してもう一度送信できます。</ui-state-message></div>
         <div data-state="replying sending send-failed" class="flex items-center justify-between gap-2 text-sm text-ink-muted">
           <span><span class="font-bold text-ink">taro</span> さんに返信</span>
           <a href="SCR-3.html" aria-label="返信をやめる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">✕</a>
         </div>
         <div class="flex items-end gap-2">
           <div class="min-w-0 flex-1">
-            <ui-text-field data-state="default no-comments no-new long vote-failed replying" label="コメント" hide-label placeholder="コメントを書く"></ui-text-field>
-            <ui-text-field data-state="sending send-failed" label="コメント" hide-label value="冷凍の日付はマスキングテープに書いています"></ui-text-field>
+            <ui-text-field data-state="default no-comments no-new long vote-failed replying summary-loading no-summary summary-failed ai-requested moderation-pending deleted-comment delete-failed own delete-confirm" label="コメント" hide-label placeholder="コメントを書く（@ai で AI に聞けます）" max="2,000"></ui-text-field>
+            <ui-text-field data-state="sending send-failed moderation-rejected" label="コメント" hide-label value="冷凍の日付はマスキングテープに書いています" max="2,000" count="21"></ui-text-field>
+            <ui-text-field data-state="comment-too-long" label="コメント" hide-label value="（とても長いコメント）" max="2,000" count="2,013" error="コメントは2,000字以内にしてください（あと13字減らす）"></ui-text-field>
           </div>
           <div class="shrink-0">
-            <ui-button data-state="default no-comments no-new long vote-failed replying" disabled>送信</ui-button>
+            <ui-button data-state="default no-comments no-new long vote-failed replying summary-loading no-summary summary-failed ai-requested moderation-pending deleted-comment delete-failed own delete-confirm comment-too-long" disabled>送信</ui-button>
+            <ui-button data-state="moderation-rejected">送信</ui-button>
             <ui-button data-state="sending" busy disabled>送信</ui-button>
             <ui-button data-state="send-failed">再試行</ui-button>
           </div>
@@ -72,14 +86,14 @@
       </div>
     </section>
 
-    <div data-ui="SCR-3/new-jump" data-rules="UI-15" data-state="default replying sending send-failed long vote-failed"
+    <div data-ui="SCR-3/new-jump" data-rules="UI-15" data-state="default replying sending send-failed long vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed"
       class="mt-6 flex items-center justify-between gap-3 rounded-md bg-heat-subtle px-4 py-2">
       <ui-new-badge count="5"></ui-new-badge>
       <ui-button href="#new-1" variant="text" size="sm">次の新着へ ↓</ui-button>
     </div>
 
-    <section data-ui="SCR-3/comments" data-rules="UI-2 UI-3 UI-4 UI-15" aria-label="コメント" class="mt-4">
-      <ol data-state="default replying sending send-failed vote-failed" class="flex flex-col gap-3">
+    <section data-ui="SCR-3/comments" data-rules="UI-2 UI-3 UI-4 UI-15 UI-39 UI-44" aria-label="コメント" class="mt-4">
+      <ol data-state="default replying sending send-failed vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed" class="flex flex-col gap-3">
         <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
           <!--children-->
           <ui-comment data-state="default vote-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。
@@ -89,7 +103,7 @@
           <ui-comment data-state="replying sending send-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up" replying>同じく3日派です。汁気の多いものは最初から冷凍しています。
             <!--children-->
             <ui-comment depth="3" author="hana" time="20分前" votes="5" new>汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
-            <ui-comment data-state="sending" depth="3" author="あなた" time="今" votes="1" pending>冷凍の日付はマスキングテープに書いています</ui-comment>
+            <ui-comment data-state="sending" depth="3" author="あなた" time="今" votes="1" sending>冷凍の日付はマスキングテープに書いています</ui-comment>
           </ui-comment>
         </ui-comment>
         <ui-comment depth="1" author="ken" time="1時間前" votes="21">保存容器を煮沸してから使うだけで、だいぶ持ちが変わりました。
@@ -103,6 +117,21 @@
                 <ui-comment depth="5" author="yuki" time="5分前" votes="1" new more="2">参考になります！</ui-comment>
               </ui-comment>
             </ui-comment>
+          </ui-comment>
+        </ui-comment>
+        <ui-comment depth="1" author="mio" time="3時間前" votes="8">和え物は当日と翌日だけにしています。@ai 和え物は何日もちますか？
+          <!--children-->
+          <ui-comment depth="2" ai model="llama-3.1-8b-instruct-fp8-fast" time="1分前" votes="2">一般的には冷蔵で1〜2日が目安とされています。水分が出やすいので、食べる直前に和えると風味も保てます。</ui-comment>
+        </ui-comment>
+      </ol>
+
+      <ol data-state="moderation-pending own delete-confirm deleted-comment" class="flex flex-col gap-3">
+        <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
+          <!--children-->
+          <ui-comment data-state="moderation-pending own delete-confirm" depth="2" author="あなた" time="1分前" votes="1" own moderation-pending>ラベルに日付を書いて、古いものから使っています。</ui-comment>
+          <ui-comment data-state="deleted-comment" depth="2" deleted>
+            <!--children-->
+            <ui-comment depth="3" author="hana" time="20分前" votes="5">汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
           </ui-comment>
         </ui-comment>
         <ui-comment depth="1" author="mio" time="3時間前" votes="8">和え物は当日と翌日だけにしています。</ui-comment>
@@ -139,8 +168,11 @@
     </section>
   </main>
 
-  <div data-ui="SCR-3/toast" data-rules="UI-18" data-state="vote-failed">
-    <ui-toast class="bottom-36 lg:bottom-6">投票できませんでした。もう一度お試しください。</ui-toast>
+  <div data-ui="SCR-3/toast" data-rules="UI-18" data-state="vote-failed delete-failed">
+    <ui-toast data-state="vote-failed" class="bottom-36 lg:bottom-6">投票できませんでした。もう一度お試しください。</ui-toast>
+    <ui-toast data-state="delete-failed" class="bottom-36 lg:bottom-6">削除できませんでした。もう一度お試しください。</ui-toast>
   </div>
+
+  <ui-confirm data-state="delete-confirm" open message="削除すると元に戻せません。削除しますか？" confirm-label="削除する"></ui-confirm>
 </body>
 </html>

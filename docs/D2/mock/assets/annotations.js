@@ -18,7 +18,7 @@ window.MOCK_ANNOTATIONS = {
    "ID": "UI-1",
    "規則": "WCAG 2.2 AA に適合する",
    "理由": "誰が読んでも議論を追える状態を最低線にする（principles#contrast、principles#keyboard）",
-   "由来": "外部:docs/work/design/planning/design-foundation-state.md#Decisions"
+   "由来": "PSN-1, PSN-2, OV-04"
   }
  },
  "UI-2": {
@@ -81,7 +81,7 @@ window.MOCK_ANNOTATIONS = {
    "ID": "UI-8",
    "規則": "表示言語は日本語だけにする",
    "理由": "対象が日本語の利用者だけであるため",
-   "由来": "外部:docs/work/design/planning/design-foundation-state.md#Decisions"
+   "由来": "OV-57"
   }
  },
  "UI-9": {
@@ -90,7 +90,61 @@ window.MOCK_ANNOTATIONS = {
    "ID": "UI-9",
    "規則": "カラーモードはライトだけにする",
    "理由": "ダークモードは今回の範囲外と決めたため",
-   "由来": "外部:docs/work/design/planning/design-foundation-state.md#Decisions"
+   "由来": "OV-58"
+  }
+ },
+ "UI-39": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-39",
+   "規則": "AI の出力（要約、タイトルの案、AI コメント）には「AI」の文言と専用の印を付ける",
+   "理由": "人の意見と AI の出力を取り違えないようにする（principles#color-meaning）。2026-11-24 決定",
+   "由来": "FR-A-6, FR-S-1, FR-T-1"
+  }
+ },
+ "UI-40": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-40",
+   "規則": "要約と AI コメントの文字組みは、人の書いた本文とコメントと同じにする",
+   "理由": "読む流れを乱さない（PSN-1、UI-2、UI-3）",
+   "由来": "PSN-1, FR-S-1, FR-A-6"
+  }
+ },
+ "UI-41": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-41",
+   "規則": "後から届く AI の出力は、読んでいる本文やコメントの位置をずらさない場所に出す",
+   "理由": "読み込み中に読んでいる位置を失わせない（principles#feedback、PSN-1）",
+   "由来": "PSN-1, FR-S-1, FR-A-3"
+  }
+ },
+ "UI-42": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-42",
+   "規則": "要約、タイトルの案、AI コメントが失敗したときは、その欄を出さず、操作を止めない",
+   "理由": "AI 以外の機能を使い続けられるようにする（principles#error-prevention）",
+   "由来": "NFR-12, FR-S-2, FR-A-7"
+  }
+ },
+ "UI-43": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-43",
+   "規則": "モデレーションの拒否の理由は、責めない文言にし、直して出し直せることを示す",
+   "理由": "拒否された人が直して出し直せるようにする（principles#error-prevention、PSN-2）",
+   "由来": "PSN-2, FR-M-5"
+  }
+ },
+ "UI-44": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-44",
+   "規則": "未判定の印は、内容を疑う言い方をせず、判定がまだであることだけを示す",
+   "理由": "未判定は公開済みで、利用者にとれる操作がない（principles#color-meaning）",
+   "由来": "PSN-1, FR-M-6, FR-M-8"
   }
  },
  "UI-22": {
@@ -147,11 +201,20 @@ window.MOCK_ANNOTATIONS = {
    "由来": "PSN-1"
   }
  },
+ "UI-48": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-48",
+   "規則": "ai と ai-subtle は AI の印（CMP-15）にだけ使い、本文と見出しには使わない",
+   "理由": "AI の出力を見分ける手がかりを印に絞る（principles#color-meaning）。2026-11-25 決定",
+   "由来": "PSN-1, FR-A-6"
+  }
+ },
  "UI-28": {
   "source": "UI_GUIDELINES.md",
   "cells": {
    "ID": "UI-28",
-   "規則": "文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm と text-ink-muted の4段に限る",
+   "規則": "文字の強さは text-xl bold、text-lg bold、text-base normal、text-sm（text-ink-muted）の4段にする",
    "理由": "強さの段階を4段に抑える（principles#hierarchy）",
    "由来": "PSN-1"
   }
@@ -161,8 +224,8 @@ window.MOCK_ANNOTATIONS = {
   "cells": {
    "ID": "CMP-1",
    "名前": "ボタン",
-   "用途": "画面の操作（主要、副次、文字だけ）",
-   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4",
+   "用途": "画面の操作（主要、副次、文字だけ、取り消せない操作）",
+   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6",
    "理由": "押下と処理中の見た目をそろえる（principles#feedback）",
    "由来": "UI-5, UI-6"
   }
@@ -205,10 +268,10 @@ window.MOCK_ANNOTATIONS = {
   "cells": {
    "ID": "CMP-5",
    "名前": "参加の切り替え",
-   "用途": "コミュニティへの参加と参加中の表示",
+   "用途": "コミュニティへの参加、参加中の表示、退会",
    "使う画面": "SCR-2, SCR-5",
    "理由": "結果を待たずに切り替える振る舞いをそろえる（principles#feedback）",
-   "由来": "UI-18"
+   "由来": "UI-18, UI-46"
   }
  },
  "CMP-6": {
@@ -228,7 +291,7 @@ window.MOCK_ANNOTATIONS = {
    "ID": "CMP-7",
    "名前": "アプリヘッダー",
    "用途": "見出し、戻る、投稿",
-   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4, SCR-5",
+   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-6",
    "理由": "場所と戻り方を全画面で同じ位置に示す（principles#jakob）",
    "由来": "UI-12"
   }
@@ -272,7 +335,7 @@ window.MOCK_ANNOTATIONS = {
    "ID": "CMP-11",
    "名前": "状態の案内",
    "用途": "空とエラーの説明と次の操作",
-   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-5",
+   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4, SCR-5",
    "理由": "行き止まりを作らず次の操作を示す（principles#error-prevention）",
    "由来": "SCR-1, SCR-2, SCR-3, SCR-5"
   }
@@ -283,7 +346,7 @@ window.MOCK_ANNOTATIONS = {
    "ID": "CMP-12",
    "名前": "仮表示",
    "用途": "読み込み中の形だけの表示",
-   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-5",
+   "使う画面": "SCR-1, SCR-2, SCR-3, SCR-4, SCR-5",
    "理由": "読み込み中にレイアウトを動かさない（principles#feedback）",
    "由来": "SCR-1, SCR-2, SCR-3, SCR-5"
   }
@@ -294,9 +357,42 @@ window.MOCK_ANNOTATIONS = {
    "ID": "CMP-13",
    "名前": "入力欄",
    "用途": "1行と複数行の文字入力、選択",
-   "使う画面": "SCR-3, SCR-4",
+   "使う画面": "SCR-3, SCR-4, SCR-6",
    "理由": "ラベル、文字数、エラーの扱いをそろえる（principles#error-prevention）",
    "由来": "UI-19, UI-20"
+  }
+ },
+ "CMP-15": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "CMP-15",
+   "名前": "AI の印",
+   "用途": "AI の出力に付ける「AI」の文言と記号、モデル名",
+   "使う画面": "SCR-3, SCR-4",
+   "理由": "AI の出力の見分け方を一か所で定める（principles#color-meaning）",
+   "由来": "UI-39, UI-48"
+  }
+ },
+ "CMP-16": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "CMP-16",
+   "名前": "判定待ちの印",
+   "用途": "モデレーションの判定がまだの投稿とコメントの印",
+   "使う画面": "SCR-1, SCR-2, SCR-3",
+   "理由": "判定待ちの示し方をそろえる（principles#recognition）",
+   "由来": "UI-44"
+  }
+ },
+ "CMP-17": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "CMP-17",
+   "名前": "確認ダイアログ",
+   "用途": "取り消せない操作の前の確認",
+   "使う画面": "SCR-3",
+   "理由": "フォーカスと読み上げの扱いを一か所で定める（principles#keyboard）",
+   "由来": "UI-45, UI-50"
   }
  },
  "CMP-14": {
@@ -346,6 +442,15 @@ window.MOCK_ANNOTATIONS = {
    "由来": "PSN-1"
   }
  },
+ "UI-49": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-49",
+   "規則": "要約、タイトルの案、AI コメントは、届いたときに動きを付けずに出す",
+   "理由": "動きは投票、新着、開閉、遷移に限る（UI-7、principles#motion-purpose）",
+   "由来": "PSN-1, FR-S-1, FR-T-1, FR-A-3"
+  }
+ },
  "UI-33": {
   "source": "UI_GUIDELINES.md",
   "cells": {
@@ -391,6 +496,15 @@ window.MOCK_ANNOTATIONS = {
    "由来": "PSN-1"
   }
  },
+ "UI-50": {
+  "source": "UI_GUIDELINES.md",
+  "cells": {
+   "ID": "UI-50",
+   "規則": "確認ダイアログは開いている間フォーカスを閉じ込め、Esc で閉じ、閉じたら元のボタンに戻す",
+   "理由": "principles#keyboard",
+   "由来": "PSN-2, FR-P-4, FR-K-4"
+  }
+ },
  "UI-37": {
   "source": "UI_GUIDELINES.md",
   "cells": {
@@ -410,7 +524,7 @@ window.MOCK_ANNOTATIONS = {
    "経由する画面": "SCR-1, SCR-3",
    "手数": "2",
    "目標の手数": "2以内",
-   "由来": "PSN-1"
+   "由来": "PSN-1, FR-R-1, FR-R-2, FR-R-6"
   }
  },
  "FLW-2": {
@@ -423,7 +537,7 @@ window.MOCK_ANNOTATIONS = {
    "経由する画面": "SCR-1",
    "手数": "1",
    "目標の手数": "1",
-   "由来": "PSN-1"
+   "由来": "PSN-1, FR-V-1"
   }
  },
  "FLW-3": {
@@ -436,7 +550,7 @@ window.MOCK_ANNOTATIONS = {
    "経由する画面": "SCR-3",
    "手数": "3",
    "目標の手数": "3以内",
-   "由来": "PSN-1"
+   "由来": "PSN-1, FR-K-2, FR-K-6"
   }
  },
  "FLW-4": {
@@ -449,7 +563,7 @@ window.MOCK_ANNOTATIONS = {
    "経由する画面": "SCR-1, SCR-4, SCR-3",
    "手数": "5",
    "目標の手数": "5以内",
-   "由来": "PSN-2"
+   "由来": "PSN-2, FR-P-1, FR-T-1"
   }
  },
  "FLW-5": {
@@ -462,7 +576,46 @@ window.MOCK_ANNOTATIONS = {
    "経由する画面": "SCR-1, SCR-5",
    "手数": "2",
    "目標の手数": "2以内",
-   "由来": "PSN-1"
+   "由来": "PSN-1, FR-C-3, FR-C-4"
+  }
+ },
+ "FLW-6": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "FLW-6",
+   "シナリオ": "コメントで AI に聞く",
+   "ペルソナ": "PSN-1",
+   "開始": "SCR-3",
+   "経由する画面": "SCR-3",
+   "手数": "2",
+   "目標の手数": "2以内",
+   "由来": "FR-A-1, FR-A-3, FR-A-9"
+  }
+ },
+ "FLW-7": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "FLW-7",
+   "シナリオ": "コミュニティを作る",
+   "ペルソナ": "PSN-2",
+   "開始": "SCR-5",
+   "経由する画面": "SCR-5, SCR-6, SCR-2",
+   "手数": "4",
+   "目標の手数": "4以内",
+   "由来": "PSN-2, FR-C-1, FR-C-2"
+  }
+ },
+ "FLW-8": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "FLW-8",
+   "シナリオ": "自分の投稿かコメントを削除する",
+   "ペルソナ": "PSN-2",
+   "開始": "SCR-3",
+   "経由する画面": "SCR-3",
+   "手数": "2",
+   "目標の手数": "2以内",
+   "由来": "PSN-2, FR-P-4, FR-K-4"
   }
  },
  "SCR-1": {
@@ -517,7 +670,18 @@ window.MOCK_ANNOTATIONS = {
    "主タスク（1つ）": "参加するコミュニティを選ぶ",
    "主なペルソナ": "PSN-1",
    "理由": "「参加中」の新着を追う前提を作る（PSN-1）",
-   "由来": "FLW-5"
+   "由来": "FLW-5, FLW-7"
+  }
+ },
+ "SCR-6": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "SCR-6",
+   "名前": "コミュニティの作成",
+   "主タスク（1つ）": "コミュニティを作って送る",
+   "主なペルソナ": "PSN-2",
+   "理由": "話題の場を自分で用意できる（PSN-2）",
+   "由来": "FLW-7, FR-C-1"
   }
  },
  "UI-10": {
@@ -624,8 +788,35 @@ window.MOCK_ANNOTATIONS = {
   "cells": {
    "ID": "UI-21",
    "規則": "ログインは範囲外とし、すべての画面はログイン済みとして設計する",
-   "理由": "基本セットの範囲（追加：要件文書がないための範囲の決定）",
-   "由来": "追加：要件文書がないため範囲を限定"
+   "理由": "認証は Cloudflare Access が画面の前で行う（NFR-3）",
+   "由来": "NFR-3"
+  }
+ },
+ "UI-45": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "UI-45",
+   "規則": "自分の投稿とコメントの削除だけは、取り消せないため確認を1回出す",
+   "理由": "UI-20 の例外。取り消しのない操作だけ確認する（principles#error-prevention）",
+   "由来": "PSN-2, FR-P-4, FR-K-4"
+  }
+ },
+ "UI-46": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "UI-46",
+   "規則": "参加中を押すと退会し、確認は出さない。失敗したら戻してトーストで知らせる",
+   "理由": "参加し直せば戻せるため確認を出さない（principles#error-prevention、UI-18）",
+   "由来": "PSN-1, FR-C-5"
+  }
+ },
+ "UI-47": {
+  "source": "UX_STRUCTURE.md",
+  "cells": {
+   "ID": "UI-47",
+   "規則": "文字数の上限がある入力欄は、入力中に字数と上限を示し、超えたら送信できなくする",
+   "理由": "送った後に拒否されないようにする（principles#error-prevention）",
+   "由来": "NFR-14"
   }
  },
  "SCR-1/header": {
@@ -670,8 +861,8 @@ window.MOCK_ANNOTATIONS = {
    "data-ui": "SCR-1/feed",
    "名前": "投稿の一覧",
    "優先度": "P1",
-   "内容": "投稿カード：投票、コミュニティ名、経過時間、タイトル、本文の冒頭2行、コメント数、新着コメント数、未読の印",
-   "部品": "CMP-3, CMP-2, CMP-4, CMP-11, CMP-12",
+   "内容": "投稿カード：投票、コミュニティ名、経過時間、タイトル、本文の冒頭2行、コメント数、新着コメント数、未読の印、未判定の印",
+   "部品": "CMP-3, CMP-2, CMP-4, CMP-11, CMP-12, CMP-16",
    "規則": "UI-4, UI-13, UI-14, UI-15, UI-16",
    "理由": "読む投稿を選ぶ主タスクの中心（PSN-1、principles#scan-pattern）"
   }
@@ -743,7 +934,7 @@ window.MOCK_ANNOTATIONS = {
    "名前": "投稿の一覧",
    "優先度": "P1",
    "内容": "SCR-1/feed と同じ投稿カード（コミュニティ名は出さない）",
-   "部品": "CMP-3, CMP-2, CMP-4, CMP-11, CMP-12",
+   "部品": "CMP-3, CMP-2, CMP-4, CMP-11, CMP-12, CMP-16",
    "規則": "UI-13, UI-14, UI-15, UI-16",
    "理由": "一覧の読み方を画面間でそろえる（PSN-1）"
   }
@@ -802,10 +993,22 @@ window.MOCK_ANNOTATIONS = {
    "data-ui": "SCR-3/post",
    "名前": "投稿",
    "優先度": "P1",
-   "内容": "コミュニティ名、投稿者、経過時間、タイトル、本文、投票、コメント数",
-   "部品": "CMP-2, CMP-12, CMP-11",
-   "規則": "UI-2, UI-3, UI-13",
+   "内容": "コミュニティ名、作成者、経過時間、タイトル、本文、投票、コメント数、未判定の印、自分の投稿なら「削除」",
+   "部品": "CMP-2, CMP-12, CMP-11, CMP-16, CMP-1, CMP-17",
+   "規則": "UI-2, UI-3, UI-13, UI-44, UI-45",
    "理由": "議論の起点を読み込む（PSN-1）"
+  }
+ },
+ "SCR-3/summary": {
+  "source": "SCR-3.md",
+  "cells": {
+   "data-ui": "SCR-3/summary",
+   "名前": "AI の要約",
+   "優先度": "P1",
+   "内容": "「AI」の文言と印、「AI の要約」、要約の文。届くまで仮表示",
+   "部品": "CMP-15, CMP-12",
+   "規則": "UI-39, UI-40, UI-41, UI-42, UI-49",
+   "理由": "長い議論を読む前の手がかり（PSN-1、principles#progressive-disclosure）"
   }
  },
  "SCR-3/new-jump": {
@@ -826,9 +1029,9 @@ window.MOCK_ANNOTATIONS = {
    "data-ui": "SCR-3/comments",
    "名前": "コメントのツリー",
    "優先度": "P1",
-   "内容": "コメント：投稿者、経過時間、本文、投票、「返信」、新着の印、深さの線。4段より深い返信は「続きの返信 N件」に畳む",
-   "部品": "CMP-14, CMP-2, CMP-4, CMP-1, CMP-11, CMP-12",
-   "規則": "UI-2, UI-3, UI-4, UI-15",
+   "内容": "コメント：作成者、経過時間、本文、投票、「返信」、自分のコメントなら「削除」、新着の印、未判定の印、深さの線。削除済みで返信のあるコメントは本文を伏せる。AI コメントは「AI」の印とモデル名。4段より深い返信は「続きの返信 N件」に畳む",
+   "部品": "CMP-14, CMP-2, CMP-4, CMP-15, CMP-16, CMP-1, CMP-17, CMP-11, CMP-12",
+   "規則": "UI-2, UI-3, UI-4, UI-15, UI-39, UI-44",
    "理由": "長い議論の関係を追う（PSN-1、principles#gestalt、principles#progressive-disclosure）"
   }
  },
@@ -838,9 +1041,9 @@ window.MOCK_ANNOTATIONS = {
    "data-ui": "SCR-3/composer",
    "名前": "コメント入力",
    "優先度": "P1",
-   "内容": "返信先の表示と取り消し、入力欄、「送信」。モバイル幅は下部固定、デスクトップ幅は投稿の直下",
-   "部品": "CMP-13, CMP-1",
-   "規則": "UI-17, UI-19",
+   "内容": "返信先と取り消し、入力欄、文字数（上限2,000字）、「送信」。AI の作成中（CMP-15 と文）。拒否の理由（CMP-11）。モバイル幅は下部固定、デスクトップ幅は投稿の直下",
+   "部品": "CMP-13, CMP-1, CMP-11, CMP-15",
+   "規則": "UI-17, UI-19, UI-43, UI-47",
    "理由": "短いコメントを気軽に送る（PSN-1、principles#thumb-zone）"
   }
  },
@@ -874,8 +1077,8 @@ window.MOCK_ANNOTATIONS = {
    "data-ui": "SCR-4/community",
    "名前": "コミュニティの選択",
    "優先度": "P1",
-   "内容": "参加中コミュニティから選ぶ",
-   "部品": "CMP-13",
+   "内容": "すべてのコミュニティから選ぶ。参加中を先頭に、続きは下へ読み込む（FR-P-2）",
+   "部品": "CMP-13, CMP-11, CMP-12",
    "規則": "―",
    "理由": "選択式で入力の誤りを防ぐ（principles#error-prevention）"
   }
@@ -892,15 +1095,27 @@ window.MOCK_ANNOTATIONS = {
    "理由": "話題を一目で伝える要素（PSN-2）"
   }
  },
+ "SCR-4/title-suggest": {
+  "source": "SCR-4.md",
+  "cells": {
+   "data-ui": "SCR-4/title-suggest",
+   "名前": "タイトルの提案",
+   "優先度": "P2",
+   "内容": "「AI で提案」、案（「AI」の文言と印）。案は画面独自の押せる行で、折り返して全文を示し、押すとタイトルに入る",
+   "部品": "CMP-1, CMP-15",
+   "規則": "UI-39, UI-42, UI-49",
+   "理由": "入力を妨げない補助にする（PSN-2、principles#hick）"
+  }
+ },
  "SCR-4/body": {
   "source": "SCR-4.md",
   "cells": {
    "data-ui": "SCR-4/body",
    "名前": "本文",
    "優先度": "P2",
-   "内容": "入力欄（任意）",
+   "内容": "入力欄（任意）、文字数（上限5,000字）",
    "部品": "CMP-13",
-   "規則": "UI-2",
+   "規則": "UI-2, UI-47",
    "理由": "本文は任意なので強さを下げる（principles#hierarchy）"
   }
  },
@@ -926,6 +1141,18 @@ window.MOCK_ANNOTATIONS = {
    "部品": "CMP-7, CMP-1",
    "規則": "UI-12",
    "理由": "PSN-2"
+  }
+ },
+ "SCR-5/create": {
+  "source": "SCR-5.md",
+  "cells": {
+   "data-ui": "SCR-5/create",
+   "名前": "作成の入口",
+   "優先度": "P2",
+   "内容": "「コミュニティを作る」",
+   "部品": "CMP-1",
+   "規則": "―",
+   "理由": "探して見つからないときに作れる（PSN-2、principles#hick）"
   }
  },
  "SCR-5/list": {
@@ -974,6 +1201,42 @@ window.MOCK_ANNOTATIONS = {
    "部品": "CMP-10",
    "規則": "UI-18",
    "理由": "principles#feedback"
+  }
+ },
+ "SCR-6/header": {
+  "source": "SCR-6.md",
+  "cells": {
+   "data-ui": "SCR-6/header",
+   "名前": "ヘッダー",
+   "優先度": "P1",
+   "内容": "「閉じる」、見出し、「作成する」",
+   "部品": "CMP-7, CMP-1",
+   "規則": "―",
+   "理由": "投稿の作成（SCR-4）と同じ形にする（principles#jakob）"
+  }
+ },
+ "SCR-6/name": {
+  "source": "SCR-6.md",
+  "cells": {
+   "data-ui": "SCR-6/name",
+   "名前": "名前",
+   "優先度": "P1",
+   "内容": "入力欄、文字数（上限30字）",
+   "部品": "CMP-13",
+   "規則": "UI-47",
+   "理由": "コミュニティを見分ける要素（PSN-2）"
+  }
+ },
+ "SCR-6/description": {
+  "source": "SCR-6.md",
+  "cells": {
+   "data-ui": "SCR-6/description",
+   "名前": "説明",
+   "優先度": "P2",
+   "内容": "入力欄（任意）、文字数（上限200字）",
+   "部品": "CMP-13",
+   "規則": "UI-47",
+   "理由": "任意なので強さを下げる（principles#hierarchy）"
   }
  },
  "CMP-1/label": {
@@ -1062,7 +1325,7 @@ window.MOCK_ANNOTATIONS = {
   "cells": {
    "部位": "meta",
    "data-ui": "CMP-14/meta",
-   "内容": "新着の印、投稿者、経過時間",
+   "内容": "新着の印、作成者か AI の印（CMP-15）、経過時間、判定待ちの印（CMP-16）",
    "必須": "○"
   }
  },
@@ -1080,7 +1343,67 @@ window.MOCK_ANNOTATIONS = {
   "cells": {
    "部位": "actions",
    "data-ui": "CMP-14/actions",
-   "内容": "投票（CMP-2 の sm）、「返信」",
+   "内容": "投票（CMP-2 の sm）、「返信」、自分のコメントなら「削除」",
+   "必須": "○"
+  }
+ },
+ "CMP-15/label": {
+  "source": "CMP-15.md",
+  "cells": {
+   "部位": "label",
+   "data-ui": "CMP-15/label",
+   "差し込み口": "―",
+   "内容": "「AI」",
+   "必須": "○"
+  }
+ },
+ "CMP-15/model": {
+  "source": "CMP-15.md",
+  "cells": {
+   "部位": "model",
+   "data-ui": "CMP-15/model",
+   "差し込み口": "―",
+   "内容": "モデル名",
+   "必須": "―"
+  }
+ },
+ "CMP-16/label": {
+  "source": "CMP-16.md",
+  "cells": {
+   "部位": "label",
+   "data-ui": "CMP-16/label",
+   "差し込み口": "―",
+   "内容": "「判定待ち」",
+   "必須": "○"
+  }
+ },
+ "CMP-17/message": {
+  "source": "CMP-17.md",
+  "cells": {
+   "部位": "message",
+   "data-ui": "CMP-17/message",
+   "差し込み口": "―",
+   "内容": "確認の文",
+   "必須": "○"
+  }
+ },
+ "CMP-17/confirm": {
+  "source": "CMP-17.md",
+  "cells": {
+   "部位": "confirm",
+   "data-ui": "CMP-17/confirm",
+   "差し込み口": "―",
+   "内容": "実行のボタン（CMP-1 の danger）",
+   "必須": "○"
+  }
+ },
+ "CMP-17/cancel": {
+  "source": "CMP-17.md",
+  "cells": {
+   "部位": "cancel",
+   "data-ui": "CMP-17/cancel",
+   "差し込み口": "―",
+   "内容": "やめるボタン（CMP-1 の secondary）",
    "必須": "○"
   }
  },

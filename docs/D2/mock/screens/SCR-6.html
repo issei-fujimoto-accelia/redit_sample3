@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/mock.css">
+  <script src="../assets/annotations.js" defer></script>
+  <script src="../assets/mock-kit.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <title>SCR-6 コミュニティの作成</title>
+</head>
+<body data-ui="SCR-6" data-states="default ready name-too-long description-too-long name-taken sending send-failed" class="min-h-dvh bg-surface font-sans text-ink">
+  <div data-ui="SCR-6/header" class="sticky top-0 z-(--z-sticky)">
+    <ui-app-header heading="コミュニティの作成" close="SCR-5.html">
+      <ui-button data-state="default name-too-long description-too-long" size="sm" disabled>作成する</ui-button>
+      <ui-button data-state="ready name-taken" size="sm" href="SCR-2.html">作成する</ui-button>
+      <ui-button data-state="sending" size="sm" busy disabled>作成する</ui-button>
+      <ui-button data-state="send-failed" size="sm">再試行</ui-button>
+    </ui-app-header>
+  </div>
+
+  <main class="mx-auto flex w-full max-w-feed flex-col gap-5 px-4 pt-4 pb-12">
+    <p data-state="send-failed" role="alert" class="rounded-md bg-surface-subtle px-4 py-3 text-base text-danger">作成できませんでした。書いた内容は残っています。</p>
+
+    <div data-ui="SCR-6/name" data-rules="UI-47">
+      <ui-text-field data-state="default" label="名前" placeholder="名前" max="30" count="0"></ui-text-field>
+      <ui-text-field data-state="ready description-too-long sending send-failed" label="名前" value="パンを焼く" max="30" count="5"></ui-text-field>
+      <ui-text-field data-state="name-too-long" label="名前" value="週末に家でパンを焼く人たちが、失敗も成功も気軽に持ち寄って話せる場所" max="30" count="34" error="名前は30字以内にしてください（あと4字減らす）"></ui-text-field>
+      <ui-text-field data-state="name-taken" label="名前" value="自炊のコツ" max="30" count="5" error="その名前は使われています。別の名前にしてください。"></ui-text-field>
+    </div>
+
+    <div data-ui="SCR-6/description" data-rules="UI-47">
+      <ui-text-field data-state="default name-too-long" kind="textarea" label="説明（任意）" placeholder="説明（任意）" max="200" count="0"></ui-text-field>
+      <ui-text-field data-state="ready name-taken sending send-failed" kind="textarea" label="説明（任意）" value="食パン、バゲット、ベーグル。焼いたパンと、うまくいかなかった話を。" max="200" count="33"></ui-text-field>
+      <ui-text-field data-state="description-too-long" kind="textarea" label="説明（任意）" value="（とても長い説明）" max="200" count="214" error="説明は200字以内にしてください（あと14字減らす）"></ui-text-field>
+    </div>
+  </main>
+</body>
+</html>

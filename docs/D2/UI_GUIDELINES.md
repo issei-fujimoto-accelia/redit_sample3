@@ -125,8 +125,8 @@
 | CMP-8 | 下部タブ | モバイル幅の主な移動先 | SCR-1, SCR-2, SCR-5 | 片手で届く位置に移動先を置く（principles#thumb-zone） | UI-10, UI-12 |
 | CMP-9 | サイドバー | デスクトップ幅の移動先と参加中コミュニティ | SCR-1, SCR-2, SCR-5 | 新着のある場所を一目で選ぶ（principles#recognition） | UI-11 |
 | CMP-10 | トースト | 失敗などの一時的な通知 | SCR-1, SCR-2, SCR-3, SCR-5 | 表示を戻した理由を知らせる（principles#feedback） | UI-18 |
-| CMP-11 | 状態の案内 | 空とエラーの説明と次の操作 | SCR-1, SCR-2, SCR-3, SCR-5 | 行き止まりを作らず次の操作を示す（principles#error-prevention） | SCR-1, SCR-2, SCR-3, SCR-5 |
-| CMP-12 | 仮表示 | 読み込み中の形だけの表示 | SCR-1, SCR-2, SCR-3, SCR-5 | 読み込み中にレイアウトを動かさない（principles#feedback） | SCR-1, SCR-2, SCR-3, SCR-5 |
+| CMP-11 | 状態の案内 | 空とエラーの説明と次の操作 | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5 | 行き止まりを作らず次の操作を示す（principles#error-prevention） | SCR-1, SCR-2, SCR-3, SCR-5 |
+| CMP-12 | 仮表示 | 読み込み中の形だけの表示 | SCR-1, SCR-2, SCR-3, SCR-4, SCR-5 | 読み込み中にレイアウトを動かさない（principles#feedback） | SCR-1, SCR-2, SCR-3, SCR-5 |
 | CMP-13 | 入力欄 | 1行と複数行の文字入力、選択 | SCR-3, SCR-4, SCR-6 | ラベル、文字数、エラーの扱いをそろえる（principles#error-prevention） | UI-19, UI-20 |
 | CMP-15 | AI の印 | AI の出力に付ける「AI」の文言と記号、モデル名 | SCR-3, SCR-4 | AI の出力の見分け方を一か所で定める（principles#color-meaning） | UI-39, UI-48 |
 | CMP-16 | 判定待ちの印 | モデレーションの判定がまだの投稿とコメントの印 | SCR-1, SCR-2, SCR-3 | 判定待ちの示し方をそろえる（principles#recognition） | UI-44 |

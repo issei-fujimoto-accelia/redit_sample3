@@ -12,7 +12,7 @@
   <script src="../assets/components.js" defer></script>
   <title>SCR-5 コミュニティを探す</title>
 </head>
-<body data-ui="SCR-5" data-states="default loading error join-failed" class="min-h-dvh bg-surface font-sans text-ink">
+<body data-ui="SCR-5" data-states="default loading error join-failed leave-failed empty" class="min-h-dvh bg-surface font-sans text-ink">
   <div data-ui="SCR-5/header" data-rules="UI-12" class="sticky top-0 z-(--z-sticky)">
     <ui-app-header heading="コミュニティを探す" post-href="SCR-4.html"></ui-app-header>
   </div>
@@ -24,18 +24,21 @@
 
     <main class="mx-auto w-full min-w-0 max-w-feed pt-2 pb-28 lg:pb-12">
       <h2 class="sr-only">コミュニティの一覧</h2>
-      <ul data-ui="SCR-5/list" data-rules="UI-18" data-state="default join-failed" class="flex flex-col">
+      <div data-ui="SCR-5/create" class="flex justify-end py-2" data-state="default loading error join-failed leave-failed">
+        <ui-button variant="secondary" size="sm" href="SCR-6.html">＋ コミュニティを作る</ui-button>
+      </div>
+      <ul data-ui="SCR-5/list" data-rules="UI-18 UI-46" data-state="default join-failed leave-failed" class="flex flex-col">
         <li class="flex items-center gap-4 border-b border-line-soft py-4">
           <a href="SCR-2.html" class="min-w-0 flex-1"><p class="truncate text-lg font-bold">c/ねこ部</p><p class="truncate text-base text-ink-muted">猫との暮らしの小さな発見を持ち寄る場所</p><p class="text-sm text-ink-muted tabular-nums">参加者 12,480人・今日 56件</p></a>
           <ui-join-toggle joined aria-label="ねこ部に参加"></ui-join-toggle>
         </li>
         <li class="flex items-center gap-4 border-b border-line-soft py-4">
           <a href="SCR-2.html" class="min-w-0 flex-1"><p class="truncate text-lg font-bold">c/自炊のコツ</p><p class="truncate text-base text-ink-muted">毎日のごはんを少し楽に、少しおいしく</p><p class="text-sm text-ink-muted tabular-nums">参加者 9,812人・今日 41件</p></a>
-          <ui-join-toggle joined aria-label="自炊のコツに参加"></ui-join-toggle>
+          <ui-join-toggle data-state="default join-failed leave-failed" joined aria-label="自炊のコツに参加"></ui-join-toggle>
         </li>
         <li class="flex items-center gap-4 border-b border-line-soft py-4">
           <a href="SCR-2.html" class="min-w-0 flex-1"><p class="truncate text-lg font-bold">c/映画の感想</p><p class="truncate text-base text-ink-muted">ネタバレは「ネタバレあり」と書いてから</p><p class="text-sm text-ink-muted tabular-nums">参加者 8,204人・今日 73件</p></a>
-          <ui-join-toggle data-state="default" aria-label="映画の感想に参加"></ui-join-toggle>
+          <ui-join-toggle data-state="default leave-failed" aria-label="映画の感想に参加"></ui-join-toggle>
           <ui-join-toggle data-state="join-failed" aria-label="映画の感想に参加"></ui-join-toggle>
         </li>
         <li class="flex items-center gap-4 border-b border-line-soft py-4">
@@ -75,6 +78,9 @@
           <ui-join-toggle aria-label="旅のメモに参加"></ui-join-toggle>
         </li>
       </ul>
+      <div data-state="empty" class="pt-4">
+        <ui-state-message action-label="コミュニティを作る" action-href="SCR-6.html">まだコミュニティがありません。最初のコミュニティを作りましょう。</ui-state-message>
+      </div>
       <div data-state="loading" aria-busy="true" class="pt-2"><ui-skeleton shape="row" count="4"></ui-skeleton></div>
       <div data-state="error" class="pt-4">
         <ui-state-message tone="error" action-label="再読み込み" action-href="SCR-5.html">コミュニティを読み込めませんでした。再読み込みしてください。</ui-state-message>
@@ -86,8 +92,9 @@
     <ui-tabbar current="explore"></ui-tabbar>
   </div>
 
-  <div data-ui="SCR-5/toast" data-rules="UI-18" data-state="join-failed">
-    <ui-toast>参加できませんでした。もう一度お試しください。</ui-toast>
+  <div data-ui="SCR-5/toast" data-rules="UI-18" data-state="join-failed leave-failed">
+    <ui-toast data-state="join-failed">参加できませんでした。もう一度お試しください。</ui-toast>
+    <ui-toast data-state="leave-failed">退会できませんでした。もう一度お試しください。</ui-toast>
   </div>
 </body>
 </html>

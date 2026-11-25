@@ -16,6 +16,7 @@ const ICON = {
   plus: `<svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   check: `<svg viewBox="0 0 24 24" class="size-4" aria-hidden="true"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   alert: `<svg viewBox="0 0 24 24" class="size-5 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" class="size-3.5" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></svg>`,
   spinner: `<svg viewBox="0 0 24 24" class="size-4 motion-safe:animate-spin" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
 };
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -25,6 +26,7 @@ const BUTTON_VARIANTS = {
   primary: "bg-primary text-on-primary hover:opacity-90",
   secondary: "bg-surface-raised text-ink border border-line hover:bg-surface-subtle",
   text: "text-primary hover:bg-surface-subtle",
+  danger: "bg-danger text-on-primary hover:opacity-90",
 };
 const BUTTON_SIZES = {
   md: "min-h-11 min-w-11 px-5 text-base",
@@ -90,7 +92,7 @@ defineComponent("ui-new-badge", {
 // ---- CMP-3 投稿カード ----
 defineComponent("ui-post-card", {
   id: "CMP-3",
-  rules: ["UI-14", "UI-15", "UI-22", "UI-27"],
+  rules: ["UI-14", "UI-15", "UI-22", "UI-27", "UI-44"],
   render: (a) => {
     const unread = (a.unread !== undefined);
     return `
@@ -99,6 +101,7 @@ defineComponent("ui-post-card", {
         ${unread ? "<ui-new-badge></ui-new-badge>" : ""}
         ${a.community ? `<a href="${esc(a.communityHref || "#")}" class="relative z-10 inline-flex min-h-6 items-center font-bold text-ink hover:underline" data-rules="UI-38">c/${esc(a.community)}</a><span aria-hidden="true">・</span>` : ""}
         <span>${esc(a.time)}</span>
+        ${(a.moderationPending !== undefined) ? "<ui-pending-badge></ui-pending-badge>" : ""}
       </div>
       <h2 data-ui="CMP-3/title" class="mt-1 text-lg ${unread ? "font-bold" : "font-normal"} text-ink line-clamp-3">
         <a href="${esc(a.href)}" class="rounded-sm hover:underline after:absolute after:inset-0 after:rounded-md">${esc(a.title)}</a>
@@ -118,11 +121,11 @@ defineComponent("ui-post-card", {
 // ---- CMP-5 参加の切り替え ----
 defineComponent("ui-join-toggle", {
   id: "CMP-5",
-  rules: ["UI-18", "UI-5"],
+  rules: ["UI-18", "UI-5", "UI-46"],
   render: (a) => {
     const joined = (a.joined !== undefined);
     return `
-    <button type="button" data-join aria-pressed="${joined}" aria-label="${esc(a.ariaLabel || "参加")}"
+    <button type="button" data-join aria-pressed="${joined}" aria-label="${esc(a.ariaLabel || "参加")}"${joined ? ' aria-description="押すと退会"' : ""}
       class="inline-flex min-h-11 min-w-24 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-bold
              transition duration-(--duration-fast) ease-out active:scale-95
              bg-primary text-on-primary aria-pressed:bg-surface-raised aria-pressed:text-ink aria-pressed:border aria-pressed:border-line">
@@ -324,34 +327,87 @@ const RAIL = {
 };
 defineComponent("ui-comment", {
   id: "CMP-14",
-  rules: ["UI-2", "UI-3", "UI-15", "UI-30"],
+  rules: ["UI-2", "UI-3", "UI-15", "UI-30", "UI-39", "UI-40", "UI-44", "UI-45"],
   render: (a, content) => {
     const depth = Math.min(Number(a.depth || 1), 5);
     const replying = (a.replying !== undefined);
-    const pending = (a.pending !== undefined);
+    const sending = (a.sending !== undefined);
     const glow = (a.glow !== undefined);
+    const ai = (a.ai !== undefined);
+    const deleted = (a.deleted !== undefined);
+    const own = (a.own !== undefined) && !deleted;
     const [body, children = ""] = content.split("<!--children-->");
     const more = a.more
       ? `<div class="mt-1"><ui-button variant="text" size="sm">続きの返信 ${esc(a.more)}件</ui-button></div>`
       : "";
-    return `
-    <li aria-label="${esc(a.author)}のコメント" class="list-none">
-      <article class="relative border-l-2 pl-3 ${RAIL[depth]}">
-        <span data-ui="CMP-14/rail" aria-hidden="true" class="sr-only"></span>
-        <div data-glow="${glow}" class="rounded-md px-2 py-2 transition-colors duration-(--duration-glow) ease-out ${glow ? "bg-heat-subtle" : ""} ${replying ? "bg-surface-subtle" : ""} ${pending ? "opacity-60" : ""}">
-          <div data-ui="CMP-14/meta" class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-            ${(a.new !== undefined) ? "<ui-new-badge></ui-new-badge>" : ""}
-            <span class="font-bold text-ink">${esc(a.author)}</span><span aria-hidden="true">・</span><span>${pending ? "送信中" : esc(a.time)}</span>
-          </div>
-          <div data-ui="CMP-14/body" class="mt-1 max-w-measure text-base text-ink">${body}</div>
+    const name = deleted ? "削除されたコメント" : ai ? "AI のコメント" : `${esc(a.author)}のコメント`;
+    const who = deleted ? "" : ai
+      ? `<ui-ai-badge${a.model ? ` model="${esc(a.model)}"` : ""}></ui-ai-badge><span aria-hidden="true">・</span>`
+      : `<span class="font-bold text-ink">${esc(a.author)}</span><span aria-hidden="true">・</span>`;
+    const actions = deleted ? "" : `
           <div data-ui="CMP-14/actions" class="-ml-3 flex items-center gap-1">
             <ui-vote size="sm" count="${esc(a.votes)}" value="${esc(a.vote || "none")}"></ui-vote>
             <a href="SCR-3.html?state=replying" class="inline-flex min-h-11 items-center rounded-full px-3 text-sm ${replying ? "font-bold text-primary" : "text-ink-muted hover:bg-surface-subtle"}">返信</a>
+            ${own ? `<ui-button variant="text" size="sm" href="SCR-3.html?state=delete-confirm">削除</ui-button>` : ""}
+          </div>`;
+    return `
+    <li aria-label="${name}" class="list-none">
+      <article class="relative border-l-2 pl-3 ${RAIL[depth]}">
+        <span data-ui="CMP-14/rail" aria-hidden="true" class="sr-only"></span>
+        <div data-glow="${glow}" class="rounded-md px-2 py-2 transition-colors duration-(--duration-glow) ease-out ${glow ? "bg-heat-subtle" : ""} ${replying ? "bg-surface-subtle" : ""} ${sending ? "opacity-60" : ""}">
+          <div data-ui="CMP-14/meta" class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+            ${(a.new !== undefined) ? "<ui-new-badge></ui-new-badge>" : ""}
+            ${who}<span>${sending ? "送信中" : esc(a.time)}</span>
+            ${(a.moderationPending !== undefined) ? "<ui-pending-badge></ui-pending-badge>" : ""}
           </div>
+          <div data-ui="CMP-14/body" class="mt-1 max-w-measure text-base ${deleted ? "text-ink-muted" : "text-ink"}">${deleted ? "このコメントは削除されました" : body}</div>
+          ${actions}
         </div>
         ${children ? `<ol class="mt-1 flex flex-col gap-1">${children}</ol>` : ""}${more}
       </article>
     </li>`;
+  },
+});
+
+// ---- CMP-15 AI の印 ----
+defineComponent("ui-ai-badge", {
+  id: "CMP-15",
+  rules: ["UI-39", "UI-48", "UI-49"],
+  render: (a) => `
+    <span class="inline-flex max-w-full items-center gap-1 rounded-full bg-ai-subtle px-2 py-0.5 text-sm whitespace-nowrap">
+      <span class="text-ai">${ICON.spark}</span><span data-ui="CMP-15/label" class="font-bold text-ai">AI</span>${a.model ? `<span class="sr-only">、</span>` : ""}
+      ${a.model ? `<span data-ui="CMP-15/model" class="min-w-0 truncate font-normal text-ink-muted" title="${esc(a.model)}">${esc(a.model)}</span>` : ""}
+    </span>`,
+});
+
+// ---- CMP-16 判定待ちの印 ----
+defineComponent("ui-pending-badge", {
+  id: "CMP-16",
+  rules: ["UI-44"],
+  render: () => `
+    <span class="inline-flex items-center rounded-full border border-line-soft px-2 py-0.5 text-sm text-ink-muted whitespace-nowrap">
+      <span data-ui="CMP-16/label">判定待ち</span>
+    </span>`,
+});
+
+// ---- CMP-17 確認ダイアログ ----
+defineComponent("ui-confirm", {
+  id: "CMP-17",
+  rules: ["UI-45", "UI-50", "UI-32"],
+  render: (a) => {
+    if (a.open === undefined) return `<div hidden></div>`;
+    const busy = (a.busy !== undefined);
+    return `
+    <div class="fixed inset-0 z-(--z-dialog) flex items-end justify-center bg-scrim lg:items-center">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-message" aria-describedby="confirm-message"
+        class="w-full rounded-t-md bg-surface-raised p-6 shadow-raised lg:max-w-sm lg:rounded-md">
+        <p id="confirm-message" data-ui="CMP-17/message" class="text-base text-ink">${esc(a.message)}</p>
+        <div class="mt-6 flex justify-end gap-2">
+          <span data-ui="CMP-17/cancel">${busy ? `<ui-button variant="secondary" disabled>` : `<ui-button variant="secondary" href="SCR-3.html?state=own" data-confirm-cancel>`}${esc(a.cancelLabel || "やめる")}</ui-button></span>
+          <span data-ui="CMP-17/confirm"><ui-button variant="danger" ${busy ? "busy" : ""}>${esc(a.confirmLabel)}</ui-button></span>
+        </div>
+      </div>
+    </div>`;
   },
 });
 
@@ -374,12 +430,19 @@ document.addEventListener("click", (e) => {
     const on = join.getAttribute("aria-pressed") !== "true";
     join.setAttribute("aria-pressed", String(on));
     join.querySelector("[data-ui='CMP-5/label']").textContent = on ? "参加中" : "参加";
+    if (on) join.setAttribute("aria-description", "押すと退会"); else join.removeAttribute("aria-description");
     return;
   }
   const sort = e.target.closest("[data-sort]");
   if (sort) sort.parentElement.querySelectorAll("[data-sort]").forEach((b) => b.setAttribute("aria-checked", String(b === sort)));
 });
 // 新着コメントの光を一度だけ消していく（UI-30）
+// 確認ダイアログ：開いたら cancel にフォーカス、Esc で閉じる（UI-50。Tab の閉じ込めは実装で行う）
+document.addEventListener("keydown", (e) => {
+  const cancel = document.querySelector("[role='alertdialog'] [data-confirm-cancel] a");
+  if (e.key === "Escape" && cancel) location.href = cancel.href;
+});
 document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => document.querySelector("[role='alertdialog'] [data-confirm-cancel] a")?.focus(), 0);
   setTimeout(() => document.querySelectorAll('[data-glow="true"]').forEach((el) => el.classList.remove("bg-heat-subtle")), 400);
 });

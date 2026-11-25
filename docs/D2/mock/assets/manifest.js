@@ -1,6 +1,6 @@
 // 自動生成（mock_index.py）。直接編集しない。
 window.MOCK_MANIFEST = {
- "generated": "2026-11-12T07:40:32",
+ "generated": "2026-11-25T04:14:00",
  "viewports": {
   "ios": [
    390,
@@ -27,7 +27,8 @@ window.MOCK_MANIFEST = {
     "caught-up",
     "error",
     "vote-failed",
-    "long"
+    "long",
+    "moderation-pending"
    ],
    "platforms": [
     "web"
@@ -43,7 +44,9 @@ window.MOCK_MANIFEST = {
     "loading",
     "empty",
     "error",
-    "join-failed"
+    "join-failed",
+    "leave-failed",
+    "moderation-pending"
    ],
    "platforms": [
     "web"
@@ -63,7 +66,18 @@ window.MOCK_MANIFEST = {
     "send-failed",
     "error",
     "long",
-    "vote-failed"
+    "vote-failed",
+    "summary-loading",
+    "no-summary",
+    "summary-failed",
+    "ai-requested",
+    "moderation-pending",
+    "moderation-rejected",
+    "comment-too-long",
+    "delete-confirm",
+    "deleted-comment",
+    "delete-failed",
+    "own"
    ],
    "platforms": [
     "web"
@@ -80,7 +94,16 @@ window.MOCK_MANIFEST = {
     "ready",
     "title-too-long",
     "sending",
-    "send-failed"
+    "send-failed",
+    "suggest-disabled",
+    "suggesting",
+    "suggested",
+    "suggest-failed",
+    "moderation-rejected",
+    "communities-loading",
+    "communities-error",
+    "no-communities",
+    "body-too-long"
    ],
    "platforms": [
     "web"
@@ -94,7 +117,26 @@ window.MOCK_MANIFEST = {
     "default",
     "loading",
     "error",
-    "join-failed"
+    "join-failed",
+    "leave-failed",
+    "empty"
+   ],
+   "platforms": [
+    "web"
+   ]
+  },
+  {
+   "id": "SCR-6",
+   "title": "コミュニティの作成",
+   "file": "screens/SCR-6.html",
+   "states": [
+    "default",
+    "ready",
+    "name-too-long",
+    "description-too-long",
+    "name-taken",
+    "sending",
+    "send-failed"
    ],
    "platforms": [
     "web"

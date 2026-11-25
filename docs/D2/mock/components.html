@@ -28,6 +28,7 @@
         <ui-button size="sm" data-example="small">投稿</ui-button>
         <ui-button disabled data-example="disabled">投稿する</ui-button>
         <ui-button busy data-example="busy">送信</ui-button>
+        <ui-button variant="danger" data-example="danger">削除する</ui-button>
       </div>
     </section>
 
@@ -50,6 +51,7 @@
           title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23"></ui-post-card>
         <ui-post-card data-example="unread new-comments" unread href="screens/SCR-3.html" community="自炊のコツ" community-href="screens/SCR-2.html" time="3分前"
           title="作り置きは何日まで大丈夫？" excerpt="日曜にまとめて作っていますが、木曜あたりが心配です。" votes="128" vote="up" comments="42" new-comments="5"></ui-post-card>
+        <ui-post-card data-example="moderation-pending" moderation-pending href="screens/SCR-3.html" community="自炊のコツ" community-href="screens/SCR-2.html" time="1分前" title="お弁当の作り置き、朝どこまで詰めていますか" votes="1" comments="0"></ui-post-card>
         <ui-post-card data-example="no-community no-excerpt" href="screens/SCR-3.html" time="1日前" title="今週のおすすめを教えてください" votes="9" comments="4"></ui-post-card>
         <ui-post-card data-example="long" href="screens/SCR-3.html" community="週末キャンプ" community-href="screens/SCR-2.html" time="5時間前"
           title="初めてのソロキャンプで持っていってよかったもの、持っていかなくてよかったもの、次は絶対に持っていくものを全部まとめてみたので、これから始める人の参考になればうれしいです"
@@ -138,7 +140,7 @@
       <h2 class="text-lg font-bold">CMP-13 入力欄</h2>
       <div class="flex flex-col gap-6">
         <ui-text-field label="タイトル" placeholder="タイトル" max="300" count="0" data-example="text empty focus with-counter"></ui-text-field>
-        <ui-text-field label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="14" data-example="filled"></ui-text-field>
+        <ui-text-field label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="13" data-example="filled"></ui-text-field>
         <ui-text-field label="本文（任意）" kind="textarea" placeholder="本文（任意）" data-example="textarea"></ui-text-field>
         <ui-text-field label="コミュニティ" kind="select" placeholder="コミュニティを選ぶ" data-example="select"></ui-text-field>
         <ui-text-field label="タイトル" value="とても長いタイトル……" max="300" count="312" error="タイトルは300字以内にしてください（あと12字減らす）" data-example="error"></ui-text-field>
@@ -164,8 +166,46 @@
           </ui-comment>
         </ui-comment>
         <ui-comment depth="1" author="sora" time="1時間前" votes="8" replying data-example="replying">箱の大きさで好みが分かれるのは面白いですね。</ui-comment>
-        <ui-comment depth="1" author="あなた" time="今" votes="1" pending data-example="pending">送信中のコメントです。</ui-comment>
+        <ui-comment depth="1" author="あなた" time="今" votes="1" sending data-example="sending">送信中のコメントです。</ui-comment>
+        <ui-comment depth="1" ai model="llama-3.3-70b-instruct-fp8-fast" time="1分前" votes="4" data-example="ai">箱が好きなのは、狭い場所にいると安心できるからだと言われています。</ui-comment>
+        <ui-comment depth="1" author="あなた" time="5分前" votes="1" own moderation-pending data-example="own moderation-pending">うちは洗濯かごに入ります。</ui-comment>
+        <ui-comment depth="1" deleted data-example="deleted">
+          <!--children-->
+          <ui-comment depth="2" author="hana" time="20分前" votes="2">返信は残ります。</ui-comment>
+        </ui-comment>
       </ol>
+    </section>
+
+    <section id="CMP-15" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-15 AI の印</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-ai-badge data-example="default"></ui-ai-badge>
+        <ui-ai-badge model="llama-3.1-8b-instruct-fp8-fast" data-example="with-model"></ui-ai-badge>
+        <span class="inline-flex max-w-40"><ui-ai-badge model="@cf/meta/llama-3.3-70b-instruct-fp8-fast" data-example="long-model"></ui-ai-badge></span>
+      </div>
+    </section>
+
+    <section id="CMP-16" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-16 判定待ちの印</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-pending-badge data-example="default"></ui-pending-badge>
+      </div>
+    </section>
+
+    <section id="CMP-17" class="space-y-4">
+      <h2 class="text-lg font-bold">CMP-17 確認ダイアログ</h2>
+      <p class="text-sm text-ink-muted">closed は表示されない。open と busy は枠の中に表示する。</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-confirm data-example="closed" message="削除すると元に戻せません。削除しますか？" confirm-label="削除する"></ui-confirm>
+      </div>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="relative h-72 overflow-hidden rounded-md border border-line-soft transform-gpu" data-example="open">
+          <ui-confirm open message="削除すると元に戻せません。削除しますか？" confirm-label="削除する"></ui-confirm>
+        </div>
+        <div class="relative h-72 overflow-hidden rounded-md border border-line-soft transform-gpu" data-example="busy">
+          <ui-confirm open busy message="削除すると元に戻せません。削除しますか？" confirm-label="削除する"></ui-confirm>
+        </div>
+      </div>
     </section>
   </main>
 </body>

@@ -27,6 +27,9 @@
   --color-depth-gray: #8c7f78;
   --color-danger: #b8262b;
   --color-toast: #2b231f;
+  --color-ai: #1c6a80;
+  --color-ai-subtle: #e2f1f5;
+  --color-scrim: #1d171466;
   --font-sans: "Noto Sans JP", system-ui, sans-serif;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
@@ -64,4 +67,5 @@
   --duration-glow: 1200ms;
   --z-sticky: 10;
   --z-toast: 20;
+  --z-dialog: 30;
 }

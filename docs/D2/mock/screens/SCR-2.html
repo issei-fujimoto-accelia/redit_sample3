@@ -12,7 +12,7 @@
   <script src="../assets/components.js" defer></script>
   <title>SCR-2 コミュニティ</title>
 </head>
-<body data-ui="SCR-2" data-states="default not-joined loading empty error join-failed" class="min-h-dvh bg-surface font-sans text-ink">
+<body data-ui="SCR-2" data-states="default not-joined loading empty error join-failed leave-failed moderation-pending" class="min-h-dvh bg-surface font-sans text-ink">
   <div data-ui="SCR-2/header" data-rules="UI-12" class="sticky top-0 z-(--z-sticky)">
     <ui-app-header heading="c/ねこ部" back="SCR-1.html" post-href="SCR-4.html?state=prefilled"></ui-app-header>
   </div>
@@ -23,15 +23,15 @@
     </div>
 
     <main class="mx-auto w-full min-w-0 max-w-feed pt-4 pb-28 lg:pb-12">
-      <section data-ui="SCR-2/about" data-rules="UI-18" class="mb-4 rounded-md border border-line-soft bg-surface-raised p-4">
-        <div data-state="default not-joined empty error join-failed">
+      <section data-ui="SCR-2/about" data-rules="UI-18 UI-46" class="mb-4 rounded-md border border-line-soft bg-surface-raised p-4">
+        <div data-state="default not-joined empty error join-failed leave-failed moderation-pending">
           <div class="flex items-start gap-4">
             <div class="min-w-0 flex-1">
               <p class="text-xl font-bold">c/ねこ部</p>
               <p class="mt-1 text-base text-ink-muted">猫との暮らしの小さな発見を持ち寄る場所</p>
               <p class="mt-2 text-sm text-ink-muted tabular-nums">参加者 12,480人</p>
             </div>
-            <ui-join-toggle joined data-state="default empty error" aria-label="ねこ部に参加"></ui-join-toggle>
+            <ui-join-toggle joined data-state="default empty error leave-failed moderation-pending" aria-label="ねこ部に参加"></ui-join-toggle>
             <ui-join-toggle data-state="not-joined join-failed" aria-label="ねこ部に参加"></ui-join-toggle>
           </div>
         </div>
@@ -40,12 +40,13 @@
         </div>
       </section>
 
-      <div data-ui="SCR-2/sort" class="mb-3" data-state="default not-joined loading join-failed">
+      <div data-ui="SCR-2/sort" class="mb-3" data-state="default not-joined loading join-failed leave-failed moderation-pending">
         <ui-sort-tabs></ui-sort-tabs>
       </div>
 
       <section data-ui="SCR-2/feed" data-rules="UI-13 UI-14 UI-15 UI-16" aria-label="投稿の一覧">
-        <div data-state="default not-joined join-failed" class="flex flex-col gap-4">
+        <div data-state="default not-joined join-failed leave-failed moderation-pending" class="flex flex-col gap-4">
+          <ui-post-card data-state="moderation-pending" href="SCR-3.html?state=moderation-pending" time="1分前" title="新しい爪とぎを買ったら箱のほうが人気" votes="1" comments="0" moderation-pending></ui-post-card>
           <ui-post-card unread href="SCR-3.html" time="12分前" title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23" new-comments="3"></ui-post-card>
           <ui-post-card unread href="SCR-3.html" time="1時間前" title="爪とぎを3種類並べたら、結局ソファ" votes="210" comments="58"></ui-post-card>
           <ui-post-card href="SCR-3.html" time="5時間前" title="保護猫を迎えて1か月。やっと膝に乗ってくれた" excerpt="最初の2週間はベッドの下から出てきませんでした。" votes="1,024" vote="up" comments="140"></ui-post-card>
@@ -68,8 +69,9 @@
     <ui-tabbar current="home"></ui-tabbar>
   </div>
 
-  <div data-ui="SCR-2/toast" data-rules="UI-18" data-state="join-failed">
-    <ui-toast>参加できませんでした。もう一度お試しください。</ui-toast>
+  <div data-ui="SCR-2/toast" data-rules="UI-18" data-state="join-failed leave-failed">
+    <ui-toast data-state="join-failed">参加できませんでした。もう一度お試しください。</ui-toast>
+    <ui-toast data-state="leave-failed">退会できませんでした。もう一度お試しください。</ui-toast>
   </div>
 </body>
 </html>

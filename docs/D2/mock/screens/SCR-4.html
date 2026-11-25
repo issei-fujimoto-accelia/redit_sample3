@@ -12,11 +12,11 @@
   <script src="../assets/components.js" defer></script>
   <title>SCR-4 投稿の作成</title>
 </head>
-<body data-ui="SCR-4" data-states="default prefilled draft-restored ready title-too-long sending send-failed" class="min-h-dvh bg-surface font-sans text-ink">
+<body data-ui="SCR-4" data-states="default prefilled draft-restored ready title-too-long sending send-failed suggest-disabled suggesting suggested suggest-failed moderation-rejected communities-loading communities-error no-communities body-too-long" class="min-h-dvh bg-surface font-sans text-ink">
   <div data-ui="SCR-4/header" data-rules="UI-20" class="sticky top-0 z-(--z-sticky)">
     <ui-app-header heading="投稿の作成" close="SCR-1.html">
-      <ui-button data-state="default prefilled title-too-long" size="sm" disabled>投稿する</ui-button>
-      <ui-button data-state="draft-restored ready" size="sm" href="SCR-3.html">投稿する</ui-button>
+      <ui-button data-state="default prefilled title-too-long suggest-disabled suggesting suggested suggest-failed communities-loading communities-error no-communities body-too-long" size="sm" disabled>投稿する</ui-button>
+      <ui-button data-state="draft-restored ready moderation-rejected" size="sm" href="SCR-3.html">投稿する</ui-button>
       <ui-button data-state="sending" size="sm" busy disabled>投稿する</ui-button>
       <ui-button data-state="send-failed" size="sm">再試行</ui-button>
     </ui-app-header>
@@ -24,6 +24,7 @@
 
   <main class="mx-auto flex w-full max-w-feed flex-col gap-5 px-4 pt-4 pb-12">
     <p data-state="send-failed" role="alert" class="rounded-md bg-surface-subtle px-4 py-3 text-base text-danger">投稿できませんでした。書いた内容は残っています。</p>
+    <div data-state="moderation-rejected" data-rules="UI-43"><ui-state-message tone="error">この内容は投稿できませんでした（攻撃的な表現）。書き直してもう一度投稿できます。</ui-state-message></div>
 
     <div data-ui="SCR-4/draft" data-rules="UI-20" data-state="draft-restored" role="status"
       class="flex items-center justify-between gap-3 rounded-md bg-surface-subtle px-4 py-1 text-sm">
@@ -32,19 +33,45 @@
     </div>
 
     <div data-ui="SCR-4/community">
-      <ui-text-field data-state="default" kind="select" label="コミュニティ" placeholder="コミュニティを選ぶ"></ui-text-field>
-      <ui-text-field data-state="prefilled draft-restored ready title-too-long sending send-failed" kind="select" label="コミュニティ" value="c/自炊のコツ"></ui-text-field>
+      <ui-text-field data-state="default suggest-disabled" kind="select" label="コミュニティ" placeholder="コミュニティを選ぶ"></ui-text-field>
+      <ui-text-field data-state="prefilled draft-restored ready title-too-long sending send-failed suggesting suggested suggest-failed moderation-rejected body-too-long" kind="select" label="コミュニティ" value="c/自炊のコツ"></ui-text-field>
+      <div data-state="communities-loading" aria-busy="true"><ui-skeleton shape="row" count="1"></ui-skeleton></div>
+      <div data-state="communities-error" class="flex flex-col gap-2">
+        <ui-text-field kind="select" label="コミュニティ" placeholder="コミュニティを選ぶ" error="コミュニティを読み込めませんでした。"></ui-text-field>
+        <div><ui-button variant="secondary" size="sm" href="SCR-4.html?state=communities-error">再読み込み</ui-button></div>
+      </div>
+      <div data-state="no-communities"><ui-state-message action-label="探す" action-href="SCR-5.html">コミュニティがありません。探す画面で作れます</ui-state-message></div>
     </div>
 
     <div data-ui="SCR-4/title">
-      <ui-text-field data-state="default prefilled" label="タイトル" placeholder="タイトル" max="300" count="0"></ui-text-field>
-      <ui-text-field data-state="draft-restored ready sending send-failed" label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="14"></ui-text-field>
+      <ui-text-field data-state="default prefilled suggest-disabled communities-loading communities-error no-communities" label="タイトル" placeholder="タイトル" max="300" count="0"></ui-text-field>
+      <ui-text-field data-state="suggesting suggested suggest-failed" label="タイトル" placeholder="タイトル" max="300" count="0"></ui-text-field>
+      <ui-text-field data-state="draft-restored ready sending send-failed moderation-rejected body-too-long" label="タイトル" value="作り置きは何日まで大丈夫？" max="300" count="13"></ui-text-field>
       <ui-text-field data-state="title-too-long" label="タイトル" value="一人暮らし10年目、作り置きと冷凍のルールを全部書き出してみたら思ったより長くなったので……" max="300" count="312" error="タイトルは300字以内にしてください（あと12字減らす）"></ui-text-field>
     </div>
 
-    <div data-ui="SCR-4/body" data-rules="UI-2">
-      <ui-text-field data-state="default prefilled ready title-too-long" kind="textarea" label="本文（任意）" placeholder="本文（任意）"></ui-text-field>
-      <ui-text-field data-state="draft-restored sending send-failed" kind="textarea" label="本文（任意）" value="日曜にまとめて作っていますが、木曜あたりになると食べてよいのか心配になります。"></ui-text-field>
+    <div data-ui="SCR-4/title-suggest" data-rules="UI-39 UI-42 UI-49" class="flex flex-col gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <ui-button data-state="default prefilled ready title-too-long suggest-disabled communities-loading communities-error no-communities" variant="secondary" size="sm" disabled>AI で提案</ui-button>
+        <ui-button data-state="draft-restored sending send-failed suggest-failed moderation-rejected body-too-long" variant="secondary" size="sm" href="SCR-4.html?state=suggesting">AI で提案</ui-button>
+        <ui-button data-state="suggesting" variant="secondary" size="sm" busy disabled>AI で提案</ui-button>
+        <ui-button data-state="suggested" variant="secondary" size="sm" href="SCR-4.html?state=suggesting">AI で提案</ui-button>
+        <span data-state="default prefilled ready title-too-long suggest-disabled" class="text-sm text-ink-muted">本文を書くと、AI がタイトルを提案できます</span>
+      </div>
+      <div data-state="suggested" class="flex flex-col gap-2" role="list" aria-label="タイトルの案">
+        <div role="listitem"><a href="SCR-4.html?state=ready" class="flex min-h-11 items-start gap-2 rounded-md border border-line-soft bg-surface-raised px-3 py-2 text-base text-ink hover:border-line">
+          <ui-ai-badge class="mt-0.5 shrink-0"></ui-ai-badge><span>作り置きは冷蔵で何日もつ？みんなの目安を教えて</span>
+        </a></div>
+        <div role="listitem"><a href="SCR-4.html?state=ready" class="flex min-h-11 items-start gap-2 rounded-md border border-line-soft bg-surface-raised px-3 py-2 text-base text-ink hover:border-line">
+          <ui-ai-badge class="mt-0.5 shrink-0"></ui-ai-badge><span>作り置きの保存期間、冷蔵と冷凍で決めていること</span>
+        </a></div>
+      </div>
+    </div>
+
+    <div data-ui="SCR-4/body" data-rules="UI-2 UI-47">
+      <ui-text-field data-state="default prefilled ready title-too-long suggest-disabled communities-loading communities-error no-communities" kind="textarea" label="本文（任意）" placeholder="本文（任意）" max="5,000" count="0"></ui-text-field>
+      <ui-text-field data-state="draft-restored sending send-failed suggesting suggested suggest-failed moderation-rejected" kind="textarea" label="本文（任意）" value="日曜にまとめて作っていますが、木曜あたりになると食べてよいのか心配になります。" max="5,000" count="39"></ui-text-field>
+      <ui-text-field data-state="body-too-long" kind="textarea" label="本文（任意）" value="（とても長い本文）" max="5,000" count="5,020" error="本文は5,000字以内にしてください（あと20字減らす）"></ui-text-field>
     </div>
   </main>
 </body>
