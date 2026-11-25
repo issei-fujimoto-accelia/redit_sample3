@@ -37,6 +37,8 @@ IMPLEMENTATION_PLAN の W-19 を実装する。テストのレベルとファイ
 - TDD で進める（失敗するテスト、最小の実装、通過）。
 - サイドバーの参加中のコミュニティと未読数は `GET /api/me/communities` を使う
 
+- トーストと確認ダイアログの退出の動き（UI-32、CMP-10、CMP-17。duration-base、ease-in）は、表示を管理する仕組みで行う（027 からの持ち越し）
+
 ## Acceptance criteria
 
 - [ ] 固定データで画面の枠を表示できる
