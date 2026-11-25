@@ -7,6 +7,7 @@ import { comments, postComments } from "./routes/comments";
 import { communities } from "./routes/communities";
 import { me } from "./routes/me";
 import { communityPosts, homePosts, posts } from "./routes/posts";
+import { titles } from "./routes/titles";
 import { votes } from "./routes/votes";
 
 const app = new Hono<AppEnv>()
@@ -19,7 +20,8 @@ const app = new Hono<AppEnv>()
   .route("/posts/:id/comments", postComments)
   .route("/posts", posts)
   .route("/comments", comments)
-  .route("/votes", votes);
+  .route("/votes", votes)
+  .route("/title-suggestions", titles);
 
 app.notFound((c) => apiError(c, 404, "not_found", "見つかりません"));
 app.onError((err, c) => {
