@@ -1,6 +1,8 @@
 // ゲートウェイの前提を確かめる、ローカル専用の Worker（Issue 014、ARCHITECTURE 12節）。デプロイしない。
 // 使い方（apps/api で）：npx wrangler dev scripts/gateway-check.ts --env dev
 //   curl 'http://localhost:8787/?feature=ai_comment'
+//   切り分け：ルートを通さずにモデルを直接呼ぶ
+//   curl 'http://localhost:8787/?feature=ai_comment&model=@cf/openai/gpt-oss-20b'
 // 本物の Workers AI を呼ぶため、課金される。
 import { AI_FEATURES, type AiFeature } from "@board/shared";
 import { runAI } from "../src/ai";
@@ -21,6 +23,13 @@ export default {
     if (!AI_FEATURES.includes(feature)) return new Response("unknown feature", { status: 400 });
     const messages = [{ role: "user" as const, content: PROMPTS[feature] }];
     const ref = `check-${Date.now()}`;
+    // model を指定したときは、その機能のモデルの環境変数を差し替えて呼ぶ（切り分け用）
+    const model = url.searchParams.get("model");
+    if (model) {
+      const modelVar = { moderation: "MODEL_MODERATION", title: "MODEL_TITLE", summary: "MODEL_SUMMARY", ai_comment: "MODEL_AI_COMMENT" }[feature];
+      // バインディングを確実に引き継ぐため、元の env を prototype にする
+      env = Object.assign(Object.create(env), { [modelVar]: model }) as Cloudflare.Env;
+    }
     const result =
       feature === "summary"
         ? await runAI(env, feature, { messages }, { ref, cacheKey: `summary:${ref}:0` })
