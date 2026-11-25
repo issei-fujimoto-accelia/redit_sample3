@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: doing
 type: feature
 plan: [W-12]
 requirements: [FR-M-1, FR-M-2, FR-M-3, FR-M-4, FR-M-5, FR-M-6, FR-M-7, FR-M-8]
@@ -53,3 +53,21 @@ IMPLEMENTATION_PLAN の W-12 を実装する。テストのレベルとファイ
 - FR-M-6：非同期方式のとき、システムは投稿とコメントを未判定で保存して公開し、その後に判定する
 - FR-M-7：非同期方式で不適切と判定したとき、システムは投稿とコメントを非表示にする
 - FR-M-8：判定に失敗したとき、システムは投稿とコメントを受け付け、未判定の印を付ける
+
+## 上流への反映
+
+| 文書 | 反映内容 | 状態 |
+|---|---|---|
+| ARCHITECTURE.md 4.1節 | `sync` 以外は非同期方式。応答の読み方（分類は先頭の1つ、読めなければ失敗） | 反映済み |
+| API_SPEC.md 4節 | 分類の値と、分類がないときは `details` を省く | 反映済み |
+
+## 実装メモ
+
+- 判定は `src/ai/moderation.ts` の `moderate`（`runAI` の `moderation`）。投稿はタイトルと本文、コメントは本文を判定する。
+- 同期方式：判定の後に保存。不適切なら保存せず 422、失敗なら未判定で保存。
+- 非同期方式：未判定で保存して応答し、`waitUntil` で判定。不適切なら非表示にし、コメントなら数を数え直す。失敗なら未判定のまま。
+- 応答の読み方：`safe`、`unsafe` と分類、構造化した応答（`{ safe, categories }`）。ほかは失敗。
+- テストの道具：`call` は既定で「すべて safe」の差し替えの AI を使い、`waitUntil` の完了まで待つ（`test/api.ts` の `defaultEnv`、`withEnv`）。
+- テスト：`moderation.test.ts`（FR-M、AC-11、AC-12 の13件）
+- レビュー：`docs/work/reviews/2026-11-25-issue-020.md`
+- 残り：人の確認（本物の llama-guard の応答の形）。確認したら受け入れ条件をチェックして完了にする。

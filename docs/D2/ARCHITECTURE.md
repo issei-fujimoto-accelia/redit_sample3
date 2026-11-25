@@ -66,7 +66,8 @@ sequenceDiagram
   end
 ```
 
-- 方式は `MODERATION_MODE`（`sync` / `async`）で切り替える（FR-M-2）。
+- 方式は `MODERATION_MODE`（`sync` / `async`）で切り替える（FR-M-2）。`sync` 以外の値は非同期方式として扱う。
+- 判定は llama-guard の応答（`safe`、または `unsafe` と分類）を読む。分類が複数なら先頭の1つを使う。読めない応答は判定の失敗として扱う（FR-M-8）。
 - 非同期方式の判定の待ちと失敗は、どちらも未判定として表示する（FR-M-6、FR-M-8、ADR-6）。
 
 ### 4.2 タイトル提案

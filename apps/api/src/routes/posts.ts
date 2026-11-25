@@ -2,6 +2,7 @@
 import { LIMITS } from "@board/shared";
 import { Hono } from "hono";
 import { z } from "zod";
+import { isSync, moderate } from "../ai/moderation";
 import { commentTree } from "../lib/comments";
 import { findCommunity, VISIBLE_POST } from "../lib/communities";
 import { apiError } from "../lib/errors";
@@ -43,16 +44,39 @@ export const communityPosts = new Hono<AppEnv>()
     }
     const { title, body } = c.req.valid("json");
     const id = crypto.randomUUID();
+    const text = body ? `${title}\n\n${body}` : title; // タイトルと本文を判定する（FR-M-1）
+    let status: "pending" | "passed" = "pending";
+    let logId: string | null = null;
+    if (isSync(c.env)) {
+      // 同期方式：判定が済んでから保存する（FR-M-3）。失敗は未判定で受け付ける（FR-M-8）
+      const verdict = await moderate(c.env, text, id);
+      if (verdict.status === "rejected") {
+        const details = verdict.category ? [{ category: verdict.category }] : undefined;
+        return apiError(c, 422, "moderation_rejected", "この内容は投稿できませんでした", details);
+      }
+      status = verdict.status === "passed" ? "passed" : "pending";
+      logId = verdict.logId;
+    }
     const now = Date.now();
-    // モデレーションは 020 で足す。それまでは判定済みとして保存する
     await c.env.DB.batch([
       c.env.DB.prepare(
-        `INSERT INTO posts (id, community_id, author_id, title, body, moderation_status, created_at)
-         VALUES (?, ?, ?, ?, ?, 'passed', ?)`,
-      ).bind(id, communityId, c.var.user, title, body, now),
+        `INSERT INTO posts (id, community_id, author_id, title, body, moderation_status, moderation_log_id, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(id, communityId, c.var.user, title, body, status, logId, now),
       // 作成者には既読として扱う（FR-R-7）
       markRead(c.env.DB, c.var.user, id, now),
     ]);
+    if (!isSync(c.env)) {
+      // 非同期方式：未判定で公開し、応答の後に判定する。不適切なら非表示（FR-M-6, FR-M-7, ADR-6）
+      c.executionCtx.waitUntil(
+        moderate(c.env, text, id).then(async (verdict) => {
+          if (verdict.status === "failed") return; // 未判定のまま残す（FR-M-8）
+          await c.env.DB.prepare("UPDATE posts SET moderation_status = ?, moderation_log_id = ? WHERE id = ?")
+            .bind(verdict.status === "passed" ? "passed" : "hidden", verdict.logId, id)
+            .run();
+        }),
+      );
+    }
     return c.json((await findPost(c.env.DB, c.var.user, id))!.post, 201);
   });
 

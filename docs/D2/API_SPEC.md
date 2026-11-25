@@ -171,6 +171,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 - 応答 201：`Post`
 - エラー：400 `validation_error`、404、422 `moderation_rejected`
 - 422 の `details` に `{ "category": "<判定の分類>" }` を入れる。SPA は分類を文言に置き換えて表示する（FR-M-5）
+- 分類は llama-guard の分類（`S1`〜`S14`）の先頭の1つ。分類が返らなかったときは `details` を省く
 
 ### `GET /api/posts/:id`
 

@@ -2,6 +2,7 @@
 import { LIMITS } from "@board/shared";
 import { Hono } from "hono";
 import { z } from "zod";
+import { isSync, moderate } from "../ai/moderation";
 import { findComment, recountComments, VISIBLE_COMMENT } from "../lib/comments";
 import { VISIBLE_POST } from "../lib/communities";
 import { apiError } from "../lib/errors";
@@ -31,16 +32,42 @@ export const postComments = new Hono<AppEnv>().post("/", validate("json", create
     depth = parent.depth + 1; // 深さの上限は設けない（FR-K-6）
   }
   const id = crypto.randomUUID();
-  // モデレーションは 020、AI コメントは 023 で足す。それまでは判定済みとして保存する
+  let status: "pending" | "passed" = "pending";
+  let logId: string | null = null;
+  if (isSync(c.env)) {
+    // 同期方式：判定が済んでから保存する（FR-M-3）。失敗は未判定で受け付ける（FR-M-8）
+    const verdict = await moderate(c.env, body, id);
+    if (verdict.status === "rejected") {
+      const details = verdict.category ? [{ category: verdict.category }] : undefined;
+      return apiError(c, 422, "moderation_rejected", "この内容は送信できませんでした", details);
+    }
+    status = verdict.status === "passed" ? "passed" : "pending";
+    logId = verdict.logId;
+  }
+  // AI コメントは 023 で足す
   await db.batch([
     db
       .prepare(
-        `INSERT INTO comments (id, post_id, parent_id, depth, author_id, body, moderation_status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'passed', ?)`,
+        `INSERT INTO comments (id, post_id, parent_id, depth, author_id, body, moderation_status, moderation_log_id, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .bind(id, postId, parentId, depth, c.var.user, body, Date.now()),
+      .bind(id, postId, parentId, depth, c.var.user, body, status, logId, Date.now()),
     recountComments(db, postId),
   ]);
+  if (!isSync(c.env)) {
+    // 非同期方式：未判定で公開し、応答の後に判定する。不適切なら非表示にして数え直す（FR-M-6, FR-M-7）
+    c.executionCtx.waitUntil(
+      moderate(c.env, body, id).then(async (verdict) => {
+        if (verdict.status === "failed") return; // 未判定のまま残す（FR-M-8）
+        await db.batch([
+          db
+            .prepare("UPDATE comments SET moderation_status = ?, moderation_log_id = ? WHERE id = ?")
+            .bind(verdict.status === "passed" ? "passed" : "hidden", verdict.logId, id),
+          recountComments(db, postId),
+        ]);
+      }),
+    );
+  }
   return c.json({ comment: (await findComment(db, c.var.user, id))!, aiRequested: false }, 201);
 });
 

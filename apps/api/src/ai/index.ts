@@ -30,6 +30,8 @@ const toText = (output: unknown): string | null => {
   if (output && typeof output === "object") {
     const o = output as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
     if (typeof o.response === "string") return o.response;
+    // 判定のモデルが構造化した応答（例：{ safe, categories }）を返すときは JSON の文字列にする
+    if (o.response && typeof o.response === "object") return JSON.stringify(o.response);
     const content = o.choices?.[0]?.message?.content;
     if (typeof content === "string") return content;
   }
