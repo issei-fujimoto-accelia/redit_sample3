@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-16]
 requirements: [FR-A-8, NFR-12]
@@ -39,9 +39,9 @@ IMPLEMENTATION_PLAN の W-16 を実装する。テストのレベルとファイ
 
 ## Acceptance criteria
 
-- [ ] AC-13：Workers AI を呼べない状態でも、投稿、コメント、投票ができる
-- [ ] ARCHITECTURE 12節の3の結果を記録した
-- [ ] `npm test` が通る
+- [x] AC-13：Workers AI を呼べない状態でも、投稿、コメント、投票ができる
+- [x] ARCHITECTURE 12節の3の結果を記録した
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -55,4 +55,4 @@ IMPLEMENTATION_PLAN の W-16 を実装する。テストのレベルとファイ
 - テストの道具の `withEnv` が、代入で共有の env のバインディングを書き換えていたので、`defineProperty` で定義するように直した。`scripts/gateway-check.ts` の同じ書き方も直した。
 - テスト：`votes.test.ts`（FR-A-8 の3件）、`ai-failure.test.ts`（NFR-12、AC-13 の6件）
 - レビュー：`docs/work/reviews/2026-11-25-issue-024.md`
-- 残り：人の確認（連続して AI を呼び、12節の3 を確かめる）。
+- 人の確認：`docs/work/verify/2026-11-25-ai-features.md`（2026-11-25、ユーザー）

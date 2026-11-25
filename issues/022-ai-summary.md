@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-14]
 requirements: [FR-S-1, FR-S-2, NFR-11]
@@ -35,8 +35,8 @@ IMPLEMENTATION_PLAN の W-14 を実装する。テストのレベルとファイ
 
 ## Acceptance criteria
 
-- [ ] モデルの応答の形の確認を `docs/work/verify/` に記録した
-- [ ] `npm test` が通る
+- [x] モデルの応答の形の確認を `docs/work/verify/` に記録した
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -57,4 +57,4 @@ IMPLEMENTATION_PLAN の W-14 を実装する。テストのレベルとファイ
 - 失敗、または空の応答なら null（FR-S-2）。
 - テスト：`summary.test.ts`（FR-S-1、FR-S-2、NFR-11 の5件）
 - レビュー：`docs/work/reviews/2026-11-25-issue-022.md`
-- 残り：人の確認（本物のモデルの応答の形）。AC-6、AC-7 は 036 で確かめる。
+- 人の確認：`docs/work/verify/2026-11-25-ai-features.md`（2026-11-25、ユーザー）

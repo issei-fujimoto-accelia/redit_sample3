@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-12]
 requirements: [FR-M-1, FR-M-2, FR-M-3, FR-M-4, FR-M-5, FR-M-6, FR-M-7, FR-M-8]
@@ -38,10 +38,10 @@ IMPLEMENTATION_PLAN の W-12 を実装する。テストのレベルとファイ
 
 ## Acceptance criteria
 
-- [ ] AC-11：同期方式で不適切な投稿を作ると、投稿は保存されず、拒否の理由が表示される
-- [ ] AC-12：非同期方式で不適切な投稿を作ると、投稿は一度公開され、判定の後に非表示になる
-- [ ] モデルの応答の形の確認を `docs/work/verify/` に記録した
-- [ ] `npm test` が通る
+- [x] AC-11：同期方式で不適切な投稿を作ると、投稿は保存されず、拒否の理由が表示される
+- [x] AC-12：非同期方式で不適切な投稿を作ると、投稿は一度公開され、判定の後に非表示になる
+- [x] モデルの応答の形の確認を `docs/work/verify/` に記録した
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -70,4 +70,4 @@ IMPLEMENTATION_PLAN の W-12 を実装する。テストのレベルとファイ
 - テストの道具：`call` は既定で「すべて safe」の差し替えの AI を使い、`waitUntil` の完了まで待つ（`test/api.ts` の `defaultEnv`、`withEnv`）。
 - テスト：`moderation.test.ts`（FR-M、AC-11、AC-12 の13件）
 - レビュー：`docs/work/reviews/2026-11-25-issue-020.md`
-- 残り：人の確認（本物の llama-guard の応答の形）。確認したら受け入れ条件をチェックして完了にする。
+- 人の確認：`docs/work/verify/2026-11-25-ai-features.md`（2026-11-25、ユーザー）

@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-15]
 requirements: [FR-A-1, FR-A-3, FR-A-4, FR-A-5, FR-A-7, FR-A-9]
@@ -36,9 +36,9 @@ IMPLEMENTATION_PLAN の W-15 を実装する。テストのレベルとファイ
 
 ## Acceptance criteria
 
-- [ ] ARCHITECTURE 12節の5の結果を記録した
-- [ ] モデルの応答の形の確認を `docs/work/verify/` に記録した
-- [ ] `npm test` が通る
+- [x] ARCHITECTURE 12節の5の結果を記録した
+- [x] モデルの応答の形の確認を `docs/work/verify/` に記録した
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -64,4 +64,4 @@ IMPLEMENTATION_PLAN の W-15 を実装する。テストのレベルとファイ
 - 非同期方式では、判定の後に AI コメントを作る（並列にしない）。不適切と判定したら作らない。この修正はレビューの後、024 のブランチで行った。
 - テスト：`ai-comment.test.ts`（FR-A-1、FR-A-3、FR-A-4、FR-A-5、FR-A-7、FR-A-9 の10件）
 - レビュー：`docs/work/reviews/2026-11-25-issue-023.md`
-- 残り：人の確認（本物のルートで AI コメントを作り、12節の5 を確かめる）。
+- 人の確認：`docs/work/verify/2026-11-25-ai-features.md`（2026-11-25、ユーザー）

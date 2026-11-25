@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-13]
 requirements: [FR-T-1, FR-T-3]
@@ -35,8 +35,8 @@ IMPLEMENTATION_PLAN の W-13 を実装する。テストのレベルとファイ
 
 ## Acceptance criteria
 
-- [ ] モデルの応答の形の確認を `docs/work/verify/` に記録した
-- [ ] `npm test` が通る
+- [x] モデルの応答の形の確認を `docs/work/verify/` に記録した
+- [x] `npm test` が通る
 
 ## Tests
 
@@ -56,4 +56,5 @@ IMPLEMENTATION_PLAN の W-13 を実装する。テストのレベルとファイ
 - API は案を1つ返す。モックの SCR-4 は案を2つ並べているので、033 で照合するときに扱いを決める。
 - テスト：`title.test.ts`（FR-T-1、FR-T-3 の4件）
 - レビュー：`docs/work/reviews/2026-11-25-issue-021.md`
-- 残り：人の確認（本物のモデルの応答の形）。
+- 人の確認：`docs/work/verify/2026-11-25-ai-features.md`（2026-11-25、ユーザー）
+- 本物のモデル（llama-3.2-3b）は、タイトルの代わりに長い文と説明を返すことがあった。最初の行を300字に収めて返すが、案として長すぎる。プロンプトかモデルの見直しを 033 の画面の確認で判断する。
