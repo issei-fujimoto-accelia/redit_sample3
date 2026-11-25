@@ -144,6 +144,7 @@ describe("AI の呼び出しの場所（ADR-5）", () => {
     const src = join(import.meta.dirname, "../src");
     const files = readdirSync(src, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".ts"));
     const users = files.filter((f) => /\.AI\b/.test(readFileSync(join(src, f), "utf8")));
-    expect(users.map((f) => f.split("\\").join("/"))).toEqual(["ai/index.ts"]);
+    expect(users.map((f) => f.split("\\").join("/")).every((f) => f.startsWith("ai/"))).toBe(true);
+    expect(users.length).toBeGreaterThan(0);
   });
 });

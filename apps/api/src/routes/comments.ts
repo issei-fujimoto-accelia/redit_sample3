@@ -2,6 +2,7 @@
 import { LIMITS } from "@board/shared";
 import { Hono } from "hono";
 import { z } from "zod";
+import { createAiComment, mentionsAi } from "../ai/comment";
 import { isSync, moderate } from "../ai/moderation";
 import { findComment, recountComments, VISIBLE_COMMENT } from "../lib/comments";
 import { VISIBLE_POST } from "../lib/communities";
@@ -18,7 +19,10 @@ const createBody = z.object({
 export const postComments = new Hono<AppEnv>().post("/", validate("json", createBody), async (c) => {
   const postId = c.req.param("id")!;
   const db = c.env.DB;
-  const post = await db.prepare(`SELECT p.id FROM posts p WHERE p.id = ? AND ${VISIBLE_POST}`).bind(postId).first();
+  const post = await db
+    .prepare(`SELECT p.id, p.title, p.body FROM posts p WHERE p.id = ? AND ${VISIBLE_POST}`)
+    .bind(postId)
+    .first<{ id: string; title: string; body: string }>();
   if (!post) return apiError(c, 404, "not_found", "投稿が見つかりません");
   const { body, parentId } = c.req.valid("json");
   let depth = 1;
@@ -44,7 +48,6 @@ export const postComments = new Hono<AppEnv>().post("/", validate("json", create
     status = verdict.status === "passed" ? "passed" : "pending";
     logId = verdict.logId;
   }
-  // AI コメントは 023 で足す
   await db.batch([
     db
       .prepare(
@@ -68,7 +71,14 @@ export const postComments = new Hono<AppEnv>().post("/", validate("json", create
       }),
     );
   }
-  return c.json({ comment: (await findComment(db, c.var.user, id))!, aiRequested: false }, 201);
+  // 「@ai」を含むなら、応答の後に AI コメントを作る（FR-A-1, FR-A-3, ADR-6）
+  const aiRequested = mentionsAi(body);
+  if (aiRequested) {
+    c.executionCtx.waitUntil(
+      createAiComment(c.env, { postId, postTitle: post.title, postBody: post.body, commentId: id, depth, body }),
+    );
+  }
+  return c.json({ comment: (await findComment(db, c.var.user, id))!, aiRequested }, 201);
 });
 
 /** /api/comments/:id */
