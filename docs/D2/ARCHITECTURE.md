@@ -135,6 +135,7 @@ sequenceDiagram
 
 - モデルを変えるときは、環境変数を変えて再デプロイする（NFR-8）。
 - 入力は、どの機能も OpenAI chat completions の `messages` の形にそろえる。
+- `ai_comment` は、入力に `chat_template_kwargs: { enable_thinking: false }` を足し、推論モデルに推論を止めさせる（7.3節）。
 - 応答の形はモデルで違うため、`ai` モジュールで文字列に正規化する。
 
 ### 7.2 メタデータ
@@ -156,7 +157,7 @@ sequenceDiagram
 |---|---|
 | Rate Limit | 件数で数える。キーなし（全員で共有）。60秒に5件まで |
 | Model（上限の内側、success） | `@cf/qwen/qwen3.8-27b`。失敗したら下のモデルへ |
-| Model（上限の外側、fallback） | `@cf/openai/gpt-oss-20b` |
+| Model（上限の外側、fallback） | `@cf/zai-org/glm-4.7-flash`。推論を止めて呼ぶ（7.1節） |
 
 - モデルはルートの Model ノードで選べるものから選んだ（2026-11-25、無料プラン）。`@cf/meta/llama-3.2-3b-instruct` は Model ノードで ID の誤りと表示され、`@cf/deepseek-ai/deepseek-v4.1-flash-1017` は無料プランで使えなかった。
 
