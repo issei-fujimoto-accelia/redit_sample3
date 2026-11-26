@@ -111,7 +111,7 @@ defineComponent("ui-post-card", {
         <a href="${esc(a.href)}" class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm text-ink-muted hover:bg-surface-subtle tabular-nums">
           ${ICON.comment}<span>${esc(a.comments)}<span class="sr-only">件のコメント</span></span>
         </a>
-        ${a.newComments ? `<ui-new-badge class="ml-3 md:ml-0" count="${esc(a.newComments)}"></ui-new-badge>` : ""}
+        ${a.newComments ? `<ui-new-badge class="mb-2 ml-3 md:mb-0 md:ml-0" count="${esc(a.newComments)}"></ui-new-badge>` : ""}
       </div>
     </article>`;
   },
@@ -211,8 +211,8 @@ defineComponent("ui-sidebar", {
     const link = (key, href, icon, label) =>
       `<a href="${base}${href}" ${cur === key ? 'aria-current="page"' : ""} class="flex min-h-11 items-center gap-3 rounded-md px-3 ${cur === key ? SIDE_ITEM.on : SIDE_ITEM.off}">${icon}${label}</a>`;
     const list = (a.empty !== undefined)
-      ? `<p class="px-3 text-sm text-ink-muted text-pretty">参加中のコミュニティはありません</p>`
-      : SIDEBAR_COMMUNITIES.map(([name, count]) => [name, (a.read !== undefined) ? 0 : count]).map(([name, n]) => `
+      ? `<p class="px-3 text-sm text-ink-muted text-pretty [word-break:auto-phrase]">参加中のコミュニティはありません</p>`
+      : SIDEBAR_COMMUNITIES.filter(([name]) => name !== a.without).map(([name, count]) => [name, (a.read !== undefined) ? 0 : count]).map(([name, n]) => `
         <a href="${base}SCR-2.html" ${cur === name ? 'aria-current="page"' : ""} class="flex min-h-11 items-center gap-2 rounded-md px-3 ${cur === name ? SIDE_ITEM.on : SIDE_ITEM.off}">
           <span class="min-w-0 flex-1 truncate">c/${name}</span>
           ${n ? `<span class="inline-flex items-center gap-1 text-sm font-bold text-primary tabular-nums"><span class="size-2 rounded-full bg-heat" aria-hidden="true"></span>${n > 99 ? "99+" : n}<span class="sr-only">件の未読</span></span>` : ""}
@@ -236,7 +236,7 @@ defineComponent("ui-toast", {
     return `
     <div role="${error ? "alert" : "status"}"
       class="fixed inset-x-4 bottom-20 z-(--z-toast) mx-auto flex min-h-12 max-w-sm items-center gap-3 rounded-md bg-toast px-4 py-3 text-sm text-ink-inverse shadow-raised lg:bottom-6">
-      ${error ? ICON.alert : ""}<span data-ui="CMP-10/message" class="line-clamp-2 text-pretty">${content}</span>
+      ${error ? ICON.alert : ""}<span data-ui="CMP-10/message" class="line-clamp-2 text-pretty [word-break:auto-phrase]">${content}</span>
     </div>`;
   },
 });
@@ -259,7 +259,7 @@ defineComponent("ui-state-message", {
     const pad = tone === "done" ? "py-3" : "px-6 py-10";
     return `
     <div role="${tone === "error" ? "alert" : "status"}" class="flex flex-col items-center gap-4 rounded-md text-center ${pad} ${STATE_TONE[tone]}">
-      <p data-ui="CMP-11/message" class="flex max-w-measure items-center gap-2 text-base">${icon}<span class="text-pretty">${content}</span></p>${btn}
+      <p data-ui="CMP-11/message" class="flex max-w-measure items-center gap-2 text-base">${icon}<span class="text-pretty [word-break:auto-phrase]">${content}</span></p>${btn}
     </div>`;
   },
 });

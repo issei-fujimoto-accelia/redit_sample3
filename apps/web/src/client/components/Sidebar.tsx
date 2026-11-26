@@ -3,12 +3,12 @@ import type { Child } from "hono/jsx";
 import { paths } from "../routes";
 import { Icon } from "./icons";
 
-export type SidebarCommunity = { name: string; unreadCount: number };
+export type SidebarCommunity = { id: string; name: string; unreadCount: number };
 
 const ON = "bg-surface-subtle font-bold text-ink";
 const OFF = "text-ink hover:bg-surface-subtle";
 
-/** current は "home"、"explore"、またはコミュニティ名 */
+/** current は "home"、"explore"、またはコミュニティの id */
 /** communities が null のとき（読み込み中、失敗）は一覧を出さない */
 export const Sidebar = ({ current = "home", communities }: { current?: string; communities: SidebarCommunity[] | null }) => {
   const link = (key: string, href: string, icon: Child, label: string) => (
@@ -26,13 +26,14 @@ export const Sidebar = ({ current = "home", communities }: { current?: string; c
       <div data-ui="CMP-9/communities" class="mt-4 flex flex-col gap-1 border-t border-line-soft pt-4">
         <p class="px-3 pb-1 text-xs font-bold text-ink-muted">参加中</p>
         {communities === null ? null : communities.length === 0 ? (
-          <p class="px-3 text-sm text-ink-muted text-pretty">参加中のコミュニティはありません</p>
+          <p class="px-3 text-sm text-ink-muted text-pretty [word-break:auto-phrase]">参加中のコミュニティはありません</p>
         ) : (
-          communities.map(({ name, unreadCount }) => (
+          communities.map(({ id, name, unreadCount }) => (
             <a
-              href={paths.community(name)}
-              aria-current={current === name ? "page" : undefined}
-              class={`flex min-h-11 items-center gap-2 rounded-md px-3 ${current === name ? ON : OFF}`}
+              key={id}
+              href={paths.community(id)}
+              aria-current={current === id ? "page" : undefined}
+              class={`flex min-h-11 items-center gap-2 rounded-md px-3 ${current === id ? ON : OFF}`}
             >
               <span class="min-w-0 flex-1 truncate">c/{name}</span>
               {unreadCount > 0 && (

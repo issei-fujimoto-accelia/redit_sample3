@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 |---|---|
 | 要件 | FR-P-3, FR-P-4, FR-P-5, FR-V-1, FR-R-1, FR-A-8, FR-K-1, FR-K-2, FR-K-4, FR-K-5, FR-K-6, FR-R-3, FR-R-6, FR-S-1, FR-S-2, FR-A-1, FR-A-6, FR-A-9, FR-M-5, FR-M-8 |
-| 実装ルート | `/c/:name/p/:id`（固定データ：`/c/demo/p/1?state=default`） |
+| 実装ルート | `/c/:communityId/p/:id`（固定データ：`/c/demo/p/1?state=default`） |
 | 関わるシナリオ | FLW-1（手順2）、FLW-3（手順1、2、3）、FLW-4（完了後）、FLW-6、FLW-8 |
 
 ## 入口と出口

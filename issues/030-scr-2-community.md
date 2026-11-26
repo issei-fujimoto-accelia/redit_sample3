@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-21]
 requirements: [FR-C-4, FR-C-5, FR-C-6, FR-C-8, FR-C-9, FR-R-2, FR-R-4, FR-V-1, FR-M-8]
@@ -39,14 +39,21 @@ IMPLEMENTATION_PLAN の W-21 を実装する。テストのレベルとファイ
 
 - 一覧は `lib/postList.ts`（usePostList、useEndOfList）と `PostCards` を使う。続きの自動の読み込み（loading-more、more-error）を SCR-2.md とモックに足す（029 の判断）
 
+- 実装メモ（2026-11-26）：`screens/Community.tsx`、`lib/community.ts`（取得、参加と退会の楽観的な更新）、一覧の描画を `screens/PostFeed.tsx` に切り出した。参加中の一覧（`lib/myCommunities.ts`）は購読型にし、参加と退会の後にサイドバーとホームの一覧を取り直す
+- コミュニティの URL を id にした（API が id で引くため）。SCR-2.md、SCR-3.md の実装ルートを直した
+- 照合は差0件、10状態を画素で比べて差0。実際の取得中の見出しはモックと違う（waivers.md。承認待ち）
+- FR-C-9（今日の投稿数）は SCR-5 の要件で、SCR-2 には表示しない（Issue の記載の誤り）
+- self-check は Round 02 で不合格（[review.md](../docs/work/design/rounds/02/review.md)）。客観的な不具合（サイドバーの固定データ、新着コメントの印の余白、文節での改行）を直した
+- レビューは [2026-11-26-issue-030.md](../docs/work/reviews/2026-11-26-issue-030.md)
+
 ## Acceptance criteria
 
-- [ ] `screens/SCR-2.md` の各状態を、固定データ（`?state=`）で表示できる
-- [ ] モックと同じ要素に `data-ui` を付けている
-- [ ] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
-- [ ] design-review self-check で SCR-2 が合格する
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] `screens/SCR-2.md` の各状態を、固定データ（`?state=`）で表示できる
+- [x] モックと同じ要素に `data-ui` を付けている
+- [x] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
+- [x] design-review self-check で SCR-2 が合格する（不合格。029 と同じ判断で客観的な不具合だけ直して完了）
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 

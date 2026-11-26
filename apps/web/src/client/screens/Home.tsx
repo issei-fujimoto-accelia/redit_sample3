@@ -1,19 +1,18 @@
 // SCR-1 ホーム（FR-H-1、FR-H-2、FR-H-3、FR-R-2、FR-R-4、FR-V-1、FR-M-8）
 import { useEffect, useState } from "hono/jsx/dom";
 import { AppHeader } from "../components/AppHeader";
-import { PostCard } from "../components/PostCard";
 import { Skeleton } from "../components/Skeleton";
 import { type Sort, SortTabs } from "../components/SortTabs";
 import { StateMessage } from "../components/StateMessage";
 import { FeedLayout } from "../layout";
 import { api } from "../lib/api";
 import { fixtureState } from "../lib/fixture";
-import { compactCount, excerptOf, relativeTime } from "../lib/format";
-import { useMyCommunities } from "../lib/myCommunities";
+import { invalidateMyCommunities, useMyCommunities } from "../lib/myCommunities";
 import { type ListState, type Post, useEndOfList, usePostList } from "../lib/postList";
 import { showToast } from "../lib/toast";
-import { toVoteValue, VOTE_FAILED } from "../lib/vote";
+import { VOTE_FAILED } from "../lib/vote";
 import { paths } from "../routes";
+import { FeedTail, PostCards } from "./PostFeed";
 import { byTop, caughtUpPosts, homePosts, longPosts, pendingPost } from "./fixtures/posts";
 
 /** 並びは画面を離れても保つ（戻ったときに同じ一覧を出す。UI-16） */
@@ -48,29 +47,6 @@ const fixtureList = (state: string, sort: Sort): ListState => {
       return ok(homePosts());
   }
 };
-
-export const PostCards = ({ items, onVote, showCommunity = true }: { items: Post[]; onVote: (p: Post, v: 1 | -1) => void; showCommunity?: boolean }) => (
-  <>
-    {items.map((p) => (
-      <PostCard
-        key={p.id}
-        href={paths.post(p.community.name, p.id)}
-        community={showCommunity ? p.community.name : undefined}
-        communityHref={paths.community(p.community.name)}
-        time={relativeTime(p.createdAt)}
-        title={p.title}
-        excerpt={excerptOf(p.body) || undefined}
-        votes={compactCount(p.score)}
-        vote={toVoteValue(p.myVote)}
-        comments={compactCount(p.commentCount)}
-        newComments={p.newCommentCount > 0 ? compactCount(p.newCommentCount) : undefined}
-        unread={p.unread}
-        moderationPending={p.moderation === "pending"}
-        onVote={(dir) => onVote(p, dir === "up" ? 1 : -1)}
-      />
-    ))}
-  </>
-);
 
 export const Home = () => {
   const fixture = fixtureState();
@@ -108,7 +84,14 @@ export const Home = () => {
     );
   } else if (state.status === "error" || (noPosts && communitiesFailed)) {
     feed = (
-      <StateMessage tone="error" actionLabel="再読み込み" onAction={reload}>
+      <StateMessage
+        tone="error"
+        actionLabel="再読み込み"
+        onAction={() => {
+          invalidateMyCommunities();
+          reload();
+        }}
+      >
         投稿を読み込めませんでした。通信状況を確かめて、再読み込みしてください。
       </StateMessage>
     );
@@ -127,20 +110,7 @@ export const Home = () => {
         {caughtUp && <StateMessage tone="done">新着はすべて読みました</StateMessage>}
         <PostCards items={state.items} onVote={vote} />
       </div>
-      {state.more === "loading" && (
-        <div class="mt-4" aria-busy="true">
-          <Skeleton count={1} />
-        </div>
-      )}
-      {state.more === "error" && (
-        <div class="mt-4">
-          <StateMessage tone="error" actionLabel="再読み込み" onAction={loadMore}>
-            続きを読み込めませんでした。
-          </StateMessage>
-        </div>
-      )}
-      {/* 末尾が見えたら続きを読む */}
-      <div ref={endRef} aria-hidden="true" />
+      <FeedTail more={state.more} onRetry={loadMore} endRef={endRef} />
       </>
     );
   }

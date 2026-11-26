@@ -3,7 +3,8 @@ import { render } from "hono/jsx/dom";
 import { matchRoute, type Route, startRouter, useLocation } from "./lib/router";
 import { ToastHost } from "./lib/toast";
 import { Home } from "./screens/Home";
-import { NotFound, Scr2, Scr3, Scr4, Scr5, Scr6 } from "./screens/placeholders";
+import { Community } from "./screens/Community";
+import { NotFound, Scr3, Scr4, Scr5, Scr6 } from "./screens/placeholders";
 import "./styles/app.css";
 
 const Screen = ({ route }: { route: Route }) => {
@@ -11,9 +12,9 @@ const Screen = ({ route }: { route: Route }) => {
     case "SCR-1":
       return <Home />;
     case "SCR-2":
-      return <Scr2 name={route.name} />;
+      return <Community key={route.communityId} communityId={route.communityId} />;
     case "SCR-3":
-      return <Scr3 name={route.name} id={route.id} />;
+      return <Scr3 communityId={route.communityId} id={route.id} />;
     case "SCR-4":
       return <Scr4 />;
     case "SCR-5":

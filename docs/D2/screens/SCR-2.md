@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 |---|---|
 | 要件 | FR-C-4, FR-C-5, FR-C-6, FR-C-8, FR-R-2, FR-R-4, FR-V-1, FR-M-8 |
-| 実装ルート | `/c/:name`（固定データ：`/c/demo?state=default`） |
+| 実装ルート | `/c/:id`（コミュニティの id。API が id で引くため。固定データ：`/c/demo?state=default`） |
 | 関わるシナリオ | FLW-5（参加の別経路） |
 
 ## 入口と出口
@@ -51,14 +51,16 @@
 
 | 状態 | きっかけ（固定データの条件） | 表示の違い |
 |---|---|---|
-| default | 参加中、投稿10件 | about は「参加中」 |
-| not-joined | 未参加 | about は「参加」を主要操作として示す |
+| default | 参加中、投稿6件 | about は「参加中」 |
+| not-joined | 未参加 | about は「参加」を主要操作として示す。サイドバーの参加中にこのコミュニティを出さない |
 | loading | 取得中 | about と feed に仮表示 |
-| empty | 投稿が0件 | feed の代わりに説明と「最初の投稿をする」 |
+| empty | 投稿が0件 | feed の代わりに説明と「最初の投稿をする」。サイドバーの未読数は0 |
 | error | 取得に失敗した | feed の代わりにエラー文と「再読み込み」 |
 | moderation-pending | 判定がまだの投稿がある | その投稿カードに未判定の印（UI-44） |
 | leave-failed | 退会の送信に失敗した | 「参加中」に戻し、toast を表示 |
 | join-failed | 参加の送信に失敗した | 「参加」に戻し、toast を表示 |
+| loading-more | 一覧の末尾まで読み、続きを取得中 | feed の末尾に投稿カードの形の仮表示を1件（SCR-1 と同じ） |
+| more-error | 続きの取得に失敗した | feed の末尾にエラー文と「再読み込み」（SCR-1 と同じ） |
 
 該当なし：入力エラー（入力がない画面のため）、極端なデータ（SCR-1 の long と同じ投稿カードで扱うため）
 
@@ -70,6 +72,7 @@
 | 押す | SCR-2/about の「参加中」 | すぐ「参加」に戻り、退会する（UI-46） | ― | duration-fast、ease-out |
 | 押す | SCR-2/feed の投稿カード | 押下の表示 | SCR-3 | duration-page、ease-out（前進。UI-31） |
 | 押す | SCR-2/feed の投票 | 弾んで色が変わり、数が変わる | ― | duration-bounce、ease-spring（UI-29） |
+| スクロール | SCR-2/feed の末尾 | 続きの20件を末尾に足す（自動。失敗したら止め、「再読み込み」を待つ） | ― | なし |
 | 押す | SCR-2/header・SCR-2/tabbar の「投稿」 | 押下の表示 | SCR-4 | duration-page、下から出る（UI-31） |
 | 戻る | SCR-2/header の戻る、ブラウザの戻る | ― | SCR-1 | duration-page、ease-in（後退。UI-31） |
 
@@ -88,4 +91,6 @@
 | トースト | join-failed | 参加できませんでした。もう一度お試しください。 |
 | ラベル | SCR-2/about | 参加中（読み上げで「押すと退会」を補う） |
 | トースト | leave-failed | 退会できませんでした。もう一度お試しください。 |
+| エラー | more-error | 続きを読み込めませんでした。 |
+| ボタン | more-error | 再読み込み |
 | トースト | 投稿の削除後 | 投稿を削除しました |

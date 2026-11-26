@@ -49,9 +49,9 @@ const LiveSort = ({ value }: { value?: Sort }) => {
 };
 
 const SIDEBAR = [
-  { name: "ねこ部", unreadCount: 3 },
-  { name: "自炊のコツ", unreadCount: 12 },
-  { name: "週末キャンプ", unreadCount: 0 },
+  { id: "seed-cats", name: "ねこ部", unreadCount: 3 },
+  { id: "seed-cooking", name: "自炊のコツ", unreadCount: 12 },
+  { id: "seed-camp", name: "週末キャンプ", unreadCount: 0 },
 ];
 
 const Catalog = () => (

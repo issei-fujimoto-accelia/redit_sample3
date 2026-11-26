@@ -61,7 +61,7 @@ export const PostCard = (p: PostCardProps) => (
           <span class="sr-only">件のコメント</span>
         </span>
       </a>
-      {p.newComments && <NewBadge class="ml-3 md:ml-0" count={p.newComments} />}
+      {p.newComments && <NewBadge class="mb-2 ml-3 md:mb-0 md:ml-0" count={p.newComments} />}
     </div>
   </article>
 );

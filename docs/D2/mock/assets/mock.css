@@ -298,6 +298,9 @@
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
   }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
@@ -796,6 +799,9 @@
   .text-pretty {
     text-wrap: pretty;
   }
+  .\[word-break\:auto-phrase\] {
+    word-break: auto-phrase;
+  }
   .whitespace-nowrap {
     white-space: nowrap;
   }
@@ -948,6 +954,9 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:mb-0 {
+      margin-bottom: 0px;
+    }
     .md\:ml-0 {
       margin-left: 0px;
     }
