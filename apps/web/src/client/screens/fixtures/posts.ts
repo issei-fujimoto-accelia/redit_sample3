@@ -84,3 +84,19 @@ export const longPosts = fresh((): Post[] => [
 /** 人気順の固定データ（FR-H-3：スコアの降順、同点は新しい順） */
 export const byTop = (items: Post[]) =>
   [...items].sort((a, b) => b.score - a.score || b.createdAt.localeCompare(a.createdAt));
+
+const CATS = { id: "seed-cats", name: "ねこ部" };
+
+/** SCR-2 の moderation-pending の先頭に足す、判定がまだの投稿 */
+export const communityPendingPost = (): Post =>
+  post({ c: CATS, min: 1, title: "新しい爪とぎを買ったら箱のほうが人気", score: 1, comments: 0, pending: true });
+
+/** SCR-2 の default など：ねこ部の6件 */
+export const communityPosts = fresh((): Post[] => [
+  post({ c: CATS, min: 12, title: "うちの猫が段ボールから出てこない", body: "新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？", score: 86, comments: 23, newComments: 3, unread: true }),
+  post({ c: CATS, min: 60, title: "爪とぎを3種類並べたら、結局ソファ", score: 210, comments: 58, unread: true }),
+  post({ c: CATS, min: 300, title: "保護猫を迎えて1か月。やっと膝に乗ってくれた", body: "最初の2週間はベッドの下から出てきませんでした。", score: 1024, myVote: 1, comments: 140 }),
+  post({ c: CATS, min: 540, title: "自動給餌器、使っている人いますか", score: 41, comments: 35 }),
+  post({ c: CATS, min: 720, title: "寝顔コンテスト（今週）", body: "今週もいちばんゆるい寝顔を募集します。", score: 356, comments: 204 }),
+  post({ c: CATS, min: 1440, title: "キャットタワーを窓際に置いたら鳥を見張るように", score: 77, comments: 18 }),
+]);

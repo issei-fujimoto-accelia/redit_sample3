@@ -99,7 +99,8 @@
       "impl_base_url": null,
       "state_param": "state",
       "routes": {
-        "SCR-1": "/?state=default"
+        "SCR-1": "/?state=default",
+        "SCR-2": "/c/demo?state=default"
       }
     }
   }

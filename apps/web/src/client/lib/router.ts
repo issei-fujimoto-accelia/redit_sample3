@@ -94,8 +94,8 @@ export const startRouter = () => {
 
 export type Route =
   | { screen: "SCR-1" }
-  | { screen: "SCR-2"; name: string }
-  | { screen: "SCR-3"; name: string; id: string }
+  | { screen: "SCR-2"; communityId: string }
+  | { screen: "SCR-3"; communityId: string; id: string }
   | { screen: "SCR-4" }
   | { screen: "SCR-5" }
   | { screen: "SCR-6" }
@@ -110,8 +110,8 @@ export const matchRoute = (pathname: string): Route => {
     return { screen: "not-found" }; // 不正な % を含むパス
   }
   if (parts.length === 0) return { screen: "SCR-1" };
-  if (parts[0] === "c" && parts.length === 2) return { screen: "SCR-2", name: parts[1] };
-  if (parts[0] === "c" && parts.length === 4 && parts[2] === "p") return { screen: "SCR-3", name: parts[1], id: parts[3] };
+  if (parts[0] === "c" && parts.length === 2) return { screen: "SCR-2", communityId: parts[1] };
+  if (parts[0] === "c" && parts.length === 4 && parts[2] === "p") return { screen: "SCR-3", communityId: parts[1], id: parts[3] };
   if (parts[0] === "submit" && parts.length === 1) return { screen: "SCR-4" };
   if (parts[0] === "communities" && parts.length === 1) return { screen: "SCR-5" };
   if (parts[0] === "communities" && parts[1] === "new" && parts.length === 2) return { screen: "SCR-6" };

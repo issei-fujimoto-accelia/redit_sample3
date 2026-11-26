@@ -23,6 +23,11 @@ const patchCache = (id: string, fields: Partial<Post>) => {
   for (const [k, v] of cache) cache.set(k, { ...v, items: v.items.map((p) => (p.id === id ? { ...p, ...fields } : p)) });
 };
 
+/** 参加と退会の後に呼ぶ。ホームの一覧は次に開いたときに取り直す（前回の一覧を出さない） */
+export const invalidatePostLists = (prefix: string) => {
+  for (const k of [...cache.keys()]) if (k.startsWith(prefix)) cache.delete(k);
+};
+
 /** 投稿を開いたとき（SCR-3 が投稿を読めたとき）に呼ぶ。戻った最初の描画から新着の印を消す（AC-17） */
 export const markPostRead = (id: string) => patchCache(id, { unread: false, newCommentCount: 0 });
 
