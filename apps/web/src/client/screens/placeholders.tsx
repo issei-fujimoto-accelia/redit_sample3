@@ -6,11 +6,6 @@ import { paths } from "../routes";
 
 const Todo = ({ id }: { id: string }) => <StateMessage>{id} はこれから作ります</StateMessage>;
 
-export const Scr3 = (_: { communityId: string; id: string }) => (
-  <PageLayout screen="SCR-3" header={<AppHeader heading="投稿" back={paths.home} />} mainClass="mx-auto w-full max-w-feed px-4 pt-4 pb-44 lg:pb-12">
-    <Todo id="SCR-3" />
-  </PageLayout>
-);
 export const Scr4 = () => (
   <PageLayout screen="SCR-4" header={<AppHeader heading="投稿の作成" close={paths.home} />} mainClass="mx-auto flex w-full max-w-feed flex-col gap-5 px-4 pt-4 pb-12">
     <Todo id="SCR-4" />

@@ -4,7 +4,8 @@ import { matchRoute, type Route, startRouter, useLocation } from "./lib/router";
 import { ToastHost } from "./lib/toast";
 import { Home } from "./screens/Home";
 import { Community } from "./screens/Community";
-import { NotFound, Scr3, Scr4, Scr5, Scr6 } from "./screens/placeholders";
+import { PostDetail } from "./screens/PostDetail";
+import { NotFound, Scr4, Scr5, Scr6 } from "./screens/placeholders";
 import "./styles/app.css";
 
 const Screen = ({ route }: { route: Route }) => {
@@ -14,7 +15,7 @@ const Screen = ({ route }: { route: Route }) => {
     case "SCR-2":
       return <Community key={route.communityId} communityId={route.communityId} />;
     case "SCR-3":
-      return <Scr3 communityId={route.communityId} id={route.id} />;
+      return <PostDetail key={route.id} communityId={route.communityId} id={route.id} />;
     case "SCR-4":
       return <Scr4 />;
     case "SCR-5":

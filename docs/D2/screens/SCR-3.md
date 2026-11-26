@@ -27,7 +27,7 @@
 | SCR-3/post | 投稿 | P1 | コミュニティ名、作成者、経過時間、タイトル、本文、投票、コメント数、未判定の印、自分の投稿なら「削除」 | CMP-2, CMP-12, CMP-11, CMP-16, CMP-1, CMP-17 | UI-2, UI-3, UI-13, UI-44, UI-45 | 議論の起点を読み込む（PSN-1） |
 | SCR-3/summary | AI の要約 | P1 | 「AI」の文言と印、「AI の要約」、要約の文。届くまで仮表示 | CMP-15, CMP-12 | UI-39, UI-40, UI-41, UI-42, UI-49 | 長い議論を読む前の手がかり（PSN-1、principles#progressive-disclosure） |
 | SCR-3/new-jump | 次の新着へ | P1 | 新着コメント数と「次の新着へ」 | CMP-4, CMP-1 | UI-15 | 議論の続きだけを追う（PSN-1） |
-| SCR-3/comments | コメントのツリー | P1 | コメント：作成者、経過時間、本文、投票、「返信」、自分のコメントなら「削除」、新着の印、未判定の印、深さの線。削除済みで返信のあるコメントは本文を伏せる。AI コメントは「AI」の印とモデル名。4段より深い返信は「続きの返信 N件」に畳む | CMP-14, CMP-2, CMP-4, CMP-15, CMP-16, CMP-1, CMP-17, CMP-11, CMP-12 | UI-2, UI-3, UI-4, UI-15, UI-39, UI-44 | 長い議論の関係を追う（PSN-1、principles#gestalt、principles#progressive-disclosure） |
+| SCR-3/comments | コメントのツリー | P1 | コメント：作成者、経過時間、本文、投票、「返信」、自分のコメントなら「削除」、新着の印、未判定の印、深さの線。削除済みで返信のあるコメントは本文を伏せる。AI コメントは「AI」の印とモデル名。5段より深い返信は「続きの返信 N件」に畳む | CMP-14, CMP-2, CMP-4, CMP-15, CMP-16, CMP-1, CMP-17, CMP-11, CMP-12 | UI-2, UI-3, UI-4, UI-15, UI-39, UI-44 | 長い議論の関係を追う（PSN-1、principles#gestalt、principles#progressive-disclosure） |
 | SCR-3/composer | コメント入力 | P1 | 返信先と取り消し、入力欄、文字数（上限2,000字）、「送信」。AI の作成中（CMP-15 と文）。拒否の理由（CMP-11）。モバイル幅は下部固定、デスクトップ幅は投稿の直下 | CMP-13, CMP-1, CMP-11, CMP-15 | UI-17, UI-19, UI-43, UI-47 | 短いコメントを気軽に送る（PSN-1、principles#thumb-zone） |
 | SCR-3/toast | トースト | P2 | 投票の失敗などの通知 | CMP-10 | UI-18 | principles#feedback |
 
@@ -62,7 +62,7 @@
 
 | 状態 | きっかけ（固定データの条件） | 表示の違い |
 |---|---|---|
-| default | コメント20件、うち新着5件、最大深さ5、AI コメント1件 | summary に要約を表示 |
+| default | コメント12件、うち新着5件、最大深さ7（5段より深い2件を畳む）、AI コメント1件 | summary に要約を表示 |
 | summary-loading | コメントが5件以上で、要約を取得中 | summary に仮表示。コメントの位置は動かさない（UI-41） |
 | no-summary | コメントが5件未満 | summary を出さず、仮表示も出さない |
 | summary-failed | 要約の取得に失敗した | 仮表示を消す（UI-42）。仮表示の高さだけコメントが上へ動く。UI-41 の例外 |
@@ -81,7 +81,7 @@
 | sending | 送信中 | 「送信」を押せなくし、送信中を示す |
 | send-failed | 送信に失敗した | 入力を保ち、composer の上にエラー文と「再試行」 |
 | error | 投稿の取得に失敗した | post と comments の代わりにエラー文と「再読み込み」 |
-| long | 本文が長い、深さ8のスレッド | 5段目以降を「続きの返信 N件」に畳む |
+| long | 本文が長い、深さ9のスレッド | 5段より深い返信を「続きの返信 N件」に畳む |
 | vote-failed | 投票の送信に失敗した | 投票を元に戻し、toast を表示 |
 
 権限による出し分け：「削除」は自分の投稿とコメントにだけ出す（own の状態）。
@@ -111,6 +111,7 @@
 | ボタン | SCR-3/comments | 続きの返信 {N}件 |
 | 入力欄 | SCR-3/composer | コメントを書く（@ai で AI に聞けます） |
 | ラベル | replying | {名前} さんに返信 |
+| ラベル | replying（AI コメントへ） | AI に返信 |
 | ボタン | SCR-3/composer | 送信 |
 | 空 | no-comments | まだコメントはありません。最初のコメントを書きましょう。 |
 | エラー | send-failed | 送信できませんでした。書いた内容は残っています。 |

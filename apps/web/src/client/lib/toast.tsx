@@ -43,7 +43,9 @@ export const ToastHost = ({ screen }: { screen: string }) => {
     <>
       {list.map((i) => (
         <div key={i.id} data-ui={`${screen}/toast`} class={i.leaving ? "transition-opacity duration-(--duration-base) ease-in opacity-0" : ""}>
-          <Toast tone={i.tone}>{i.message}</Toast>
+          <Toast tone={i.tone} class={screen === "SCR-3" ? "bottom-36 lg:bottom-6" : ""}>
+            {i.message}
+          </Toast>
         </div>
       ))}
     </>

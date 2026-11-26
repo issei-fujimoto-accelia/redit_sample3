@@ -9,7 +9,7 @@ export type AppHeaderProps = { heading: string; back?: string; close?: string; p
 export const AppHeader = ({ heading, back, close, postHref, children }: AppHeaderProps) => {
   const home = !back && !close;
   const leading = back ? (
-    <a href={back} aria-label="戻る" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">
+    <a href={back} data-back aria-label="戻る" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">
       {Icon.back()}
     </a>
   ) : close ? (

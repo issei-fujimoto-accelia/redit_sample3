@@ -28,6 +28,14 @@ export const invalidatePostLists = (prefix: string) => {
   for (const k of [...cache.keys()]) if (k.startsWith(prefix)) cache.delete(k);
 };
 
+/** 投稿の詳細（SCR-3）で変えた値を、前回の一覧に反映する（投票など） */
+export const patchPost = (id: string, fields: Partial<Post>) => patchCache(id, fields);
+
+/** 投稿を削除した後に呼ぶ。前回の一覧から取り除く（FR-P-5） */
+export const removePostFromLists = (id: string) => {
+  for (const [k, v] of cache) cache.set(k, { ...v, items: v.items.filter((p) => p.id !== id) });
+};
+
 /** 投稿を開いたとき（SCR-3 が投稿を読めたとき）に呼ぶ。戻った最初の描画から新着の印を消す（AC-17） */
 export const markPostRead = (id: string) => patchCache(id, { unread: false, newCommentCount: 0 });
 
