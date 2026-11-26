@@ -44,7 +44,7 @@ export const Vote = ({ count, value = "none", size = "md", bounce = false, onVot
   return (
     <div data-ui="CMP-2" class={`inline-flex items-center rounded-full ${SIZE[size]} ${extra}`} role="group" aria-label="投票">
       {button("up")}
-      <span data-ui="CMP-2/count" aria-live="polite" class={`min-w-10 text-center tabular-nums ${COUNT[value]}`}>
+      <span data-ui="CMP-2/count" aria-live="polite" class={`min-w-12 text-center tabular-nums ${COUNT[value]}`}>
         {count}
       </span>
       {button("down")}

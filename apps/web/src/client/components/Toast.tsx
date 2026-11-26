@@ -18,7 +18,7 @@ export const Toast = ({ tone = "error", children }: { tone?: "error" | "info"; c
       class="fixed inset-x-4 bottom-20 z-(--z-toast) mx-auto flex min-h-12 max-w-sm items-center gap-3 rounded-md bg-toast px-4 py-3 text-sm text-ink-inverse shadow-raised transition duration-(--duration-base) ease-out starting:opacity-0 motion-safe:starting:translate-y-2 lg:bottom-6"
     >
       {error && Icon.alert()}
-      <span data-ui="CMP-10/message" class="line-clamp-2">
+      <span data-ui="CMP-10/message" class="line-clamp-2 text-pretty">
         {ready ? children : null}
       </span>
     </div>

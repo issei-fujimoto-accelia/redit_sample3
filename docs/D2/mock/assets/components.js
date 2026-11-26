@@ -68,7 +68,7 @@ defineComponent("ui-vote", {
                transition duration-(--duration-bounce) ease-spring aria-pressed:text-heat ${bounce && v === "up" ? "scale-125" : ""}">
         ${ICON.up(v === "up")}
       </button>
-      <span data-ui="CMP-2/count" aria-live="polite" class="min-w-10 text-center tabular-nums ${VOTE_COUNT[v]}">${esc(a.count)}</span>
+      <span data-ui="CMP-2/count" aria-live="polite" class="min-w-12 text-center tabular-nums ${VOTE_COUNT[v]}">${esc(a.count)}</span>
       <button type="button" data-ui="CMP-2/down" data-vote="down" aria-pressed="${v === "down"}" aria-label="下向き投票"
         class="grid min-h-11 min-w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-subtle
                transition duration-(--duration-bounce) ease-spring aria-pressed:text-cool ${bounce && v === "down" ? "scale-125" : ""}">
@@ -99,8 +99,7 @@ defineComponent("ui-post-card", {
     <article class="group relative rounded-md border border-line-soft bg-surface-raised px-4 pt-3 pb-1 transition-colors duration-(--duration-fast) ease-out hover:border-line active:bg-surface-subtle">
       <div data-ui="CMP-3/meta" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
         ${unread ? "<ui-new-badge></ui-new-badge>" : ""}
-        ${a.community ? `<a href="${esc(a.communityHref || "#")}" class="relative z-10 inline-flex min-h-6 items-center font-bold text-ink hover:underline" data-rules="UI-38">c/${esc(a.community)}</a><span aria-hidden="true">・</span>` : ""}
-        <span>${esc(a.time)}</span>
+        <span class="flex max-w-full min-w-0 items-center gap-x-2">${a.community ? `<a href="${esc(a.communityHref || "#")}" class="relative z-10 block min-h-6 min-w-0 truncate leading-6 font-bold text-ink hover:underline" data-rules="UI-38">c/${esc(a.community)}</a><span aria-hidden="true">・</span>` : ""}<span class="shrink-0 whitespace-nowrap">${esc(a.time)}</span></span>
         ${(a.moderationPending !== undefined) ? "<ui-pending-badge></ui-pending-badge>" : ""}
       </div>
       <h2 data-ui="CMP-3/title" class="mt-1 text-lg ${unread ? "font-bold" : "font-normal"} text-ink line-clamp-3">
@@ -197,7 +196,7 @@ defineComponent("ui-tabbar", {
 const SIDEBAR_COMMUNITIES = [
   ["ねこ部", 3],
   ["自炊のコツ", 12],
-  ["週末キャンプ", 0],
+  ["週末キャンプ", 1],
 ];
 const SIDE_ITEM = {
   on: "bg-surface-subtle font-bold text-ink",
@@ -212,8 +211,8 @@ defineComponent("ui-sidebar", {
     const link = (key, href, icon, label) =>
       `<a href="${base}${href}" ${cur === key ? 'aria-current="page"' : ""} class="flex min-h-11 items-center gap-3 rounded-md px-3 ${cur === key ? SIDE_ITEM.on : SIDE_ITEM.off}">${icon}${label}</a>`;
     const list = (a.empty !== undefined)
-      ? `<p class="px-3 text-sm text-ink-muted">参加中のコミュニティはありません</p>`
-      : SIDEBAR_COMMUNITIES.map(([name, n]) => `
+      ? `<p class="px-3 text-sm text-ink-muted text-pretty">参加中のコミュニティはありません</p>`
+      : SIDEBAR_COMMUNITIES.map(([name, count]) => [name, (a.read !== undefined) ? 0 : count]).map(([name, n]) => `
         <a href="${base}SCR-2.html" ${cur === name ? 'aria-current="page"' : ""} class="flex min-h-11 items-center gap-2 rounded-md px-3 ${cur === name ? SIDE_ITEM.on : SIDE_ITEM.off}">
           <span class="min-w-0 flex-1 truncate">c/${name}</span>
           ${n ? `<span class="inline-flex items-center gap-1 text-sm font-bold text-primary tabular-nums"><span class="size-2 rounded-full bg-heat" aria-hidden="true"></span>${n > 99 ? "99+" : n}<span class="sr-only">件の未読</span></span>` : ""}
@@ -237,7 +236,7 @@ defineComponent("ui-toast", {
     return `
     <div role="${error ? "alert" : "status"}"
       class="fixed inset-x-4 bottom-20 z-(--z-toast) mx-auto flex min-h-12 max-w-sm items-center gap-3 rounded-md bg-toast px-4 py-3 text-sm text-ink-inverse shadow-raised lg:bottom-6">
-      ${error ? ICON.alert : ""}<span data-ui="CMP-10/message" class="line-clamp-2">${content}</span>
+      ${error ? ICON.alert : ""}<span data-ui="CMP-10/message" class="line-clamp-2 text-pretty">${content}</span>
     </div>`;
   },
 });
@@ -260,7 +259,7 @@ defineComponent("ui-state-message", {
     const pad = tone === "done" ? "py-3" : "px-6 py-10";
     return `
     <div role="${tone === "error" ? "alert" : "status"}" class="flex flex-col items-center gap-4 rounded-md text-center ${pad} ${STATE_TONE[tone]}">
-      <p data-ui="CMP-11/message" class="flex max-w-measure items-center gap-2 text-base">${icon}<span>${content}</span></p>${btn}
+      <p data-ui="CMP-11/message" class="flex max-w-measure items-center gap-2 text-base">${icon}<span class="text-pretty">${content}</span></p>${btn}
     </div>`;
   },
 });

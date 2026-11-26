@@ -34,6 +34,9 @@ const withTransition = (update: () => void, from: string, to: string) => {
 /** 戻ったときに戻すスクロールの位置。画面がデータを描いた後に useScrollRestore で戻す（UI-16） */
 let pendingScrollY: number | null = null;
 
+/** 戻る操作で画面に入ったか。描画の最初に読む（一覧は並びを保つかの判断に使う） */
+export const isRestoringScroll = () => pendingScrollY !== null;
+
 /** 画面の中身を描けたら（ready）、戻る前のスクロールの位置へ戻す */
 export const useScrollRestore = (ready: boolean) => {
   useEffect(() => {

@@ -37,6 +37,8 @@ IMPLEMENTATION_PLAN の W-22 を実装する。テストのレベルとファイ
 - TDD で進める（失敗するテスト、最小の実装、通過）。
 - 手動の確認は、エージェントが固定データを撮影し `ui_diff.py` で照合して、結果をユーザーに見せる
 
+- 投稿を読めたら `markPostRead(id)` を呼び、前回の一覧の新着の印を消す（AC-17。029 から）
+
 ## Acceptance criteria
 
 - [ ] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる

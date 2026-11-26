@@ -12,24 +12,25 @@
   <script src="../assets/components.js" defer></script>
   <title>SCR-1 ホーム</title>
 </head>
-<body data-ui="SCR-1" data-states="default loading empty caught-up error vote-failed long moderation-pending" class="min-h-dvh bg-surface font-sans text-ink">
+<body data-ui="SCR-1" data-states="default loading empty caught-up error vote-failed long moderation-pending loading-more more-error" class="min-h-dvh bg-surface font-sans text-ink">
   <div data-ui="SCR-1/header" data-rules="UI-12" class="sticky top-0 z-(--z-sticky)">
     <ui-app-header heading="ホーム" post-href="SCR-4.html"></ui-app-header>
   </div>
 
   <div class="mx-auto flex max-w-page gap-8 px-4 lg:px-6">
     <div data-ui="SCR-1/sidebar" data-rules="UI-11" class="sticky top-14 hidden self-start lg:block">
-      <ui-sidebar data-state="default loading caught-up error vote-failed long moderation-pending"></ui-sidebar>
+      <ui-sidebar data-state="default loading error vote-failed long moderation-pending loading-more more-error"></ui-sidebar>
+      <ui-sidebar read data-state="caught-up"></ui-sidebar>
       <ui-sidebar empty data-state="empty"></ui-sidebar>
     </div>
 
     <main class="mx-auto w-full min-w-0 max-w-feed pt-3 pb-28 lg:pb-12">
-      <div data-ui="SCR-1/sort" class="mb-3" data-state="default loading caught-up error vote-failed long moderation-pending">
+      <div data-ui="SCR-1/sort" class="mb-3" data-state="default loading caught-up error vote-failed long moderation-pending loading-more more-error">
         <ui-sort-tabs></ui-sort-tabs>
       </div>
 
       <section data-ui="SCR-1/feed" data-rules="UI-4 UI-13 UI-14 UI-15 UI-16" aria-label="投稿の一覧">
-        <div data-state="default vote-failed moderation-pending" class="flex flex-col gap-4">
+        <div data-state="default vote-failed moderation-pending loading-more more-error" class="flex flex-col gap-4">
           <ui-post-card data-state="moderation-pending" href="SCR-3.html?state=moderation-pending" community="自炊のコツ" community-href="SCR-2.html" time="1分前" title="お弁当の作り置き、朝どこまで詰めていますか" votes="1" comments="0" moderation-pending></ui-post-card>
           <ui-post-card unread href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="3分前" title="作り置きは何日まで大丈夫？" excerpt="日曜にまとめて作っていますが、木曜あたりが心配です。皆さんはどう判断していますか。" votes="128" comments="42" new-comments="5"></ui-post-card>
           <ui-post-card unread href="SCR-3.html" community="ねこ部" community-href="SCR-2.html" time="12分前" title="うちの猫が段ボールから出てこない" excerpt="新しい箱を置いたら丸一日こもっています。皆さんの猫もそうですか？" votes="86" comments="23"></ui-post-card>
@@ -41,6 +42,14 @@
           <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="6時間前" title="味噌汁の具、今日は何にしましたか" votes="45" comments="66"></ui-post-card>
           <ui-post-card href="SCR-3.html" community="週末キャンプ" community-href="SCR-2.html" time="8時間前" title="ソロ用のテーブル、低いのと高いのどっち派？" votes="27" comments="19"></ui-post-card>
           <ui-post-card href="SCR-3.html" community="自炊のコツ" community-href="SCR-2.html" time="10時間前" title="冷凍ご飯を一番おいしく温める時間" votes="88" vote="down" comments="25"></ui-post-card>
+        </div>
+
+        <div data-state="loading-more" class="mt-4" aria-busy="true">
+          <ui-skeleton count="1"></ui-skeleton>
+        </div>
+
+        <div data-state="more-error" class="mt-4">
+          <ui-state-message tone="error" action-label="再読み込み" action-href="SCR-1.html">続きを読み込めませんでした。</ui-state-message>
         </div>
 
         <div data-state="caught-up" class="flex flex-col gap-4">

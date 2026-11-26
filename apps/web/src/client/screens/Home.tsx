@@ -10,7 +10,7 @@ import { api } from "../lib/api";
 import { fixtureState } from "../lib/fixture";
 import { compactCount, excerptOf, relativeTime } from "../lib/format";
 import { useMyCommunities } from "../lib/myCommunities";
-import { type ListState, type Post, usePostList } from "../lib/postList";
+import { type ListState, type Post, useEndOfList, usePostList } from "../lib/postList";
 import { showToast } from "../lib/toast";
 import { toVoteValue, VOTE_FAILED } from "../lib/vote";
 import { paths } from "../routes";
@@ -20,7 +20,13 @@ import { byTop, caughtUpPosts, homePosts, longPosts, pendingPost } from "./fixtu
 let lastSort: Sort = "new";
 
 const fixtureList = (state: string, sort: Sort): ListState => {
-  const ok = (items: Post[]) => ({ status: "ok" as const, items: sort === "top" ? byTop(items) : items });
+  const ok = (items: Post[], more: "idle" | "loading" | "error" = "idle") => ({
+    status: "ok" as const,
+    items: sort === "top" ? byTop(items) : items,
+    hasNext: more !== "idle",
+    page: 1,
+    more,
+  });
   switch (state) {
     case "loading":
       return { status: "loading" };
@@ -32,6 +38,10 @@ const fixtureList = (state: string, sort: Sort): ListState => {
       return ok(caughtUpPosts());
     case "long":
       return ok(longPosts());
+    case "loading-more":
+      return ok(homePosts(), "loading");
+    case "more-error":
+      return ok(homePosts(), "error");
     case "moderation-pending":
       return ok([pendingPost(), ...homePosts()]);
     default:
@@ -69,13 +79,15 @@ export const Home = () => {
     lastSort = s;
     setSort(s);
   };
-  const { state, reload, vote } = usePostList(
+  const { state, reload, loadMore, vote } = usePostList(
     `home:${sort}:${fixture ?? ""}`,
-    () => api.api.home.posts.$get({ query: { sort, page: "1" } }),
+    (page) => api.api.home.posts.$get({ query: { sort, page: String(page) } }),
     fixture ? () => fixtureList(fixture, sort) : null,
     fixture === "vote-failed",
   );
-  const { list: communities, failed: communitiesFailed } = useMyCommunities(fixture === "empty");
+  const sidebarFixture = fixture === "empty" ? "empty" : fixture === "caught-up" ? "read" : undefined;
+  const { list: communities, failed: communitiesFailed } = useMyCommunities(sidebarFixture);
+  const endRef = useEndOfList(loadMore, state.status === "ok" && state.hasNext && state.more === "idle");
 
   // 固定データの vote-failed は、投票に失敗した直後の表示（トースト）を見せる
   useEffect(() => {
@@ -110,10 +122,26 @@ export const Home = () => {
     // 未読がなければ先頭に「読み終えた」を出す（参加中はあるが投稿がないときも同じ）
     const caughtUp = !state.items.some((p) => p.unread);
     feed = (
+      <>
       <div class="flex flex-col gap-4">
         {caughtUp && <StateMessage tone="done">新着はすべて読みました</StateMessage>}
         <PostCards items={state.items} onVote={vote} />
       </div>
+      {state.more === "loading" && (
+        <div class="mt-4" aria-busy="true">
+          <Skeleton count={1} />
+        </div>
+      )}
+      {state.more === "error" && (
+        <div class="mt-4">
+          <StateMessage tone="error" actionLabel="再読み込み" onAction={loadMore}>
+            続きを読み込めませんでした。
+          </StateMessage>
+        </div>
+      )}
+      {/* 末尾が見えたら続きを読む */}
+      <div ref={endRef} aria-hidden="true" />
+      </>
     );
   }
 
@@ -123,7 +151,7 @@ export const Home = () => {
       header={<AppHeader heading="ホーム" postHref={paths.submit} />}
       sidebarCurrent="home"
       tab="home"
-      emptySidebar={fixture === "empty"}
+      sidebarFixture={sidebarFixture}
       mainClass="mx-auto w-full min-w-0 max-w-feed pt-3 pb-28 lg:pb-12"
       ready={state.status !== "loading" && !waiting}
     >

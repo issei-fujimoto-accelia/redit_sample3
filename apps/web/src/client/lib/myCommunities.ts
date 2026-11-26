@@ -8,7 +8,7 @@ import { fixtureState } from "./fixture";
 export const FIXTURE_COMMUNITIES: SidebarCommunity[] = [
   { name: "ねこ部", unreadCount: 3 },
   { name: "自炊のコツ", unreadCount: 12 },
-  { name: "週末キャンプ", unreadCount: 0 },
+  { name: "週末キャンプ", unreadCount: 1 },
 ];
 
 let cache: SidebarCommunity[] | null = null;
@@ -44,9 +44,15 @@ export const invalidateMyCommunities = () => {
  * list：読み込み中と失敗のときは null（サイドバーは一覧を出さない。「参加中はありません」と誤って出さない）。
  * failed：取得に失敗した（ホームは空の判定ができないので error にする）
  */
-export const useMyCommunities = (emptyFixture = false) => {
+/** fixtureVariant：固定データの出し分け。empty は参加中なし、read は未読数をすべて0（caught-up） */
+export type SidebarFixture = "empty" | "read";
+
+const fixtureList = (v?: SidebarFixture) =>
+  v === "empty" ? [] : v === "read" ? FIXTURE_COMMUNITIES.map((c) => ({ ...c, unreadCount: 0 })) : FIXTURE_COMMUNITIES;
+
+export const useMyCommunities = (fixtureVariant?: SidebarFixture) => {
   const fixture = fixtureState();
-  const [list, setList] = useState<SidebarCommunity[] | null>(fixture ? (emptyFixture ? [] : FIXTURE_COMMUNITIES) : cache);
+  const [list, setList] = useState<SidebarCommunity[] | null>(fixture ? fixtureList(fixtureVariant) : cache);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (fixture) return;

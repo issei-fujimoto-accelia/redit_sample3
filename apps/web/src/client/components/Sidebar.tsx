@@ -26,7 +26,7 @@ export const Sidebar = ({ current = "home", communities }: { current?: string; c
       <div data-ui="CMP-9/communities" class="mt-4 flex flex-col gap-1 border-t border-line-soft pt-4">
         <p class="px-3 pb-1 text-xs font-bold text-ink-muted">参加中</p>
         {communities === null ? null : communities.length === 0 ? (
-          <p class="px-3 text-sm text-ink-muted">参加中のコミュニティはありません</p>
+          <p class="px-3 text-sm text-ink-muted text-pretty">参加中のコミュニティはありません</p>
         ) : (
           communities.map(({ name, unreadCount }) => (
             <a

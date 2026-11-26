@@ -5,7 +5,7 @@ import type { Child } from "hono/jsx";
 import { useEffect } from "hono/jsx/dom";
 import { Sidebar } from "./components/Sidebar";
 import { type TabKey, TabBar } from "./components/TabBar";
-import { useMyCommunities } from "./lib/myCommunities";
+import { type SidebarFixture, useMyCommunities } from "./lib/myCommunities";
 import { useScrollRestore } from "./lib/router";
 
 /** 画面の ID を body に付ける（モックと同じく body が SCR-N） */
@@ -20,8 +20,8 @@ export const FeedLayout = (p: {
   header: Child;
   sidebarCurrent: string;
   tab: TabKey;
-  /** サイドバーを「参加中がない」で描く（固定データ用） */
-  emptySidebar?: boolean;
+  /** サイドバーの固定データの出し分け（empty：参加中なし、read：未読0） */
+  sidebarFixture?: SidebarFixture;
   mainClass: string;
   /** 中身を描けたか。戻ったときのスクロールの位置はこの後に戻す（UI-16） */
   ready?: boolean;
@@ -30,7 +30,7 @@ export const FeedLayout = (p: {
 }) => {
   useScreen(p.screen);
   useScrollRestore(p.ready ?? true);
-  const { list: communities } = useMyCommunities(p.emptySidebar);
+  const { list: communities } = useMyCommunities(p.sidebarFixture);
   return (
     <>
       <div data-ui={`${p.screen}/header`} class="sticky top-0 z-(--z-sticky)">

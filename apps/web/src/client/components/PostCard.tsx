@@ -28,15 +28,18 @@ export const PostCard = (p: PostCardProps) => (
   >
     <div data-ui="CMP-3/meta" class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
       {p.unread && <NewBadge />}
-      {p.community && (
-        <>
-          <a href={p.communityHref ?? "#"} class="relative z-10 inline-flex min-h-6 items-center font-bold text-ink hover:underline">
-            c/{p.community}
-          </a>
-          <span aria-hidden="true">・</span>
-        </>
-      )}
-      <span>{p.time}</span>
+      {/* コミュニティ名だけを1行で省略し、「・ 経過時間」は折り返さない（CMP-3 の長い内容） */}
+      <span class="flex max-w-full min-w-0 items-center gap-x-2">
+        {p.community && (
+          <>
+            <a href={p.communityHref ?? "#"} class="relative z-10 block min-h-6 min-w-0 truncate leading-6 font-bold text-ink hover:underline">
+              c/{p.community}
+            </a>
+            <span aria-hidden="true">・</span>
+          </>
+        )}
+        <span class="shrink-0 whitespace-nowrap">{p.time}</span>
+      </span>
       {p.moderationPending && <PendingBadge />}
     </div>
     <h2 data-ui="CMP-3/title" class={`mt-1 text-lg ${p.unread ? "font-bold" : "font-normal"} text-ink line-clamp-3`}>

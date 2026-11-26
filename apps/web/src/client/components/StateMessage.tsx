@@ -27,7 +27,7 @@ export const StateMessage = ({ tone = "empty", actionLabel, actionHref, onAction
     >
       <p data-ui="CMP-11/message" class="flex max-w-measure items-center gap-2 text-base">
         {icon}
-        <span>{children}</span>
+        <span class="text-pretty">{children}</span>
       </p>
       {actionLabel && (
         <div data-ui="CMP-11/action">
