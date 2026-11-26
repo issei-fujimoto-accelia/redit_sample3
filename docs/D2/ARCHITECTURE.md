@@ -239,9 +239,9 @@ sequenceDiagram
 
 ### 11.4 ローカル開発
 
-- web の `vite dev`（`@cloudflare/vite-plugin`）が、api の Worker も補助の Worker（auxiliaryWorkers）として一緒に動かす。Service Binding は同じ開発サーバーの中でつながる。
-- 別のターミナルの `wrangler dev` の api へは、開発用のレジストリでつなげなかった（2026-11-26）。api だけを確かめるときは `wrangler dev --env dev` で動かす。
-- D1 のローカルの状態は、どちらで動かしても `apps/api/.wrangler/state` を使う。
+- web は `vite dev`（`@cloudflare/vite-plugin`。画面は HMR）、api は `wrangler dev --env dev` で、別のプロセスとして動かす（`npm run dev -w <パッケージ>`）。
+- Service Binding は、開発用のレジストリ（ローカルで動く Worker の一覧）でつながる。wrangler と Vite のプラグインでは、レジストリの既定の場所が違う（wrangler 4.168 は `~/.config/.wrangler/registry`、プラグインの miniflare は `~/.config/cloudflare/dev-registry/v5`）。そのため両方の `dev` の命令で `CLOUDFLARE_DEV_REGISTRY_PATH` をリポジトリの `.wrangler/dev-registry` にそろえる（2026-11-26）。
+- D1 のローカルの状態は `apps/api/.wrangler/state` を使う。
 - D1 はローカルで再現される。AI バインディングは本物に接続し、課金される（OV-32）。
 
 ### 11.5 デプロイ

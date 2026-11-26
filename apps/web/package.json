@@ -6,7 +6,7 @@
     "test": "vitest run",
     "typecheck": "npm run types -w @board/api && npm run build:types -w @board/api && wrangler types --env dev && tsc -p .",
     "types": "wrangler types --env dev",
-    "dev": "CLOUDFLARE_ENV=dev vite",
+    "dev": "CLOUDFLARE_ENV=dev CLOUDFLARE_DEV_REGISTRY_PATH=../../.wrangler/dev-registry vite",
     "build": "vite build",
     "build:dev": "CLOUDFLARE_ENV=dev vite build",
     "tokens": "python3 ../../.claude/skills/design-visual/scripts/tokens.py css --root ../.. --out src/client/styles/theme.css"
