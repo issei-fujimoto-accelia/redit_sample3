@@ -9,8 +9,18 @@ import { defineConfig } from "vite";
 // ビルドには、モックとの照合のために BUILD_CATALOG=1 を付けたときだけ入れる。デプロイするビルドには入れない
 const withCatalog = process.env.BUILD_CATALOG === "1";
 
-export default defineConfig({
-  plugins: [tailwindcss(), cloudflare()],
+// vite dev では、api の Worker も同じ開発サーバーで動かす（auxiliaryWorkers）。
+// 別のターミナルの wrangler dev へのサービスバインディング（開発用のレジストリ）は解決できないことがあるため。
+// D1 は api を wrangler dev で動かしたときと同じ場所（apps/api/.wrangler/state）を使う。ビルドには入れない
+export default defineConfig(({ command }) => ({
+  plugins: [
+    tailwindcss(),
+    cloudflare(
+      command === "serve"
+        ? { auxiliaryWorkers: [{ configPath: "../api/wrangler.jsonc" }], persistState: { path: "../api/.wrangler/state" } }
+        : {},
+    ),
+  ],
   environments: {
     client: {
       build: {
@@ -23,4 +33,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
