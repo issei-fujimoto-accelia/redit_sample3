@@ -6,9 +6,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "npm run types -w @board/api && tsc -p ."
-  },
-  "devDependencies": {
-    "@board/api": "*"
+    "typecheck": "tsc -p ."
   }
 }

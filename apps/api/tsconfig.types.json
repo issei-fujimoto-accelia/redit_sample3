@@ -1,0 +1,6 @@
+{
+  // AppType を web から使うための型の宣言だけを出す（web は api の実装の型を検査しない）
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "declaration": true, "emitDeclarationOnly": true, "outDir": "dist-types", "rootDir": "." },
+  "include": ["src", "worker-configuration.d.ts"]
+}

@@ -25,3 +25,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 画面の遷移（UI-31）。長さは duration-page。投稿の作成は下から出て、下へ戻る（router.ts が data-vt を付ける） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-page);
+}
+html[data-vt="up"]::view-transition-new(root) {
+  animation-name: vt-sheet-up;
+}
+html[data-vt="down"]::view-transition-old(root) {
+  z-index: 1;
+  animation-name: vt-sheet-down;
+}
+@keyframes vt-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes vt-sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}

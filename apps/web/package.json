@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "wrangler types --env dev && tsc -p .",
+    "typecheck": "npm run types -w @board/api && npm run build:types -w @board/api && wrangler types --env dev && tsc -p .",
     "types": "wrangler types --env dev",
     "dev": "CLOUDFLARE_ENV=dev vite",
     "build": "vite build",
@@ -19,10 +19,12 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.168.0",
+    "@board/api": "*"
   },
   "dependencies": {
     "hono": "^4.13.22",
-    "jose": "^6.2.18"
+    "jose": "^6.2.18",
+    "@board/shared": "*"
   }
 }

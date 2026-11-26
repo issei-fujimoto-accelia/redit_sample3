@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-19]
 requirements: [FR-R-5]
@@ -39,11 +39,13 @@ IMPLEMENTATION_PLAN の W-19 を実装する。テストのレベルとファイ
 
 - トーストと確認ダイアログの退出の動き（UI-32、CMP-10、CMP-17。duration-base、ease-in）は、表示を管理する仕組みで行う（027 からの持ち越し）
 
+- 実装メモ（2026-11-26）：ルーター（`lib/router.ts`）、固定データ（`?state=`）、楽観的な更新、トースト、参加中のコミュニティの取得、レイアウト（`FeedLayout`、`PageLayout`）を置いた。各画面は仮置き。戻ったときのスクロールは、画面が中身を描いた後に `useScrollRestore` で戻す。レビューは [2026-11-26-issue-028.md](../docs/work/reviews/2026-11-26-issue-028.md)
+
 ## Acceptance criteria
 
-- [ ] 固定データで画面の枠を表示できる
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] 固定データで画面の枠を表示できる
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 

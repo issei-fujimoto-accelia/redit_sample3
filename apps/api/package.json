@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "wrangler dev --env dev",
     "test": "vitest run",
-    "typecheck": "wrangler types --env dev && tsc -p .",
+    "typecheck": "wrangler types --env dev && tsc -p . && tsc -p tsconfig.types.json",
     "types": "wrangler types --env dev",
     "db:migrate:local": "wrangler d1 migrations apply board-db-dev --env dev --local",
-    "db:seed:local": "wrangler d1 execute board-db-dev --env dev --local --file seed/dev.sql"
+    "db:seed:local": "wrangler d1 execute board-db-dev --env dev --local --file seed/dev.sql",
+    "build:types": "tsc -p tsconfig.types.json"
   },
   "dependencies": {
     "@board/shared": "*",
@@ -25,7 +26,7 @@
   },
   "exports": {
     ".": {
-      "types": "./src/index.ts"
+      "types": "./dist-types/src/index.d.ts"
     }
   }
 }

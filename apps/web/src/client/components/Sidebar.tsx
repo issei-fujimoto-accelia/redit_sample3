@@ -9,7 +9,8 @@ const ON = "bg-surface-subtle font-bold text-ink";
 const OFF = "text-ink hover:bg-surface-subtle";
 
 /** current は "home"、"explore"、またはコミュニティ名 */
-export const Sidebar = ({ current = "home", communities }: { current?: string; communities: SidebarCommunity[] }) => {
+/** communities が null のとき（読み込み中、失敗）は一覧を出さない */
+export const Sidebar = ({ current = "home", communities }: { current?: string; communities: SidebarCommunity[] | null }) => {
   const link = (key: string, href: string, icon: Child, label: string) => (
     <a href={href} aria-current={current === key ? "page" : undefined} class={`flex min-h-11 items-center gap-3 rounded-md px-3 ${current === key ? ON : OFF}`}>
       {icon}
@@ -24,7 +25,7 @@ export const Sidebar = ({ current = "home", communities }: { current?: string; c
       </div>
       <div data-ui="CMP-9/communities" class="mt-4 flex flex-col gap-1 border-t border-line-soft pt-4">
         <p class="px-3 pb-1 text-xs font-bold text-ink-muted">参加中</p>
-        {communities.length === 0 ? (
+        {communities === null ? null : communities.length === 0 ? (
           <p class="px-3 text-sm text-ink-muted">参加中のコミュニティはありません</p>
         ) : (
           communities.map(({ name, unreadCount }) => (
