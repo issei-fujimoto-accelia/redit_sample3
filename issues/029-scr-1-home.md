@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: doing
 type: feature
 plan: [W-20]
 requirements: [FR-H-1, FR-H-2, FR-R-2, FR-R-4, FR-H-3, FR-V-1, FR-M-8]
@@ -37,15 +37,21 @@ IMPLEMENTATION_PLAN の W-20 を実装する。テストのレベルとファイ
 - TDD で進める（失敗するテスト、最小の実装、通過）。
 - 手動の確認は、エージェントが固定データを撮影し `ui_diff.py` で照合して、結果をユーザーに見せる
 
+- 実装メモ（2026-11-26）：`screens/Home.tsx`、一覧の共通の仕組み（`lib/postList.ts`：取得、前回の一覧の再利用、投票の楽観的な更新）、整形（`lib/format.ts`）、固定データ（`screens/fixtures/posts.ts`）。照合（ui_diff.py）は差0件、全状態をモックと画素で比べて差0。照合では default も固定データで開くため、`design.conformance.routes` を `/?state=default` にし、`fixtureState` は最後の `state` を使う
+- ヘッダーの「投稿」のアイコンが文字の上に積まれるモックの不具合を、CMP-1.md → モック → 実装の順に直した（label を横並び）
+- AC-17 は、SCR-3（031）で投稿を読めたときに `markPostRead` を呼ぶことで完了する。今は戻ったときの取り直しで印が消える
+- self-check は Round 01 で不合格（[review.md](../docs/work/design/rounds/01/review.md)）。改善はモックと文書の変更になるため、ユーザーに進め方を確認中
+- レビューは [2026-11-26-issue-029.md](../docs/work/reviews/2026-11-26-issue-029.md)
+
 ## Acceptance criteria
 
-- [ ] `screens/SCR-1.md` の各状態を、固定データ（`?state=`）で表示できる
-- [ ] モックと同じ要素に `data-ui` を付けている
-- [ ] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
+- [x] `screens/SCR-1.md` の各状態を、固定データ（`?state=`）で表示できる
+- [x] モックと同じ要素に `data-ui` を付けている
+- [x] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
 - [ ] design-review self-check で SCR-1 が合格する
 - [ ] AC-17：投稿を開いた後に一覧へ戻ると、その投稿の新着の印が消える（画面で確かめる）
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 

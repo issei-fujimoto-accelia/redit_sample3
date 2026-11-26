@@ -39,7 +39,7 @@ defineComponent("ui-button", {
     const cls = `inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap
       transition duration-(--duration-fast) ease-out active:scale-95 disabled:opacity-50 aria-disabled:opacity-50
       ${BUTTON_VARIANTS[a.variant || "primary"]} ${BUTTON_SIZES[a.size || "md"]}`;
-    const inner = `${(a.busy !== undefined) ? ICON.spinner : ""}<span data-ui="CMP-1/label">${content}</span>`;
+    const inner = `${(a.busy !== undefined) ? ICON.spinner : ""}<span data-ui="CMP-1/label" class="inline-flex items-center gap-1">${content}</span>`;
     if (a.href) return `<a href="${esc(a.href)}" class="${cls}" ${(a.disabled !== undefined) ? 'aria-disabled="true"' : ""}>${inner}</a>`;
     return `<button type="button" class="${cls}" ${(a.disabled !== undefined) ? "disabled" : ""} ${(a.busy !== undefined) ? 'aria-busy="true"' : ""}>${inner}</button>`;
   },

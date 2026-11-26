@@ -30,7 +30,7 @@ export const Button = ({ variant = "primary", size = "md", href, disabled, busy,
   const inner = (
     <>
       {busy && Icon.spinner()}
-      <span data-ui="CMP-1/label">{children}</span>
+      <span data-ui="CMP-1/label" class="inline-flex items-center gap-1">{children}</span>
     </>
   );
   if (href) {

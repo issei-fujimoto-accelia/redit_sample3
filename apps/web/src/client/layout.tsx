@@ -30,7 +30,7 @@ export const FeedLayout = (p: {
 }) => {
   useScreen(p.screen);
   useScrollRestore(p.ready ?? true);
-  const communities = useMyCommunities(p.emptySidebar);
+  const { list: communities } = useMyCommunities(p.emptySidebar);
   return (
     <>
       <div data-ui={`${p.screen}/header`} class="sticky top-0 z-(--z-sticky)">

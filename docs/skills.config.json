@@ -98,7 +98,9 @@
     "conformance": {
       "impl_base_url": null,
       "state_param": "state",
-      "routes": {}
+      "routes": {
+        "SCR-1": "/?state=default"
+      }
     }
   }
 }

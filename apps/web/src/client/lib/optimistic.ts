@@ -1,15 +1,15 @@
 // 結果を待たずに表示を変え、失敗したら戻してトーストで知らせる（UI-18）
 import { showToast } from "./toast";
 
-export const optimistic = async <T>(opts: {
+export const optimistic = async <R extends { ok: boolean; status: number }>(opts: {
   apply: () => void;
   rollback: () => void;
-  request: () => Promise<Response>;
+  request: () => Promise<R>;
   failMessage: string;
-  onSuccess?: (res: Response) => void | Promise<void>;
+  onSuccess?: (res: R) => void | Promise<void>;
 }) => {
   opts.apply();
-  let res: Response;
+  let res: R;
   try {
     res = await opts.request();
     if (!res.ok) throw new Error(String(res.status));

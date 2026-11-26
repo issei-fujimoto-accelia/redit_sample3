@@ -2,13 +2,14 @@
 import { render } from "hono/jsx/dom";
 import { matchRoute, type Route, startRouter, useLocation } from "./lib/router";
 import { ToastHost } from "./lib/toast";
-import { NotFound, Scr1, Scr2, Scr3, Scr4, Scr5, Scr6 } from "./screens/placeholders";
+import { Home } from "./screens/Home";
+import { NotFound, Scr2, Scr3, Scr4, Scr5, Scr6 } from "./screens/placeholders";
 import "./styles/app.css";
 
 const Screen = ({ route }: { route: Route }) => {
   switch (route.screen) {
     case "SCR-1":
-      return <Scr1 />;
+      return <Home />;
     case "SCR-2":
       return <Scr2 name={route.name} />;
     case "SCR-3":

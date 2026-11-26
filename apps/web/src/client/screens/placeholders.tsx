@@ -6,12 +6,6 @@ import { paths } from "../routes";
 
 const Todo = ({ id }: { id: string }) => <StateMessage>{id} はこれから作ります</StateMessage>;
 
-export const Scr1 = () => (
-  <FeedLayout screen="SCR-1" header={<AppHeader heading="ホーム" postHref={paths.submit} />} sidebarCurrent="home" tab="home"
-    mainClass="mx-auto w-full min-w-0 max-w-feed pt-3 pb-28 lg:pb-12">
-    <Todo id="SCR-1" />
-  </FeedLayout>
-);
 export const Scr2 = ({ name }: { name: string }) => (
   <FeedLayout screen="SCR-2" header={<AppHeader heading={`c/${name}`} back={paths.home} postHref={paths.submit} />} sidebarCurrent={name} tab="home"
     mainClass="mx-auto w-full min-w-0 max-w-feed pt-4 pb-28 lg:pb-12">

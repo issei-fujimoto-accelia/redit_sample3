@@ -13,30 +13,54 @@ export const FIXTURE_COMMUNITIES: SidebarCommunity[] = [
 
 let cache: SidebarCommunity[] | null = null;
 
+/** 同時に呼ばれても取得は1回にする（サイドバーとホームの空の判定が同じ一覧を使う） */
+let inflight: Promise<SidebarCommunity[]> | null = null;
+/** 取得中に invalidate されたら、古い取得の結果を cache に入れない */
+let generation = 0;
+const load = () => {
+  const gen = generation;
+  return (inflight ??= api.api.me.communities
+    .$get()
+    .then(async (res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      const { items } = await res.json();
+      const list = items.map((c) => ({ name: c.name, unreadCount: c.unreadCount }));
+      if (gen === generation) cache = list;
+      return list;
+    })
+    .finally(() => {
+      inflight = null;
+    }));
+};
+
 /** 参加や退会、既読で数が変わったときに呼ぶ */
 export const invalidateMyCommunities = () => {
   cache = null;
+  inflight = null;
+  generation++;
 };
 
-/** 読み込み中と失敗のときは null（サイドバーは一覧を出さない。「参加中はありません」と誤って出さない） */
+/**
+ * list：読み込み中と失敗のときは null（サイドバーは一覧を出さない。「参加中はありません」と誤って出さない）。
+ * failed：取得に失敗した（ホームは空の判定ができないので error にする）
+ */
 export const useMyCommunities = (emptyFixture = false) => {
   const fixture = fixtureState();
   const [list, setList] = useState<SidebarCommunity[] | null>(fixture ? (emptyFixture ? [] : FIXTURE_COMMUNITIES) : cache);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (fixture) return;
     let alive = true;
-    api.api.me.communities
-      .$get()
-      .then(async (res) => {
-        if (!res.ok) return;
-        const { items } = await res.json();
-        cache = items.map((c) => ({ name: c.name, unreadCount: c.unreadCount }));
-        if (alive) setList(cache);
+    load()
+      .then((items) => {
+        if (alive) setList(items);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
     return () => {
       alive = false;
     };
   }, [fixture]);
-  return list;
+  return { list, failed };
 };
