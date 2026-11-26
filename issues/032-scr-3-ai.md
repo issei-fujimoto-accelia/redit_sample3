@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: doing
 type: feature
 plan: [W-23]
 requirements: [FR-S-1, FR-S-2, FR-A-6, FR-A-9, FR-M-5, FR-A-1, FR-A-8]
