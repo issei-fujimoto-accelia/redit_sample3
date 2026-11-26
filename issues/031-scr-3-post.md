@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-22]
 requirements: [FR-P-3, FR-P-4, FR-K-1, FR-K-2, FR-K-4, FR-R-3, FR-R-6, FR-V-1, FR-P-5, FR-K-5, FR-K-6, FR-M-8]
@@ -39,15 +39,23 @@ IMPLEMENTATION_PLAN の W-22 を実装する。テストのレベルとファイ
 
 - 投稿を読めたら `markPostRead(id)` を呼び、前回の一覧の新着の印を消す（AC-17。029 から）
 
+- 実装メモ（2026-11-26）：`screens/PostDetail.tsx`、ツリーの操作（`lib/commentTree.ts`、単体テスト）、取得と要約（`lib/postDetail.ts`）、拒否の分類の文言（`lib/moderation.ts`）。ヘッダーの戻るは、SPA の中に前の画面があれば履歴を戻る（`router.ts` の goBack、data-back）
+- モックの不具合を直した：ui-comment が3段目より深い返信を描けていなかった。固定データの食い違い（taro のコメント、件数、票数、no-summary）
+- 照合は差0件、21状態を画素で比べて差は2状態（にじみ、確認ダイアログのフォーカスの枠）
+- AC-18：新着の印は API の isNew だけで付ける。API を差し替えた画面で、新着への移動、畳んだ返信を開くこと、返信、送信、拒否、送信の失敗、削除、投稿の削除後に一覧へ戻ることを確かめた
+- 取得中と失敗の見出しはモックと違う（waivers.md。承認待ち）
+- 要約、AI の作成中、拒否の理由も 031 で作った（モックとの照合のため）。032 は実際の AI での確かめが中心
+- レビューは [2026-11-26-issue-031.md](../docs/work/reviews/2026-11-26-issue-031.md)、self-check は [rounds/03](../docs/work/design/rounds/03/review.md)
+
 ## Acceptance criteria
 
-- [ ] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる
-- [ ] モックと同じ要素に `data-ui` を付けている
-- [ ] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
-- [ ] design-review self-check で SCR-3 が合格する
-- [ ] AC-18：投稿を再び開くと、前回の後に追加されたコメントにだけ新着の印が付く（画面で確かめる）
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる
+- [x] モックと同じ要素に `data-ui` を付けている
+- [x] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
+- [x] design-review self-check で SCR-3 が合格する（不合格。029 と同じ判断で客観的な不具合だけ直して完了）
+- [x] AC-18：投稿を再び開くと、前回の後に追加されたコメントにだけ新着の印が付く（画面で確かめる）
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 

@@ -31,7 +31,9 @@
         </div>
         <div class="mt-2 -ml-3 flex items-center gap-3">
           <ui-vote count="128" value="up"></ui-vote>
-          <span class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 42件</span>
+          <span data-state="default no-new replying sending send-failed vote-failed summary-loading summary-failed ai-requested moderation-rejected comment-too-long delete-failed deleted-comment moderation-pending own delete-confirm" class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 42件</span>
+          <span data-state="no-comments" class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 0件</span>
+          <span data-state="no-summary" class="inline-flex items-center gap-1.5 text-sm text-ink-muted tabular-nums">コメント 3件</span>
           <ui-button data-state="own delete-confirm" variant="text" size="sm" href="SCR-3.html?state=delete-confirm">削除</ui-button>
         </div>
       </article>
@@ -70,7 +72,7 @@
           <span><span class="font-bold text-ink">taro</span> さんに返信</span>
           <a href="SCR-3.html" aria-label="返信をやめる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">✕</a>
         </div>
-        <div class="flex items-end gap-2">
+        <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
             <ui-text-field data-state="default no-comments no-new long vote-failed replying summary-loading no-summary summary-failed ai-requested moderation-pending deleted-comment delete-failed own delete-confirm" label="コメント" hide-label placeholder="コメントを書く（@ai で AI に聞けます）" max="2,000"></ui-text-field>
             <ui-text-field data-state="sending send-failed moderation-rejected" label="コメント" hide-label value="冷凍の日付はマスキングテープに書いています" max="2,000" count="21"></ui-text-field>
@@ -86,24 +88,24 @@
       </div>
     </section>
 
-    <div data-ui="SCR-3/new-jump" data-rules="UI-15" data-state="default replying sending send-failed long vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed"
+    <div data-ui="SCR-3/new-jump" data-rules="UI-15" data-state="default replying sending send-failed long vote-failed summary-loading summary-failed ai-requested moderation-rejected comment-too-long delete-failed"
       class="mt-6 flex items-center justify-between gap-3 rounded-md bg-heat-subtle px-4 py-2">
       <ui-new-badge count="5"></ui-new-badge>
       <ui-button href="#new-1" variant="text" size="sm">次の新着へ ↓</ui-button>
     </div>
 
     <section data-ui="SCR-3/comments" data-rules="UI-2 UI-3 UI-4 UI-15 UI-39 UI-44" aria-label="コメント" class="mt-4">
-      <ol data-state="default replying sending send-failed vote-failed summary-loading no-summary summary-failed ai-requested moderation-rejected comment-too-long delete-failed" class="flex flex-col gap-3">
+      <ol data-state="default replying sending send-failed vote-failed summary-loading summary-failed ai-requested moderation-rejected comment-too-long delete-failed" class="flex flex-col gap-3">
         <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
           <!--children-->
-          <ui-comment data-state="default vote-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。
+          <ui-comment data-state="default vote-failed summary-loading summary-failed ai-requested moderation-rejected comment-too-long delete-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。
             <!--children-->
             <ui-comment id="new-1" class="target:bg-heat-subtle rounded-md transition-colors duration-(--duration-glow)" depth="3" author="hana" time="20分前" votes="5" new>汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
           </ui-comment>
           <ui-comment data-state="replying sending send-failed" depth="2" author="taro" time="1時間前" votes="12" vote="up" replying>同じく3日派です。汁気の多いものは最初から冷凍しています。
             <!--children-->
             <ui-comment depth="3" author="hana" time="20分前" votes="5" new>汁物を冷凍するときは、平たく伸ばすと解凍が早いですよ。</ui-comment>
-            <ui-comment data-state="sending" depth="3" author="あなた" time="今" votes="1" sending>冷凍の日付はマスキングテープに書いています</ui-comment>
+            <ui-comment data-state="sending" depth="3" author="あなた" time="今" votes="0" sending>冷凍の日付はマスキングテープに書いています</ui-comment>
           </ui-comment>
         </ui-comment>
         <ui-comment depth="1" author="ken" time="1時間前" votes="21">保存容器を煮沸してから使うだけで、だいぶ持ちが変わりました。
@@ -137,7 +139,7 @@
         <ui-comment depth="1" author="mio" time="3時間前" votes="8">和え物は当日と翌日だけにしています。</ui-comment>
       </ol>
 
-      <ol data-state="no-new" class="flex flex-col gap-3">
+      <ol data-state="no-new no-summary" class="flex flex-col gap-3">
         <ui-comment depth="1" author="mikan" time="2時間前" votes="34">冷蔵は3日まで、と決めています。4日目に残っていたら火を通して冷凍に回します。
           <!--children-->
           <ui-comment depth="2" author="taro" time="1時間前" votes="12" vote="up">同じく3日派です。汁気の多いものは最初から冷凍しています。</ui-comment>

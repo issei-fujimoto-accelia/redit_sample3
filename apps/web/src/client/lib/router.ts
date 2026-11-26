@@ -47,12 +47,28 @@ export const useScrollRestore = (ready: boolean) => {
   }, [ready]);
 };
 
+/** SPA の中で何回進んだか（履歴の state に持つ）。0 なら、戻る先は SPA の外 */
+const depth = () => (history.state as { depth?: number } | null)?.depth ?? 0;
+
+/** SPA の中に戻れる前の画面があるか */
+export const canGoBack = () => depth() > 0;
+
+/**
+ * 前の画面へ戻る（UI-16：一覧のスクロールの位置を戻す）。
+ * SPA の中に前の画面がなければ fallback へ置き換えて移る
+ */
+export const goBack = (fallback: string) => {
+  if (canGoBack()) history.back();
+  else navigate(fallback, { replace: true });
+};
+
 export const navigate = (href: string, { replace = false } = {}) => {
   const from = location.pathname;
+  const d = depth();
   // 離れる画面のスクロールの位置を、その履歴に残す
   history.replaceState({ ...(history.state ?? {}), scrollY: window.scrollY }, "");
-  if (replace) history.replaceState({ scrollY: 0 }, "", href);
-  else history.pushState({ scrollY: 0 }, "", href);
+  if (replace) history.replaceState({ scrollY: 0, depth: d }, "", href);
+  else history.pushState({ scrollY: 0, depth: d + 1 }, "", href);
   pendingScrollY = null;
   withTransition(
     () => {
@@ -78,6 +94,8 @@ export const startRouter = () => {
     if (url.origin !== location.origin || url.pathname.startsWith("/api/") || url.pathname.endsWith(".html")) return;
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return; // ページ内の移動
     e.preventDefault();
+    // ヘッダーの戻る（data-back）は、SPA の中に前の画面があれば履歴を戻る
+    if (a.hasAttribute("data-back") && canGoBack()) return history.back();
     navigate(url.pathname + url.search + url.hash);
   });
   let current = location.pathname;

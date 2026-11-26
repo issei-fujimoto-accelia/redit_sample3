@@ -37,6 +37,8 @@ IMPLEMENTATION_PLAN の W-23 を実装する。テストのレベルとファイ
 - TDD で進める（失敗するテスト、最小の実装、通過）。
 - 手動の確認は、エージェントが固定データを撮影し `ui_diff.py` で照合して、結果をユーザーに見せる
 
+- 031 で、要約（summary-loading、no-summary、summary-failed）、ai-requested、moderation-rejected の表示と固定データを作った。032 は、実際の AI（要約、AI コメント、モデレーション）で表示を確かめ、足りない点を直す
+
 ## Acceptance criteria
 
 - [ ] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる

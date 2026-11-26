@@ -335,7 +335,10 @@ defineComponent("ui-comment", {
     const ai = (a.ai !== undefined);
     const deleted = (a.deleted !== undefined);
     const own = (a.own !== undefined) && !deleted;
-    const [body, children = ""] = content.split("<!--children-->");
+    // 入れ子の返信も同じ印を含むため、最初の印だけで分ける
+    const mark = content.indexOf("<!--children-->");
+    const body = mark < 0 ? content : content.slice(0, mark);
+    const children = mark < 0 ? "" : content.slice(mark + "<!--children-->".length).trim();
     const more = a.more
       ? `<div class="mt-1"><ui-button variant="text" size="sm">続きの返信 ${esc(a.more)}件</ui-button></div>`
       : "";

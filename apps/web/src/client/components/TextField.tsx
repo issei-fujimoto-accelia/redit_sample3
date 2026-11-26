@@ -74,7 +74,7 @@ export const TextField = (p: TextFieldProps) => {
           )}
           {p.max !== undefined && (
             <span data-ui="CMP-13/counter" class={`text-sm tabular-nums ${p.error ? "font-bold text-danger" : "text-ink-muted"}`}>
-              {String(p.count ?? 0)}/{String(p.max)}
+              {(p.count ?? 0).toLocaleString("ja-JP")}/{p.max.toLocaleString("ja-JP")}
             </span>
           )}
         </div>
