@@ -2,18 +2,11 @@
 // FeedLayout：ヘッダー、サイドバー（デスクトップ）、本文、下部タブ（モバイル）。SCR-1、SCR-2、SCR-5
 // PageLayout：ヘッダーと本文。SCR-3、SCR-4、SCR-6
 import type { Child } from "hono/jsx";
-import { useEffect } from "hono/jsx/dom";
 import { Sidebar } from "./components/Sidebar";
 import { type TabKey, TabBar } from "./components/TabBar";
 import { type SidebarFixture, useMyCommunities } from "./lib/myCommunities";
 import { useScrollRestore } from "./lib/router";
 
-/** 画面の ID を body に付ける（モックと同じく body が SCR-N） */
-export const useScreen = (id: string) => {
-  useEffect(() => {
-    document.body.dataset.ui = id;
-  }, [id]);
-};
 
 export const FeedLayout = (p: {
   screen: string;
@@ -28,7 +21,6 @@ export const FeedLayout = (p: {
   children: Child;
   after?: Child;
 }) => {
-  useScreen(p.screen);
   useScrollRestore(p.ready ?? true);
   const { list: communities } = useMyCommunities(p.sidebarFixture);
   return (
@@ -51,7 +43,6 @@ export const FeedLayout = (p: {
 };
 
 export const PageLayout = (p: { screen: string; header: Child; mainClass: string; ready?: boolean; children: Child; after?: Child }) => {
-  useScreen(p.screen);
   useScrollRestore(p.ready ?? true);
   return (
     <>

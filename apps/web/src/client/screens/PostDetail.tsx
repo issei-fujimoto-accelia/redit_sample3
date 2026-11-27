@@ -249,6 +249,9 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
     if (fixture) return;
     let tries = 0;
     let stopped = false;
+    // 画面を外しても後始末が呼ばれないことがある（main.tsx）。パスが変わったら止める
+    const path = location.pathname;
+    const left = () => location.pathname !== path;
     let timer: ReturnType<typeof setTimeout> | undefined;
     polls.current.set(commentId, () => {
       stopped = true;
@@ -257,8 +260,9 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
     const poll = async () => {
       tries++;
       try {
+        if (left()) return;
         const res = await api.api.comments[":id"].replies.$get({ param: { id: commentId } });
-        if (stopped) return;
+        if (stopped || left()) return;
         if (res.status === 404) {
           // コメントが削除か非表示になった。AI は返信しないので、待つのをやめる
           stopWaiting(commentId);
