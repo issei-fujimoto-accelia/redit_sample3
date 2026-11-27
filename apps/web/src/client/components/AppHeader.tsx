@@ -13,7 +13,7 @@ export const AppHeader = ({ heading, back, close, postHref, children }: AppHeade
       {Icon.back()}
     </a>
   ) : close ? (
-    <a href={close} aria-label="閉じる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">
+    <a href={close} data-back aria-label="閉じる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle">
       {Icon.close()}
     </a>
   ) : (

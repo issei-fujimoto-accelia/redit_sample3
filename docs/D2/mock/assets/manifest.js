@@ -1,6 +1,6 @@
 // 自動生成（mock_index.py）。直接編集しない。
 window.MOCK_MANIFEST = {
- "generated": "2026-11-27T01:15:17",
+ "generated": "2026-11-27T03:40:16",
  "viewports": {
   "ios": [
    390,

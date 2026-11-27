@@ -56,14 +56,11 @@
         <ui-button data-state="draft-restored sending send-failed suggest-failed moderation-rejected body-too-long" variant="secondary" size="sm" href="SCR-4.html?state=suggesting">AI で提案</ui-button>
         <ui-button data-state="suggesting" variant="secondary" size="sm" busy disabled>AI で提案</ui-button>
         <ui-button data-state="suggested" variant="secondary" size="sm" href="SCR-4.html?state=suggesting">AI で提案</ui-button>
-        <span data-state="default prefilled ready title-too-long suggest-disabled" class="text-sm text-ink-muted">本文を書くと、AI がタイトルを提案できます</span>
+        <span data-state="default prefilled ready title-too-long suggest-disabled communities-loading communities-error no-communities" class="text-sm text-ink-muted">本文を書くと、AI がタイトルを提案できます</span>
       </div>
       <div data-state="suggested" class="flex flex-col gap-2" role="list" aria-label="タイトルの案">
         <div role="listitem"><a href="SCR-4.html?state=ready" class="flex min-h-11 items-start gap-2 rounded-md border border-line-soft bg-surface-raised px-3 py-2 text-base text-ink hover:border-line">
           <ui-ai-badge class="mt-0.5 shrink-0"></ui-ai-badge><span>作り置きは冷蔵で何日もつ？みんなの目安を教えて</span>
-        </a></div>
-        <div role="listitem"><a href="SCR-4.html?state=ready" class="flex min-h-11 items-start gap-2 rounded-md border border-line-soft bg-surface-raised px-3 py-2 text-base text-ink hover:border-line">
-          <ui-ai-badge class="mt-0.5 shrink-0"></ui-ai-badge><span>作り置きの保存期間、冷蔵と冷凍で決めていること</span>
         </a></div>
       </div>
     </div>
