@@ -5,7 +5,8 @@ import { ToastHost } from "./lib/toast";
 import { Home } from "./screens/Home";
 import { Community } from "./screens/Community";
 import { PostDetail } from "./screens/PostDetail";
-import { NotFound, Scr5, Scr6 } from "./screens/placeholders";
+import { Explore } from "./screens/Explore";
+import { NotFound, Scr6 } from "./screens/placeholders";
 import { Submit } from "./screens/Submit";
 import "./styles/app.css";
 
@@ -20,7 +21,7 @@ const Screen = ({ route }: { route: Route }) => {
     case "SCR-4":
       return <Submit />;
     case "SCR-5":
-      return <Scr5 />;
+      return <Explore />;
     case "SCR-6":
       return <Scr6 />;
     default:
