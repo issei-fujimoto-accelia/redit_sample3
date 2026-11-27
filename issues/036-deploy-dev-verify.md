@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: doing
 type: feature
 plan: [W-27]
 requirements: [NFR-6, NFR-7]

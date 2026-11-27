@@ -9,6 +9,9 @@
     "types": "wrangler types --env dev",
     "db:migrate:local": "wrangler d1 migrations apply board-db-dev --env dev --local",
     "db:seed:local": "wrangler d1 execute board-db-dev --env dev --local --file seed/dev.sql",
+    "db:migrate:dev": "wrangler d1 migrations apply board-db-dev --env dev --remote",
+    "db:seed:dev": "wrangler d1 execute board-db-dev --env dev --remote --file seed/dev.sql",
+    "deploy:dev": "wrangler deploy --env dev --var APP_VERSION:$(git rev-parse --short HEAD)",
     "build:types": "tsc -p tsconfig.types.json"
   },
   "dependencies": {

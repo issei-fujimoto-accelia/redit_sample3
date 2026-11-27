@@ -248,9 +248,9 @@ sequenceDiagram
 
 | 手順 | コマンドの例 |
 |---|---|
-| D1 のマイグレーション | `wrangler d1 migrations apply board-db-dev --env dev --remote` |
-| api のデプロイ | `wrangler deploy --env dev`（`apps/api`） |
-| web のビルドとデプロイ | `CLOUDFLARE_ENV=dev vite build` の後に `wrangler deploy`（`apps/web`） |
+| D1 のマイグレーション | `wrangler d1 migrations apply board-db-dev --env dev --remote`（`npm run db:migrate:dev -w @board/api`） |
+| api のデプロイ | `wrangler deploy --env dev --var APP_VERSION:<コミットの ID>`（`npm run deploy:dev -w @board/api`） |
+| web のビルドとデプロイ | `CLOUDFLARE_ENV=dev vite build` の後に `wrangler deploy`（`npm run deploy:dev -w @board/web`）。env はビルドのときに決まり、`wrangler deploy` はビルドの出力の設定を使う |
 
 - api を web より先にデプロイする。API の変更は後方互換にする（ADR-1）。
 - フロントエンドだけを直したときは、web だけをデプロイする。
