@@ -4,7 +4,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { createAiComment, mentionsAi } from "../ai/comment";
 import { isSync, moderate } from "../ai/moderation";
-import { findComment, recountComments, VISIBLE_COMMENT } from "../lib/comments";
+import { directReplies, findComment, recountComments, VISIBLE_COMMENT } from "../lib/comments";
 import { VISIBLE_POST } from "../lib/communities";
 import { apiError } from "../lib/errors";
 import type { AppEnv } from "../lib/user";
@@ -87,7 +87,18 @@ export const postComments = new Hono<AppEnv>().post("/", validate("json", create
 });
 
 /** /api/comments/:id */
-export const comments = new Hono<AppEnv>().delete("/:id", async (c) => {
+export const comments = new Hono<AppEnv>()
+  .get("/:id/replies", async (c) => {
+    const id = c.req.param("id");
+    const db = c.env.DB;
+    const found = await db
+      .prepare(`SELECT k.id FROM comments k JOIN posts p ON p.id = k.post_id WHERE k.id = ? AND ${VISIBLE_COMMENT} AND ${VISIBLE_POST}`)
+      .bind(id)
+      .first();
+    if (!found) return apiError(c, 404, "not_found", "コメントが見つかりません");
+    return c.json({ items: await directReplies(db, c.var.user, id) });
+  })
+  .delete("/:id", async (c) => {
   const id = c.req.param("id");
   const db = c.env.DB;
   const row = await db

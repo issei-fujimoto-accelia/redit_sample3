@@ -17,6 +17,8 @@
 | meta | CMP-14/meta | 新着の印、作成者か AI の印（CMP-15）、経過時間、判定待ちの印（CMP-16） | ○ |
 | body | CMP-14/body | 本文 | ○ |
 | actions | CMP-14/actions | 投票（CMP-2 の sm）、「返信」、自分のコメントなら「削除」 | ○ |
+| ai-pending | CMP-14/ai-pending | AI の返信を作成中か、届いていないことの案内（CMP-15 と文） | ― |
+| reply | ― | 返信の入力（画面が渡す。SCR-3/reply）。actions の下、返信の上に置く | ― |
 | children | ― | 返信（入れ子の ui-comment） | ― |
 
 ## 受け取る値
@@ -38,6 +40,7 @@
 | replying | ― | なし | 真偽 | 返信先になっている |
 | sending | ― | なし | 真偽 | 送信中（自分の追加したコメント）。旧名 pending は GLOSSARY の「未判定」と重なるため改めた |
 | more | ― | なし | 文字列 | 畳んだ返信の件数。渡すと「続きの返信 N件」 |
+| ai-pending | ― | なし | waiting, late | AI の返信の待ち。waiting は作成中、late は届いていない案内 |
 
 ## 状態と変種
 
@@ -58,6 +61,7 @@
 | 状態 | moderation-pending | meta の末尾に CMP-16 | moderation-pending |
 | 状態 | deleted | 本文の代わりに「このコメントは削除されました」を text-ink-muted で示す。投票、「返信」、「削除」は出さない | deleted |
 | 状態 | collapsed | 子の代わりに「続きの返信 N件」（CMP-1 の text） | more |
+| 状態 | ai-pending | actions の下に CMP-15 と案内の文（text-sm、text-ink-muted） | ai-pending |
 
 ## 大きさと伸び縮み
 
@@ -81,7 +85,7 @@
 | role | article。ツリーは入れ子の list で深さを伝える |
 | 名前 | 「{作成者}のコメント」。AI コメントは「AI のコメント」、削除済みは「削除されたコメント」 |
 | キー操作 | Tab で投票、返信の順に移る |
-| 読み上げ | 新着は「新着」、深さは list の入れ子で伝える。線は aria-hidden |
+| 読み上げ | 新着は「新着」、深さは list の入れ子で伝える。線は aria-hidden。ai-pending は role="status" で、出たときと「届いていない」に変わったときに読む。AI の返信が届いたことは読み上げない（返信が list に加わる） |
 
 ## 規則と理由
 

@@ -39,6 +39,10 @@ export type CommentProps = {
   onReply?: () => void;
   onDelete?: () => void;
   onMore?: () => void;
+  /** AI の返信の待ち（waiting：作成中、late：届いていない）。FR-A-9 */
+  aiPending?: "waiting" | "late";
+  /** 返信の入力（画面が渡す。SCR-3/reply） */
+  replyForm?: Child;
   children?: Child;
 };
 
@@ -92,6 +96,13 @@ export const Comment = (p: CommentProps) => {
               )}
             </div>
           )}
+          {p.aiPending && !deleted && (
+            <p data-ui="CMP-14/ai-pending" role="status" class="mt-1 flex items-center gap-2 text-sm text-ink-muted">
+              <AiBadge />
+              {p.aiPending === "late" ? "AI の返信はまだ届いていません。少し後に開き直すと表示されます。" : "AI が返信を作成中です"}
+            </p>
+          )}
+          {!deleted && p.replyForm}
         </div>
         {p.children && <ol class="mt-1 flex flex-col gap-1">{p.children}</ol>}
         {p.more ? (

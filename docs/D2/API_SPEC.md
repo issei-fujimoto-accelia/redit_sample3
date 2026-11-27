@@ -121,6 +121,7 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 | `DELETE /api/posts/:id` | 投稿の削除 | FR-P-4, FR-P-5 |
 | `GET /api/posts/:id/summary` | 要約 | FR-S-1, FR-S-2 |
 | `POST /api/posts/:id/comments` | コメントと返信の作成 | FR-K-1, FR-K-2, FR-K-6, FR-M-1, FR-A-1 |
+| `GET /api/comments/:id/replies` | コメントの直下の返信 | FR-A-9 |
 | `DELETE /api/comments/:id` | コメントの削除 | FR-K-4, FR-K-5 |
 | `POST /api/votes` | 投票、取り消し、切り替え | FR-V-1, FR-V-2, FR-V-3, FR-V-4, FR-A-8 |
 | `POST /api/title-suggestions` | タイトル提案 | FR-T-1, FR-T-3 |
@@ -199,8 +200,14 @@ api の Worker が提供する API を定める。SPA は web の Worker を通�
 
 - 入力：`{ "body": string, "parentId": string | null }`
 - 応答 201：`{ "comment": Comment, "aiRequested": boolean }`
-- `aiRequested` は、本文に「@ai」を含み、AI コメントの作成を始めたとき true にする。SPA は、画面を開き直すまで「AI が返信を作成中」と表示する（FR-A-3, FR-A-9）
+- `aiRequested` は、本文に「@ai」を含み、AI コメントの作成を始めたとき true にする。SPA は `GET /api/comments/:id/replies` で AI の返信が届くまで「AI が返信を作成中」と表示し、届いたら表示する（FR-A-3, FR-A-9）
 - エラー：400 `validation_error`、400 `invalid_parent`、404、422 `moderation_rejected`
+
+### `GET /api/comments/:id/replies`
+
+- 応答 200：`{ "items": Comment[] }`。コメントの直下の、表示する返信を古い順に返す。返信の返信は含めない（`replies` は空）
+- 既読の時刻を使わず、動かさない（`isNew` は false）。SPA が AI の返信を待つ間に取り直しても、新着の印を崩さないため
+- エラー：404（コメントが見つからない、削除済み、非表示、投稿が表示されない）
 
 ### `DELETE /api/comments/:id`
 
