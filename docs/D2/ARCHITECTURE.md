@@ -101,8 +101,8 @@ sequenceDiagram
   P->>D: AI コメントを保存（モデル、ログ ID）
 ```
 
-- api はコメントの作成の応答に `aiRequested` を返す。SPA は画面を開き直すまで作成中であることを表示する（FR-A-9）。
-- SPA は、投稿を開き直すか再読み込みしたときに AI コメントを表示する（FR-A-3）。
+- api はコメントの作成の応答に `aiRequested` を返す。SPA は、そのコメントの下に作成中であることを表示し、`GET /api/comments/:id/replies` を3秒おきに30秒まで取り直す。AI の返信が届いたら表示し、届かなければ開き直すよう案内する（FR-A-9）。
+- 取り直しは返信だけを取り、既読の時刻を動かさない（投稿の取得は既読にするため使わない）。
 - 振り分けの方法は ADR-7 に従う。
 - 使われたモデルは `getLog(logId)` で取る。ログは遅れて記録されるため1秒おきに3回まで試し、取れなければ指定したモデル名（`dynamic/board-reply`）を保存する。
 - 非同期方式では、判定の後に AI コメントを作る。応答の後の AI の呼び出しを並列にしない（12節の3）。不適切と判定したコメントには作らない。
@@ -239,8 +239,9 @@ sequenceDiagram
 
 ### 11.4 ローカル開発
 
-- web は `vite dev`（`@cloudflare/vite-plugin`）、api は `wrangler dev --env dev` で動かす。
-- Service Binding は、ローカルで動く2つの Worker の間でつなぐ。
+- web は `vite dev`（`@cloudflare/vite-plugin`。画面は HMR）、api は `wrangler dev --env dev` で、別のプロセスとして動かす（`npm run dev -w <パッケージ>`）。
+- Service Binding は、開発用のレジストリ（ローカルで動く Worker の一覧）でつながる。wrangler と Vite のプラグインでは、レジストリの既定の場所が違う（wrangler 4.168 は `~/.config/.wrangler/registry`、プラグインの miniflare は `~/.config/cloudflare/dev-registry/v5`）。そのため両方の `dev` の命令で `CLOUDFLARE_DEV_REGISTRY_PATH` をリポジトリの `.wrangler/dev-registry` にそろえる（2026-11-26）。
+- D1 のローカルの状態は `apps/api/.wrangler/state` を使う。
 - D1 はローカルで再現される。AI バインディングは本物に接続し、課金される（OV-32）。
 
 ### 11.5 デプロイ

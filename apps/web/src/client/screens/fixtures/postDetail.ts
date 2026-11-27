@@ -119,3 +119,8 @@ export const longComments = (): CommentNode[] => {
 
 export const FIXTURE_SUMMARY =
   "冷蔵の作り置きは3日までとする人が多く、残ったものは火を通して冷凍に回すという意見がまとまっています。保存容器の消毒や、冷凍時に日付を書く工夫も挙がっています。";
+
+/** ai-requested、ai-late：AI の返信を待っている自分のコメント */
+export const aiWaitingComment = (min: number): CommentNode => ({
+  ...cm({ id: "fc-ai-wait", author: "あなた", min, body: "@ai 冷凍したご飯は何日もちますか？", score: 0, own: true }),
+});

@@ -335,10 +335,13 @@ defineComponent("ui-comment", {
     const ai = (a.ai !== undefined);
     const deleted = (a.deleted !== undefined);
     const own = (a.own !== undefined) && !deleted;
-    // 入れ子の返信も同じ印を含むため、最初の印だけで分ける
+    // 入れ子の返信も同じ印を含むため、最初の印だけで分ける。<!--reply--> は返信の入力（SCR-3/reply）
     const mark = content.indexOf("<!--children-->");
-    const body = mark < 0 ? content : content.slice(0, mark);
+    const head = mark < 0 ? content : content.slice(0, mark);
     const children = mark < 0 ? "" : content.slice(mark + "<!--children-->".length).trim();
+    const rmark = head.indexOf("<!--reply-->");
+    const body = rmark < 0 ? head : head.slice(0, rmark);
+    const replyForm = rmark < 0 ? "" : head.slice(rmark + "<!--reply-->".length);
     const more = a.more
       ? `<div class="mt-1"><ui-button variant="text" size="sm">続きの返信 ${esc(a.more)}件</ui-button></div>`
       : "";
@@ -364,6 +367,8 @@ defineComponent("ui-comment", {
           </div>
           <div data-ui="CMP-14/body" class="mt-1 max-w-measure text-base ${deleted ? "text-ink-muted" : "text-ink"}">${deleted ? "このコメントは削除されました" : body}</div>
           ${actions}
+          ${a.aiPending ? `<p data-ui="CMP-14/ai-pending" role="status" class="mt-1 flex items-center gap-2 text-sm text-ink-muted"><ui-ai-badge></ui-ai-badge>${a.aiPending === "late" ? "AI の返信はまだ届いていません。少し後に開き直すと表示されます。" : "AI が返信を作成中です"}</p>` : ""}
+          ${replyForm}
         </div>
         ${children ? `<ol class="mt-1 flex flex-col gap-1">${children}</ol>` : ""}${more}
       </article>

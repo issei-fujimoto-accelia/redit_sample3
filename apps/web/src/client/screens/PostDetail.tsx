@@ -1,5 +1,4 @@
 // SCR-3 投稿の詳細（FR-P-3、FR-P-4、FR-P-5、FR-K-1、FR-K-2、FR-K-4、FR-K-5、FR-K-6、FR-R-3、FR-R-6、FR-V-1、FR-S-1、FR-A-9、FR-M-5、FR-M-8）
-import { charCount, LIMITS } from "@board/shared";
 import { useEffect, useRef, useState } from "hono/jsx/dom";
 import { AiBadge } from "../components/AiBadge";
 import { AppHeader } from "../components/AppHeader";
@@ -10,7 +9,6 @@ import { NewBadge } from "../components/NewBadge";
 import { PendingBadge } from "../components/PendingBadge";
 import { Skeleton } from "../components/Skeleton";
 import { StateMessage } from "../components/StateMessage";
-import { TextField } from "../components/TextField";
 import { Vote } from "../components/Vote";
 import { PageLayout } from "../layout";
 import { api } from "../lib/api";
@@ -27,7 +25,7 @@ import {
 } from "../lib/commentTree";
 import { fixtureState } from "../lib/fixture";
 import { compactCount, relativeTime } from "../lib/format";
-import { moderationLabel, rejectedCategory } from "../lib/moderation";
+import { rejectedCategory } from "../lib/moderation";
 import { invalidateMyCommunities } from "../lib/myCommunities";
 import { optimistic } from "../lib/optimistic";
 import { type DetailState, type SummaryState, usePostDetail, useSummary } from "../lib/postDetail";
@@ -36,12 +34,17 @@ import { goBack } from "../lib/router";
 import { showToast } from "../lib/toast";
 import { applyVote, toVoteValue, VOTE_FAILED } from "../lib/vote";
 import { paths } from "../routes";
-import { FIXTURE_SUMMARY, fixturePost, fullComments, longComments, noNewComments, ownComments } from "./fixtures/postDetail";
+import { aiWaitingComment, FIXTURE_SUMMARY, fixturePost, fullComments, longComments, noNewComments, ownComments } from "./fixtures/postDetail";
+import { CommentForm, type SendResult } from "./CommentForm";
 import { NotFound } from "./placeholders";
 
 const DELETE_FAILED = "削除できませんでした。もう一度お試しください。";
-const MAX = LIMITS.commentBody.max;
 const COMPOSER_INPUT = "composer-input";
+const REPLY_INPUT = "reply-input";
+const FIXTURE_TEXT = "冷凍の日付はマスキングテープに書いています";
+/** AI の返信を待つ間隔と回数（3秒おきに30秒まで。ARCHITECTURE 4.4） */
+const AI_POLL_MS = 3000;
+const AI_POLL_TRIES = 10;
 
 /** モデル名は提供元の接頭辞（@cf/meta/ など）を除いて出す（CMP-15 の model） */
 const shortModel = (m: string | null) => (m ? m.replace(/^@cf\/[^/]+\//, "") : undefined);
@@ -74,6 +77,9 @@ const fixtureDetail = (state: string): DetailState => {
       });
       return { status: "ok", post: fixturePost(), comments };
     }
+    case "ai-requested":
+    case "ai-late":
+      return { status: "ok", post: fixturePost(), comments: [...fullComments(), aiWaitingComment(state === "ai-late" ? 1 : 0)] };
     default:
       return { status: "ok", post: fixturePost(), comments: fullComments() };
   }
@@ -119,30 +125,33 @@ const Paragraphs = ({ text }: { text: string }) => (
 
 type Res = { ok: boolean; status: number; json(): Promise<unknown> };
 type Confirm = { kind: "post" } | { kind: "comment"; id: string } | null;
-type Send = "idle" | "sending" | "failed";
 
 export const PostDetail = ({ communityId, id }: { communityId: string; id: string }) => {
   const fixture = fixtureState();
   const { state, setState, reload, refresh } = usePostDetail(id, fixture ? () => fixtureDetail(fixture) : null, fixture);
   const ok = state.status === "ok" ? state : null;
+  /** 取り直しの応答を受けたときの、今のコメントの木（古い closure を使わない） */
+  const latestComments = useRef<CommentNode[]>([]);
+  latestComments.current = ok?.comments ?? [];
   const summary = useSummary(id, ok ? ok.post.commentCount : null, fixture ? fixtureSummary(fixture) : null);
 
-  // コメント入力（SCR-3/composer）
+  // 返信の入力（SCR-3/reply）を開いているコメント
   const startReplying = fixture === "replying" || fixture === "sending" || fixture === "send-failed";
-  const [text, setText] = useState(
-    fixture === "sending" || fixture === "send-failed" || fixture === "moderation-rejected"
-      ? "冷凍の日付はマスキングテープに書いています"
-      : fixture === "comment-too-long"
-        ? "（とても長いコメント）"
-        : "",
-  );
   const [replyTo, setReplyTo] = useState<{ id: string; name: string; ai: boolean } | null>(
     startReplying ? { id: "fc-taro", name: "taro", ai: false } : null,
   );
-  const [send, setSend] = useState<Send>(fixture === "sending" ? "sending" : fixture === "send-failed" ? "failed" : "idle");
-  const [aiRequested, setAiRequested] = useState(fixture === "ai-requested");
-  // 拒否の理由。undefined は拒否されていない、null は分類なし
-  const [rejected, setRejected] = useState<string | null | undefined>(fixture === "moderation-rejected" ? "S10" : undefined);
+  // AI の返信を待っているコメント（FR-A-9）
+  const [aiPending, setAiPending] = useState<Record<string, "waiting" | "late">>(
+    fixture === "ai-requested" ? { "fc-ai-wait": "waiting" } : fixture === "ai-late" ? { "fc-ai-wait": "late" } : {},
+  );
+  /** コメントごとの取り直しの止め方。画面を離れたら、すべて止める */
+  const polls = useRef(new Map<string, () => void>());
+  useEffect(() => () => polls.current.forEach((stop) => stop()), []);
+  const stopWaiting = (commentId: string) => {
+    polls.current.get(commentId)?.();
+    polls.current.delete(commentId);
+    setAiPending(({ [commentId]: _, ...rest }) => rest);
+  };
 
   // コメントのツリーの表示
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -224,56 +233,104 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
     });
   };
 
-  // 返信（FR-K-2、FR-K-6）
+  // 返信（FR-K-2、FR-K-6）。押したコメントの直下に入力欄を開く（UI-17）
   const startReply = (c: CommentNode) => {
     setReplyTo({ id: c.id, name: c.author?.name ?? "", ai: c.isAi });
-    requestAnimationFrame(() => document.getElementById(COMPOSER_INPUT)?.focus());
+    requestAnimationFrame(() => document.getElementById(REPLY_INPUT)?.focus());
   };
 
-  // 送信（FR-K-1）。結果を待たずに追加し、失敗したら取り除いて入力を保つ
-  const count = fixture === "comment-too-long" ? 2013 : charCount(text);
-  const tooLong = count > MAX;
-  const canSend = count >= LIMITS.commentBody.min && !tooLong && send !== "sending";
-  const submit = async () => {
-    if (!ok || !canSend) return;
-    const body = text.trim();
-    const parent = replyTo ? findComment(ok.comments, replyTo.id) : null;
-    if (replyTo && !parent) {
+  /**
+   * AI の返信を待つ（FR-A-9）。3秒おきに30秒まで、返信だけを取り直す（既読の時刻は動かさない）。
+   * 届いたら返信として足し、届かなければ開き直すよう案内する
+   */
+  const waitForAi = (commentId: string) => {
+    polls.current.get(commentId)?.();
+    setAiPending((m) => ({ ...m, [commentId]: "waiting" }));
+    if (fixture) return;
+    let tries = 0;
+    let stopped = false;
+    // 画面を外しても後始末が呼ばれないことがある（main.tsx）。パスが変わったら止める
+    const path = location.pathname;
+    const left = () => location.pathname !== path;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    polls.current.set(commentId, () => {
+      stopped = true;
+      clearTimeout(timer);
+    });
+    const poll = async () => {
+      tries++;
+      try {
+        if (left()) return;
+        const res = await api.api.comments[":id"].replies.$get({ param: { id: commentId } });
+        if (stopped || left()) return;
+        if (res.status === 404) {
+          // コメントが削除か非表示になった。AI は返信しないので、待つのをやめる
+          stopWaiting(commentId);
+          return;
+        }
+        if (res.ok) {
+          const { items } = (await res.json()) as { items: CommentNode[] };
+          if (stopped) return;
+          // まだ木にない AI の返信だけを足し、足した数だけコメント数を増やす
+          const added = items.filter((c) => c.isAi && !findComment(latestComments.current, c.id));
+          if (items.some((c) => c.isAi)) {
+            if (added.length > 0) {
+              setComments((t) => added.reduce((acc, c) => insertComment(acc, commentId, { ...c, replies: [] }), t));
+              setPost((p) => ({ commentCount: p.commentCount + added.length }));
+              // 5段目のコメントへの返信でも見えるように開く
+              setExpanded((s) => new Set([...s, commentId]));
+            }
+            stopWaiting(commentId);
+            return;
+          }
+        }
+      } catch {
+        // 次の回にもう一度取る
+      }
+      if (stopped) return;
+      if (tries >= AI_POLL_TRIES) {
+        polls.current.delete(commentId);
+        setAiPending((m) => ({ ...m, [commentId]: "late" }));
+      } else timer = setTimeout(poll, AI_POLL_MS);
+    };
+    timer = setTimeout(poll, AI_POLL_MS);
+  };
+
+  /** 送信（FR-K-1、FR-K-2）。結果を待たずに追加し、失敗したら取り除く。入力は CommentForm が保つ */
+  const submitComment = async (body: string, parentId: string | null): Promise<SendResult> => {
+    if (!ok) return { kind: "cancelled" };
+    const parent = parentId ? findComment(ok.comments, parentId) : null;
+    if (parentId && !parent) {
       // 返信先が消えた（削除された）
       setReplyTo(null);
-      return;
+      return { kind: "cancelled" };
     }
     const temp = sendingNode(body, parent?.id ?? null, (parent?.depth ?? 0) + 1);
     setComments((t) => insertComment(t, temp.parentId, temp));
     // 畳んだ返信の中へ送ったときも、追加したコメントが見えるように開く
     if (parent) setExpanded((s) => new Set([...s, ...ancestorsOf(ok.comments, parent.id), parent.id]));
-    setSend("sending");
-    setRejected(undefined);
     try {
       const res = fixture
         ? await fake(false, { comment: { ...temp, id: `sent-${temp.id}` }, aiRequested: body.includes("@ai") })
         : await api.api.posts[":id"].comments.$post({ param: { id }, json: { body, parentId: temp.parentId } });
       if (res.status === 422) {
-        // モデレーションで拒否された（同期方式）。追加したコメントを取り除き、入力を保つ（UI-43）
+        // モデレーションで拒否された（同期方式）。追加したコメントを取り除く（UI-43）
         setComments((t) => removeComment(t, temp.id));
-        setRejected(rejectedCategory(await res.json()));
-        setSend("idle");
-        return;
+        return { kind: "rejected", category: rejectedCategory(await res.json()) };
       }
       if (!res.ok) throw new Error(String(res.status));
-      const { comment, aiRequested: requested } = (await res.json()) as { comment: CommentNode; aiRequested: boolean };
+      const { comment, aiRequested } = (await res.json()) as { comment: CommentNode; aiRequested: boolean };
       setComments((t) => updateComment(t, temp.id, { ...comment, replies: [] }));
       setPost((p) => ({ commentCount: p.commentCount + 1 }));
-      // 送信中に書き足していたら、その内容は残す
-      setText((t) => (t.trim() === body ? "" : t));
-      setReplyTo(null);
-      setSend("idle");
-      if (requested) setAiRequested(true);
+      // 送った返信の入力欄だけを閉じる（その間に別のコメントで開いた欄は閉じない）
+      if (parentId) setReplyTo((r) => (r?.id === parentId ? null : r));
+      if (aiRequested) waitForAi(comment.id);
       setGlowId(comment.id);
       setTimeout(() => setGlowId((g) => (g === comment.id ? null : g)), 1200);
+      return { kind: "ok" };
     } catch {
       setComments((t) => removeComment(t, temp.id));
-      setSend("failed");
+      return { kind: "failed" };
     }
   };
 
@@ -303,7 +360,9 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
     const before = ok.comments;
     const commentId = confirm.id;
     setConfirm(null);
-    if (replyTo?.id === commentId) setReplyTo(null);
+    // 消すコメントか、その返信に開いている入力欄は閉じる。AI の返信も待たない
+    if (replyTo && (replyTo.id === commentId || ancestorsOf(ok.comments, replyTo.id).includes(commentId))) setReplyTo(null);
+    if (aiPending[commentId]) stopWaiting(commentId);
     void optimistic<Res>({
       apply: () => {
         setComments((t) => removeComment(t, commentId));
@@ -349,6 +408,26 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
         onReply={() => startReply(c)}
         onDelete={() => setConfirm({ kind: "comment", id: c.id })}
         onMore={() => setExpanded((s) => new Set([...s, c.id]))}
+        aiPending={aiPending[c.id]}
+        replyForm={
+          replyTo?.id === c.id ? (
+            <CommentForm
+              key={c.id}
+              variant="reply"
+              inputId={REPLY_INPUT}
+              placeholder={replyTo.ai ? "AI に返信" : `${replyTo.name} さんに返信（@ai で AI に聞けます）`}
+              initial={
+                fixture === "sending"
+                  ? { text: FIXTURE_TEXT, send: "sending" }
+                  : fixture === "send-failed"
+                    ? { text: FIXTURE_TEXT, send: "failed" }
+                    : undefined
+              }
+              onSubmit={(body) => submitComment(body, c.id)}
+              onCancel={() => setReplyTo(null)}
+            />
+          ) : undefined
+        }
       >
         {!folded && c.replies.length > 0 ? c.replies.map(renderComment) : undefined}
       </Comment>
@@ -356,7 +435,6 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
   };
 
   const post = ok?.post;
-  const label = rejected === undefined ? null : moderationLabel(rejected);
 
   return (
     <PageLayout
@@ -430,70 +508,19 @@ export const PostDetail = ({ communityId, id }: { communityId: string; id: strin
       )}
 
       {ok && (
-        <section
-          data-ui="SCR-3/composer"
-          class="fixed inset-x-0 bottom-0 z-(--z-sticky) border-t border-line-soft bg-surface-raised px-4 pt-2 pb-4 shadow-raised lg:static lg:mt-6 lg:rounded-md lg:border lg:shadow-none"
-        >
-          <div class="mx-auto flex max-w-feed flex-col gap-2">
-            {send === "failed" && (
-              <p role="alert" class="flex items-center gap-2 text-sm text-danger">
-                送信できませんでした。書いた内容は残っています。
-              </p>
-            )}
-            {aiRequested && (
-              <p role="status" class="flex items-center gap-2 text-sm text-ink-muted">
-                <AiBadge />
-                AI が返信を作成中です。少し後に開き直すと表示されます。
-              </p>
-            )}
-            {rejected !== undefined && (
-              <div>
-                <StateMessage tone="error">
-                  {label ? `この内容は送信できませんでした（${label}）。書き直してもう一度送信できます。` : "この内容は送信できませんでした。書き直してもう一度送信できます。"}
-                </StateMessage>
-              </div>
-            )}
-            {replyTo && (
-              <div class="flex items-center justify-between gap-2 text-sm text-ink-muted">
-                {replyTo.ai ? (
-                  <span>
-                    <span class="font-bold text-ink">AI</span> に返信
-                  </span>
-                ) : (
-                  <span>
-                    <span class="font-bold text-ink">{replyTo.name}</span> さんに返信
-                  </span>
-                )}
-                <button type="button" aria-label="返信をやめる" class="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-surface-subtle" onClick={() => setReplyTo(null)}>
-                  ✕
-                </button>
-              </div>
-            )}
-            <div class="flex items-start gap-2">
-              <div class="min-w-0 flex-1">
-                <TextField
-                  id={COMPOSER_INPUT}
-                  label="コメント"
-                  hideLabel
-                  placeholder="コメントを書く（@ai で AI に聞けます）"
-                  value={text}
-                  max={MAX}
-                  count={count}
-                  error={tooLong ? `コメントは${MAX.toLocaleString("ja-JP")}字以内にしてください（あと${count - MAX}字減らす）` : undefined}
-                  onInput={(v) => {
-                    setText(v);
-                    if (send === "failed") setSend("idle");
-                  }}
-                />
-              </div>
-              <div class="shrink-0">
-                <Button disabled={!canSend} busy={send === "sending"} onClick={() => void submit()}>
-                  {send === "failed" ? "再試行" : "送信"}
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CommentForm
+          variant="composer"
+          inputId={COMPOSER_INPUT}
+          placeholder="コメントを書く（@ai で AI に聞けます）"
+          initial={
+            fixture === "moderation-rejected"
+              ? { text: FIXTURE_TEXT, rejected: "S10" }
+              : fixture === "comment-too-long"
+                ? { text: "（とても長いコメント）", count: 2013 }
+                : undefined
+          }
+          onSubmit={(body) => submitComment(body, null)}
+        />
       )}
 
       {ok && newIds.length > 0 && (

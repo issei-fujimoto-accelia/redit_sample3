@@ -79,6 +79,18 @@ export const findComment = async (db: D1Database, user: string, id: string) => {
 };
 
 /**
+ * コメントの直下の、表示する返信を古い順に返す（FR-A-9。AI の返信が届いたかを画面が確かめる）。
+ * 既読の時刻は使わず、動かさない（isNew は false）。返信の返信は含めない
+ */
+export const directReplies = async (db: D1Database, user: string, parentId: string) => {
+  const { results } = await db
+    .prepare(`${COMMENT_SELECT} WHERE k.parent_id = ?2 AND ${VISIBLE_COMMENT} ORDER BY k.created_at, k.id`)
+    .bind(user, parentId)
+    .all<Row>();
+  return results.map((r) => toComment(r, user));
+};
+
+/**
  * 投稿のコメントを古い順の入れ子にする。
  * 削除済みと非表示は、表示する返信があるときだけ本文を伏せて残す（FR-K-5、DATA_DESIGN 4.1節）。
  */

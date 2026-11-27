@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --env dev",
+    "dev": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.wrangler/dev-registry wrangler dev --env dev",
     "test": "vitest run",
     "typecheck": "wrangler types --env dev && tsc -p . && tsc -p tsconfig.types.json",
     "types": "wrangler types --env dev",

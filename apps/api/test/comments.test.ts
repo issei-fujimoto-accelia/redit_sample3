@@ -189,3 +189,66 @@ describe("コメントの削除", () => {
     expect((await tree()).comments).toEqual([]);
   });
 });
+
+describe("返信の取得（GET /api/comments/:id/replies）", () => {
+  const replies = async (id: string, user = TARO) => {
+    const res = await call("GET", `/api/comments/${id}/replies`, user);
+    return { res, json: (await res.json()) as { items: Comment[] } };
+  };
+
+  it("FR-A-9: 直下の表示する返信を古い順に返す（AI の返信が届いたかを画面が確かめる）", async () => {
+    const { json: parent } = await comment("親");
+    await comment("返信1", parent.comment.id);
+    const { json: r2 } = await comment("返信2", parent.comment.id, TARO);
+    await comment("孫", r2.comment.id);
+    const { res, json } = await replies(parent.comment.id);
+    expect(res.status).toBe(200);
+    expect(json.items.map((c) => c.body)).toEqual(["返信1", "返信2"]);
+    expect(json.items[1].author).toEqual({ name: "taro", isMe: true });
+    expect(json.items.every((c) => c.replies.length === 0 && !c.isNew)).toBe(true);
+  });
+
+  it("削除した返信は含めない", async () => {
+    const { json: parent } = await comment("親");
+    const { json: r } = await comment("消す", parent.comment.id);
+    await call("DELETE", `/api/comments/${r.comment.id}`, HANAKO);
+    expect((await replies(parent.comment.id)).json.items).toEqual([]);
+  });
+
+  it("既読の時刻を動かさない（取り直しで新着の印を崩さない）", async () => {
+    await tree(); // 一度開く
+    const { json: parent } = await comment("親");
+    await replies(parent.comment.id);
+    const { comments: list } = await tree();
+    expect(list.find((c) => c.id === parent.comment.id)?.isNew).toBe(true);
+  });
+
+  it("AI の返信を返し、非表示（拒否）の返信は含めない", async () => {
+    const { json: parent } = await comment("親");
+    const { json: hidden } = await comment("非表示にする", parent.comment.id);
+    await env.DB.prepare("UPDATE comments SET moderation_status = 'hidden' WHERE id = ?").bind(hidden.comment.id).run();
+    await env.DB.prepare(
+      "INSERT INTO comments (id, post_id, parent_id, depth, author_id, body, is_ai, ai_model, moderation_status, created_at) VALUES ('ai1', ?, ?, 2, NULL, 'AI の答え', 1, '@cf/meta/llama-3.1-8b-instruct-fp8-fast', 'passed', ?)",
+    )
+      .bind(postId, parent.comment.id, Date.now())
+      .run();
+    const { json } = await replies(parent.comment.id);
+    expect(json.items.map((c) => [c.body, c.isAi, c.aiModel, c.author])).toEqual([["AI の答え", true, "@cf/meta/llama-3.1-8b-instruct-fp8-fast", null]]);
+  });
+
+  it("非表示のコメントと、削除した投稿のコメントは 404", async () => {
+    const { json: a } = await comment("非表示");
+    await env.DB.prepare("UPDATE comments SET moderation_status = 'hidden' WHERE id = ?").bind(a.comment.id).run();
+    expect((await replies(a.comment.id)).res.status).toBe(404);
+    const { json: b } = await comment("投稿ごと消える");
+    await call("DELETE", `/api/posts/${postId}`, TARO);
+    expect((await replies(b.comment.id)).res.status).toBe(404);
+  });
+
+  it("コメントが見つからなければ 404", async () => {
+    expect((await replies("missing")).res.status).toBe(404);
+    const { json: parent } = await comment("親");
+    await call("DELETE", `/api/comments/${parent.comment.id}`, HANAKO);
+    expect((await replies(parent.comment.id)).res.status).toBe(404);
+  });
+});

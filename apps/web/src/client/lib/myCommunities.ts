@@ -74,7 +74,16 @@ export const useMyCommunities = (fixtureVariant?: SidebarFixture) => {
   const [, setTick] = useState(0);
   useEffect(() => {
     if (fixture) return;
-    const l = () => setTick((n) => n + 1);
+    // 画面を外しても後始末が呼ばれないことがある（hono/jsx/dom 4.13。main.tsx）。
+    // 登録したときとパスが変わっていたら、自分で解除する
+    const path = location.pathname;
+    const l = () => {
+      if (location.pathname !== path) {
+        listeners.delete(l);
+        return;
+      }
+      setTick((n) => n + 1);
+    };
     listeners.add(l);
     if (cache === null && !inflight) void load();
     return () => {
