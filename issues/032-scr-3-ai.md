@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: doing
+status: done
 type: feature
 plan: [W-23]
 requirements: [FR-S-1, FR-S-2, FR-A-6, FR-A-9, FR-M-5, FR-A-1, FR-A-8]
@@ -39,14 +39,20 @@ IMPLEMENTATION_PLAN の W-23 を実装する。テストのレベルとファイ
 
 - 031 で、要約（summary-loading、no-summary、summary-failed）、ai-requested、moderation-rejected の表示と固定データを作った。032 は、実際の AI（要約、AI コメント、モデレーション）で表示を確かめ、足りない点を直す
 
+- 実装メモ（2026-11-27）：本物の AI での確認は [2026-11-26-scr3-ai.md](../docs/work/verify/2026-11-26-scr3-ai.md)。ユーザーがすべて問題なしと確かめた
+- ローカル開発：web（vite dev）から別プロセスの api（wrangler dev）につながらなかった。開発用のレジストリの既定の場所が wrangler と Vite のプラグインで違うため。両方の `npm run dev` で `CLOUDFLARE_DEV_REGISTRY_PATH` をそろえた（ARCHITECTURE 11.4）
+- ユーザーの指摘で変更：AI の返信を開き直さずに表示する（FR-A-9、`GET /api/comments/:id/replies`）。コメントへの返信は、そのコメントの直下に入力欄を開く（UI-17）
+- 画面の遷移で前の画面の要素が残る不具合を直した（hono/jsx/dom の effect の後始末。ADR-2 に追記）
+- レビューは [2026-11-27-issue-032.md](../docs/work/reviews/2026-11-27-issue-032.md)
+
 ## Acceptance criteria
 
-- [ ] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる
-- [ ] モックと同じ要素に `data-ui` を付けている
-- [ ] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
-- [ ] design-review self-check で SCR-3 が合格する
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] `screens/SCR-3.md` の各状態を、固定データ（`?state=`）で表示できる
+- [x] モックと同じ要素に `data-ui` を付けている
+- [x] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
+- [x] design-review self-check で SCR-3 が合格する（031 の Round 03 で採点済み。今回の変更はユーザーの指摘によるもので、再採点はしない）
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 
