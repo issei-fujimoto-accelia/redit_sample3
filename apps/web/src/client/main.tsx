@@ -6,7 +6,8 @@ import { Home } from "./screens/Home";
 import { Community } from "./screens/Community";
 import { PostDetail } from "./screens/PostDetail";
 import { Explore } from "./screens/Explore";
-import { NotFound, Scr6 } from "./screens/placeholders";
+import { CreateCommunity } from "./screens/CreateCommunity";
+import { NotFound } from "./screens/NotFound";
 import { Submit } from "./screens/Submit";
 import "./styles/app.css";
 
@@ -23,7 +24,7 @@ const Screen = ({ route }: { route: Route }) => {
     case "SCR-5":
       return <Explore />;
     case "SCR-6":
-      return <Scr6 />;
+      return <CreateCommunity />;
     default:
       return <NotFound />;
   }

@@ -36,7 +36,7 @@ import { applyVote, toVoteValue, VOTE_FAILED } from "../lib/vote";
 import { paths } from "../routes";
 import { aiWaitingComment, FIXTURE_SUMMARY, fixturePost, fullComments, longComments, noNewComments, ownComments } from "./fixtures/postDetail";
 import { CommentForm, type SendResult } from "./CommentForm";
-import { NotFound } from "./placeholders";
+import { NotFound } from "./NotFound";
 
 const DELETE_FAILED = "削除できませんでした。もう一度お試しください。";
 const COMPOSER_INPUT = "composer-input";

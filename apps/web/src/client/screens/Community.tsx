@@ -12,7 +12,7 @@ import { fixtureState } from "../lib/fixture";
 import { type ListState, type Post, useEndOfList, usePostList } from "../lib/postList";
 import { showToast } from "../lib/toast";
 import { paths } from "../routes";
-import { NotFound } from "./placeholders";
+import { NotFound } from "./NotFound";
 import { FeedTail, PostCards } from "./PostFeed";
 import { byTop, communityPendingPost, communityPosts } from "./fixtures/posts";
 
