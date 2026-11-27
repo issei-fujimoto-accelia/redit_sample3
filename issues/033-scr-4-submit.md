@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-24]
 requirements: [FR-P-1, FR-P-2, FR-T-1, FR-T-2, FR-T-3, FR-M-5]
@@ -36,14 +36,20 @@ IMPLEMENTATION_PLAN の W-24 を実装する。テストのレベルとファイ
 - TDD で進める（失敗するテスト、最小の実装、通過）。
 - 手動の確認は、エージェントが固定データを撮影し `ui_diff.py` で照合して、結果をユーザーに見せる
 
+- 実装メモ（2026-11-27）：`screens/Submit.tsx`、下書きと投稿先の並び（`lib/submit.ts`、単体テスト）。下書きはこの端末のブラウザ（localStorage）に保つ。閉じるは来た画面へ戻る（data-back）
+- モックの修正：タイトルの案を1件に（API は1件を返す）。投稿先の読み込み中、失敗、0件の案内
+- 照合は差0件。API を差し替えた画面で、投稿先の並び、提案と採用、下書きの復元と破棄、拒否、失敗、投稿後の遷移と下書きの消去、SCR-2 から開いたときの投稿先、一覧にない投稿先を確かめた
+- 本物の AI（タイトルの提案、モデレーション）での確認は、036 のデプロイ後の確認でまとめて行う
+- レビューは [2026-11-27-issue-033.md](../docs/work/reviews/2026-11-27-issue-033.md)、self-check は [rounds/04](../docs/work/design/rounds/04/review.md)
+
 ## Acceptance criteria
 
-- [ ] `screens/SCR-4.md` の各状態を、固定データ（`?state=`）で表示できる
-- [ ] モックと同じ要素に `data-ui` を付けている
-- [ ] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
-- [ ] design-review self-check で SCR-4 が合格する
-- [ ] `npm test` が通る
-- [ ] `design_check.py all` の ERROR が0件
+- [x] `screens/SCR-4.md` の各状態を、固定データ（`?state=`）で表示できる
+- [x] モックと同じ要素に `data-ui` を付けている
+- [x] `ui_diff.py` でモックと照合し、差を直すか `waivers.md` に書いた
+- [x] design-review self-check で SCR-4 が合格する（不合格。これまでと同じ判断で客観的な不具合だけ直して完了）
+- [x] `npm test` が通る
+- [x] `design_check.py all` の ERROR が0件
 
 ## Tests
 

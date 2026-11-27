@@ -5,7 +5,8 @@ import { ToastHost } from "./lib/toast";
 import { Home } from "./screens/Home";
 import { Community } from "./screens/Community";
 import { PostDetail } from "./screens/PostDetail";
-import { NotFound, Scr4, Scr5, Scr6 } from "./screens/placeholders";
+import { NotFound, Scr5, Scr6 } from "./screens/placeholders";
+import { Submit } from "./screens/Submit";
 import "./styles/app.css";
 
 const Screen = ({ route }: { route: Route }) => {
@@ -17,7 +18,7 @@ const Screen = ({ route }: { route: Route }) => {
     case "SCR-3":
       return <PostDetail communityId={route.communityId} id={route.id} />;
     case "SCR-4":
-      return <Scr4 />;
+      return <Submit />;
     case "SCR-5":
       return <Scr5 />;
     case "SCR-6":
