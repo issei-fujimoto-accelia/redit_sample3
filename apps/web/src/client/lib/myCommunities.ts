@@ -53,6 +53,17 @@ export const invalidateMyCommunities = () => {
   else cache = null;
 };
 
+/**
+ * 参加と退会の直後に、サイドバーの参加中をすぐ変える（SCR-2、SCR-5 の操作：すぐサイドバーに加わる、外れる）。
+ * 成功したら invalidateMyCommunities で正しい値に取り直す。失敗したら逆の値で呼んで戻す
+ */
+export const setJoinedLocally = (c: { id: string; name: string }, joined: boolean) => {
+  if (cache === null) return;
+  const others = cache.filter((x) => x.id !== c.id);
+  cache = joined ? [...others, { id: c.id, name: c.name, unreadCount: 0 }].sort((a, b) => a.name.localeCompare(b.name, "ja")) : others;
+  emit();
+};
+
 /** fixtureVariant：固定データの出し分け。empty は参加中なし、read は未読数をすべて0、without はその id を外す（未参加） */
 export type SidebarFixture = "empty" | "read" | { without: string };
 
