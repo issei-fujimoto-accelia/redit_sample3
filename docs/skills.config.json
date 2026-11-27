@@ -103,7 +103,8 @@
         "SCR-2": "/c/demo?state=default",
         "SCR-3": "/c/demo/p/1?state=default",
         "SCR-4": "/submit?state=default",
-        "SCR-5": "/communities?state=default"
+        "SCR-5": "/communities?state=default",
+        "SCR-6": "/communities/new?state=default"
       }
     }
   }
