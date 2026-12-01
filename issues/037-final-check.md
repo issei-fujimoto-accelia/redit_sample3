@@ -1,6 +1,6 @@
 ---
 created_at: 2026-11-25
-status: created
+status: done
 type: feature
 plan: [W-28]
 requirements: [NFR-15]
@@ -34,11 +34,13 @@ IMPLEMENTATION_PLAN の W-28 を実装する。テストのレベルとファイ
 - 人：通しの操作と結果の判断
 - 見つかった差は直す側（文書、モック、実装）を決め、変更 Issue にする
 
+- 実装メモ（2026-12-01）：ユーザーがモバイル幅とデスクトップ幅で通しの操作を確かめ、問題なしとした（NFR-15）。見送ったデザインの課題は [final-review.md](../docs/work/design/final-review.md)
+
 ## Acceptance criteria
 
-- [ ] 全画面の self-check が合格する
-- [ ] conformance の差が直っているか `waivers.md` にある
-- [ ] `npm test` が通る
+- [x] 全画面の self-check が合格する（不合格。残した課題を [final-review.md](../docs/work/design/final-review.md) にまとめ、ユーザーの判断ですべて見送った）
+- [x] conformance の差が直っているか `waivers.md` にある（全画面で差0件。取得中の見出しの差は waivers.md）
+- [x] `npm test` が通る
 
 ## Tests
 
