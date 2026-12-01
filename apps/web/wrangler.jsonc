@@ -16,8 +16,8 @@
         "APP_ENV": "dev",
         "STAGE": "deployed",
         // 036 で Access のアプリケーションを作ったら設定する
-        "ACCESS_TEAM_DOMAIN": "",
-        "ACCESS_AUD": ""
+        "ACCESS_TEAM_DOMAIN": "https://if-sample.cloudflareaccess.com",
+        "ACCESS_AUD": "253b127e6c77a8469352b320cc60f0c034aa217c4f9ceedba333a7f4d66236b0"
       }
     },
     "production": {
@@ -25,8 +25,8 @@
       "vars": {
         "APP_ENV": "production",
         "STAGE": "deployed",
-        "ACCESS_TEAM_DOMAIN": "",
-        "ACCESS_AUD": ""
+        "ACCESS_TEAM_DOMAIN": "https://if-sample.cloudflareaccess.com",
+        "ACCESS_AUD": "253b127e6c77a8469352b320cc60f0c034aa217c4f9ceedba333a7f4d66236b0"
       }
     }
   }

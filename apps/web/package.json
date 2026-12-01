@@ -9,6 +9,7 @@
     "dev": "CLOUDFLARE_ENV=dev CLOUDFLARE_DEV_REGISTRY_PATH=../../.wrangler/dev-registry vite",
     "build": "vite build",
     "build:dev": "CLOUDFLARE_ENV=dev vite build",
+    "deploy:dev": "CLOUDFLARE_ENV=dev vite build && wrangler deploy",
     "tokens": "python3 ../../.claude/skills/design-visual/scripts/tokens.py css --root ../.. --out src/client/styles/theme.css"
   },
   "devDependencies": {

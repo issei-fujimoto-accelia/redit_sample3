@@ -248,9 +248,9 @@ sequenceDiagram
 
 | 手順 | コマンドの例 |
 |---|---|
-| D1 のマイグレーション | `wrangler d1 migrations apply board-db-dev --env dev --remote` |
-| api のデプロイ | `wrangler deploy --env dev`（`apps/api`） |
-| web のビルドとデプロイ | `CLOUDFLARE_ENV=dev vite build` の後に `wrangler deploy`（`apps/web`） |
+| D1 のマイグレーション | `wrangler d1 migrations apply board-db-dev --env dev --remote`（`npm run db:migrate:dev -w @board/api`） |
+| api のデプロイ | `wrangler deploy --env dev --var APP_VERSION:<コミットの ID>`（`npm run deploy:dev -w @board/api`） |
+| web のビルドとデプロイ | `CLOUDFLARE_ENV=dev vite build` の後に `wrangler deploy`（`npm run deploy:dev -w @board/web`）。env はビルドのときに決まり、`wrangler deploy` はビルドの出力の設定を使う |
 
 - api を web より先にデプロイする。API の変更は後方互換にする（ADR-1）。
 - フロントエンドだけを直したときは、web だけをデプロイする。
@@ -265,9 +265,9 @@ sequenceDiagram
 |---|---|---|---|
 | ルートの Model ノードで Workers AI のモデルを指定できる（OV-41） | `board-dev` にルートを作り、AI コメントを呼ぶ | ADR-7 の代わりの方法 | 成り立つ（2026-11-25、014） |
 | 本番で本文を残さず、トークン数とコストを残せる | ADR-8 の方法を順に試す | ADR-8 の 3、Requirements の見直し | 方法1で問題なし（2026-11-25、014。ユーザーの確認） |
-| `aiGatewayLogId` は、並列に呼ばなければ正しい呼び出しを指す | 連続して呼び、ログ ID と D1 を突き合わせる | 呼び出しごとに `getLog` で照合する | 直列の呼び出しでは別の ID が入り、`getLog` でモデルも取れた（2026-11-25）。画面との突き合わせは 036 |
-| ゲートウェイのコストが Workers AI の請求と合う | ログのコストの合計と、請求画面の Neurons を比べる | 見積もりに請求画面の値を使う | 未（036） |
-| waitUntil の処理が打ち切られずに終わる | AI コメントの作成件数とログの件数を比べる | Queues を検討する（ADR-6） | ローカルで3件とも作られた（2026-11-25）。デプロイ後は 036 |
+| `aiGatewayLogId` は、並列に呼ばなければ正しい呼び出しを指す | 連続して呼び、ログ ID と D1 を突き合わせる | 呼び出しごとに `getLog` で照合する | 直列の呼び出しでは別の ID が入り、`getLog` でモデルも取れた（2026-11-25）。開発環境でログ画面と突き合わせ、確認した（2026-12-01、036） |
+| ゲートウェイのコストが Workers AI の請求と合う | ログのコストの合計と、請求画面の Neurons を比べる | 見積もりに請求画面の値を使う | 未。利用が溜まった後に確かめる（036 の手順書の 12-4） |
+| waitUntil の処理が打ち切られずに終わる | AI コメントの作成件数とログの件数を比べる | Queues を検討する（ADR-6） | ローカルで3件とも作られた（2026-11-25）。開発環境でも確認した（2026-12-01、036） |
 
 ## 13. 要件との対応
 
