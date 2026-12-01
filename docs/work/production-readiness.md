@@ -3,6 +3,7 @@
 このサンプル（掲示板。web と api の2つの Worker、D1、Workers AI、AI Gateway、Cloudflare Access）を、本番と開発の環境を持つ業務アプリとして運用する前提で、開発、機能追加、リリース、運用の各段階で注意する点をまとめる。
 
 各項目の「現状」は、このサンプルでの状態を示す。
+開発からリリース、差し戻しまでの手順は `development-and-release.md` にある。
 
 ---
 
